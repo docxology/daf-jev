@@ -16,9 +16,9 @@ tasks:
   - id: daf-jev-status-consumer
     agentPrompt: "Native metadata handoff: Read docxology/daf-jev AGENTS.md and the owning board docxology/daf-jev/tasks.yaml task daf-jev-status-consumer (Qualify Stack and Operator consumption of verification-status); reread this board for current status, dependencies and owner holds. Acceptance: Qualify the existing verification-status consumer with exact selected input/source bindings. Preserve current/unavailable/invalid, scope and native statistics; a changed or missing input must refuse reuse. Retained tests, hosted execution, scientific results and publication are separate evidence. Native gate in the target checkout: bash scripts/gate.sh. Retain command, exit and source-bound evidence plus a meaningful failing control. A metadata/Sidecar pass is not native execution or acceptance; credentials, spending, dispatch, publication and retained-owner operations need their existing separate authorization."
     title: Qualify Stack and Operator consumption of verification-status
-    status: todo
+    status: done
     deps: [daf-jev-verification-status]
-    notes: "Consumer-owned integration: preserve current/unavailable/invalid, scope and native statistics. Re-read before reuse; never convert retained unit/live-collection evidence or Sidecar coverage into hosted acceptance. No consumer registration from this repo."
+    notes: "Read-only consumer fixtures verified current, unavailable and invalid outcomes for selected source and evidence, including scope and native statistics. Changing the selected task board invalidated the earlier observation. Hosted checks, live host readiness, scientific results and publication require separate evidence."
   - id: daf-jev-wfr1
     title: "Align Python version documentation with the >=3.11 package floor"
     status: done
