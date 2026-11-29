@@ -38,7 +38,7 @@
     }
   },
   "verification": {
-    "path": "output/verification/2026-11-28-public-linux-python3.14-floor/verification.json",
-    "sha256": "1f43543e687878f9fefe61004ad66cc58547fb900c58eec1c87cf141bd10dc57"
+    "path": "output/verification/2026-11-29-public-linux-python3.14-board/verification.json",
+    "sha256": "d12dff29f674c6eeb1b067cfc870304edcc8d0598606027a9eb6f602efed6072"
   }
 }
