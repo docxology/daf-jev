@@ -620,10 +620,10 @@ surface below calls the same core; there is no second implementation:
 ```mermaid
 flowchart TB
     subgraph CORE["daf-jev core"]
-        CLI["CLI<br/>ask · evaluate · models · providers · docs-verify"]
-        MCP["MCP server (stdio)<br/>jev_ask · jev_evaluate · jev_models<br/>jev_composite_score · jev_confidence_gate<br/>jev_tiered_gate · jev_docs_verify"]
+        CLI["CLI<br/>ask · evaluate · models · providers · docs-verify<br/>posteriors-load · posteriors-reask · verification-status<br/>stack-member · benchmark"]
+        MCP["MCP server (stdio)<br/>jev_ask · jev_evaluate · jev_models<br/>jev_composite_score · jev_confidence_gate<br/>jev_tiered_gate · jev_docs_verify<br/>jev_posteriors_load · jev_reask_plan"]
         SKILL["agent skill<br/>skills/daf-jev/SKILL.md"]
-        EX["examples/<br/>8 runnable scripts"]
+        EX["examples/<br/>13 runnable scripts"]
     end
     CLI --> K["JevClient / compose / calibration"]
     MCP --> K
@@ -1187,7 +1187,7 @@ Methodology and the committed-receipts policy:
   [`daf-jev_combined.pdf`](daf-jev_combined.pdf).
 - Generated figures:
   [`output/figures/figure_registry.json`](output/figures/figure_registry.json)
-  (+ 7 PNGs alongside).
+  (+ 8 core PNGs alongside; 15 with the study and native figures).
 - Release metadata: [`CITATION.cff`](CITATION.cff),
   [`.zenodo.json`](.zenodo.json); dev environment template
   [`.env.example`](.env.example).

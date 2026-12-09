@@ -202,7 +202,7 @@ never be committed, printed, or read by tests.
   branch/gate/board/sidecar facts, never runs them); surfaced as `daf-jev
   stack-member` and the `dafjev.stack-member/1` payload.
 - **Figures** (`daf_jev.figures`, `figures` extra) — `generate_all()`
-  writes the 7 registry-named PNGs + `figure_registry.json` into the
+  writes the 8 registry-named PNGs + `figure_registry.json` into the
   figures directory; data-driven figures read the explicit hash-bound
   selections in `docs/manuscript/evidence.json` and fail if selected evidence is
   missing or changed.
