@@ -94,6 +94,8 @@ upstream (`docxology/daf-jev`). Repository-local guidance lives in this file.
     the coverage and manuscript invariants below. Optional selected native
     verification exports supply recorded counts/coverage/environment without
     running pytest collection or reading raw coverage during regeneration.
+    A selected study map adds 17 `STUDY_*` tokens, and a selected native cut
+    adds 7 `NATIVE_HOSTED_*` tokens (73 total with the legacy set).
   - `config.py` — `load_dotenv`, `resolve_api_key` (injected env >
     process env > `.env`; `JEV_API_KEY` then `TYPESAFE_API_KEY`),
     `resolve_base_url`, `resolve_model`, `resolve_retry` /
