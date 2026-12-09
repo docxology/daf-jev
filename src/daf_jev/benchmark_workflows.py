@@ -94,9 +94,9 @@ class CascadeDecisionBackend:
             if isinstance(exc, asyncio.CancelledError):
                 mark_cancellation(exc)
             if self._attempt_ids["weak"] or self._weak_completed or self._attempt_ids["strong"]:
-                # Keep evidence on the original failure. A Python 3.10 Task
-                # can wrap cancellation in a fresh exception; readers follow
-                # standard chaining instead of requiring copied attributes.
+                # Keep evidence on the original failure. A Task can wrap
+                # cancellation in a fresh exception; readers follow standard
+                # chaining instead of requiring copied attributes.
                 record = {
                     "policy": "cascade", "executed": True, "status": "failed",
                     "failed_phase": self._active_child, "error": type(exc).__name__,

@@ -1,7 +1,7 @@
 """Recover cancellation evidence through supported exception chaining.
 
-Python 3.10 Task boundaries can raise a fresh CancelledError whose context is
-the original exception. Only cancellation/timeout normalization nodes are read,
+Task boundaries can raise a fresh ``CancelledError`` whose context is the
+original exception. Only cancellation/timeout normalization nodes are read,
 and recovery stops at the nearest explicitly owned cancellation boundary.
 Receipts remain observer-owned; unrelated handled exceptions are never searched.
 """
@@ -35,7 +35,7 @@ def _normalization_chain(error: BaseException) -> Iterator[BaseException]:
             return
         # wait_for explicitly chains its timeout from the canceled task. Its
         # incidental context can instead be an earlier handled request.
-        # Python 3.10 Task cancellation wrappers retain the original in context.
+        # Task cancellation wrappers retain the original in context.
         current = current.__cause__ if isinstance(current, asyncio.TimeoutError) else current.__context__
 
 

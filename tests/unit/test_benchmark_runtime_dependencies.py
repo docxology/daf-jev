@@ -22,7 +22,7 @@ def test_release_checker_preserves_compound_benchmark_markers(system_operator):
     inspector = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(inspector)
     requirement = (f"scipy>=1.14.1,<1.15; sys_platform {system_operator} 'darwin' "
-                   "and python_version < '3.11'")
+                   "and python_version < '3.15'")
     declared = inspector._extra_requirement(requirement, "benchmark")
     rendered = str(Requirement(declared))
     assert inspector._requirement(declared) == inspector._requirement(rendered)

@@ -32,6 +32,8 @@ EXPECTED_TOOLS = frozenset(
         "jev_confidence_gate",
         "jev_tiered_gate",
         "jev_docs_verify",
+        "jev_posteriors_load",
+        "jev_reask_plan",
     }
 )
 SNAPSHOT_RESOURCE = "jev://docs/snapshot"
@@ -177,7 +179,7 @@ def test_build_server_names_and_registers_everything() -> None:
     server = ms.build_server()
     assert server.name == "daf-jev"
     tools = _run(_tool_names(server))
-    assert tools >= EXPECTED_TOOLS
+    assert tools == EXPECTED_TOOLS
     resources = _run(_resource_uris(server))
     assert SNAPSHOT_RESOURCE in resources
 
