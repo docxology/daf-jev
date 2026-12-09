@@ -548,6 +548,14 @@ def test_docs_snapshot_error_shape_when_manifest_missing(tmp_path) -> None:
     assert body["message"]
 
 
+def test_docs_snapshot_rejects_duplicate_manifest_keys(tmp_path) -> None:
+    path = tmp_path / "MANIFEST.json"
+    path.write_text('{"page_count": 1, "page_count": 2}', encoding="utf-8")
+    body = ms._snapshot_summary(path)
+    assert body["ok"] is False
+    assert "duplicate JSON object key" in body["message"]
+
+
 # -------------------------------------------------------------- JSON safety ---
 def test_every_tool_output_is_json_serializable(mcp_stub_env) -> None:
     # MCP tools hand their results to a JSON wire: every tool's output

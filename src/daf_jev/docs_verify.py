@@ -14,10 +14,11 @@ only when all three finding lists are empty.
 from __future__ import annotations
 
 import hashlib
-import json
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
+
+from ._json import strict_json_loads
 
 __all__ = ["DEFAULT_MANIFEST", "verify_manifest"]
 
@@ -61,7 +62,7 @@ def verify_manifest(manifest_path: Path | str | None = None) -> dict[str, Any]:
     except OSError as exc:
         raise ValueError(f"cannot read manifest {manifest_path}: {exc}") from exc
     try:
-        manifest = json.loads(raw)
+        manifest = strict_json_loads(raw)
     except ValueError as exc:
         raise ValueError(f"invalid JSON in manifest {manifest_path}: {exc}") from exc
     if not isinstance(manifest, dict):

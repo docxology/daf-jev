@@ -54,6 +54,7 @@ from daf_jev._records import (
     response_record,
 )
 from daf_jev._types import Question
+from daf_jev._yaml import strict_yaml_loads
 from daf_jev.bayesnet_posteriors import load_posteriors
 from daf_jev.docs_verify import DEFAULT_MANIFEST, verify_manifest
 from daf_jev.questions import parse_question_spec, question_from_value
@@ -171,38 +172,13 @@ def _provider_arg(value: str) -> str:
 def _load_questions_file(path: Path) -> dict[str, Question]:
     """Load a YAML mapping of id -> SPEC string or native question mapping.
 
-    Duplicate question ids are rejected (both literal duplicate YAML keys
-    and keys that collide once cast to ``str``); YAML's default silently
-    keeps the last one.
+    Parsing is strict: duplicate mapping keys, aliases and nonfinite numbers
+    fail instead of silently resolving. Duplicate question ids are also
+    rejected after keys are cast to ``str``.
     """
-    import yaml
-
-    class _UniqueKeyLoader(yaml.SafeLoader):
-        """SafeLoader that rejects duplicate mapping keys."""
-
-        def construct_mapping(self, node: Any, deep: bool = False) -> Any:
-            if isinstance(node, yaml.MappingNode):
-                self.flatten_mapping(node)
-                seen: set[Any] = set()
-                for key_node, _value_node in node.value:
-                    key = self.construct_object(key_node, deep=True)
-                    try:
-                        hash(key)
-                    except TypeError:
-                        key = str(key)
-                    if key in seen:
-                        raise yaml.constructor.ConstructorError(
-                            "while constructing a mapping",
-                            node.start_mark,
-                            f"duplicate key {key!r} in questions file {path}",
-                            key_node.start_mark,
-                        )
-                    seen.add(key)
-            return super().construct_mapping(node, deep=deep)
-
     try:
-        data = yaml.load(path.read_text(encoding="utf-8"), Loader=_UniqueKeyLoader)
-    except yaml.YAMLError as exc:
+        data = strict_yaml_loads(path.read_text(encoding="utf-8"))
+    except ValueError as exc:
         raise ValueError(f"invalid YAML in {path}: {exc}") from exc
     if not isinstance(data, dict) or not data:
         raise ValueError(

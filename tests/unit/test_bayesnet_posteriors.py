@@ -246,13 +246,12 @@ def test_a_one_hot_violations(tmp_path: Path) -> None:
 
 
 def test_a_rejects_non_finite_probability(tmp_path: Path) -> None:
-    """Case 8: NaN/Infinity via json.dumps are non-finite; the error names
-    var and state (:236-241)."""
+    """Case 8: the strict decoder rejects NaN/Infinity literals at parse time."""
     path = _write_json(tmp_path, "nan.json", _evidence_doc({"t": float("nan"), "f": 0.0}))
-    with pytest.raises(ValueError, match="state 't' must be finite, got nan"):
+    with pytest.raises(ValueError, match="non-finite JSON constant"):
         load_posteriors(path)
     path = _write_json(tmp_path, "inf.json", _evidence_doc({"t": float("inf"), "f": 0.0}))
-    with pytest.raises(ValueError, match="state 't' must be finite, got inf"):
+    with pytest.raises(ValueError, match="non-finite JSON constant"):
         load_posteriors(path)
 
 
@@ -294,6 +293,32 @@ def test_sidecar_rejects_invalid_json(tmp_path: Path) -> None:
     path.write_text('{"format": ', encoding="utf-8")
     with pytest.raises(ValueError, match="is not valid JSON"):
         load_posteriors(path)
+
+
+def test_sidecar_rejects_duplicate_json_keys(tmp_path: Path) -> None:
+    """Ambiguous object keys never silently overwrite one another."""
+    path = tmp_path / "duplicate.json"
+    path.write_text(
+        '{"format": "dafjev.bayesnet-posteriors/1", '
+        '"format": "dafjev.bayesnet-posteriors/1", "evidence": {}, '
+        '"posteriors": {}}',
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="duplicate JSON object key"):
+        load_posteriors(path)
+
+
+def test_graphspec_rejects_duplicate_json_keys(tmp_path: Path) -> None:
+    """The optional GraphSpec document is parsed with the same strict rules."""
+    sidecar = _write_json(tmp_path, "sidecar.json", _valid_a_document())
+    spec = tmp_path / "duplicate-spec.json"
+    spec.write_text(
+        '{"format": "dafjev.bayesnet/1", '
+        '"format": "dafjev.bayesnet/1", "variables": []}',
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="duplicate JSON object key"):
+        load_posteriors(sidecar, graphspec=spec)
 
 
 def test_sidecar_rejects_non_object_top_level(tmp_path: Path) -> None:

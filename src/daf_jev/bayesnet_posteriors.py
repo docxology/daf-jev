@@ -35,12 +35,12 @@ is future decider-example-layer work.
 
 from __future__ import annotations
 
-import json
 import math
 from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path
 
+from daf_jev._json import strict_json_loads
 from daf_jev.graphical import GRAPH_SPEC_FORMAT
 
 __all__ = [
@@ -155,8 +155,8 @@ def load_posteriors(
     """
     sidecar_path = Path(path)
     try:
-        document = json.loads(sidecar_path.read_text(encoding="utf-8"))
-    except json.JSONDecodeError as exc:
+        document = strict_json_loads(sidecar_path.read_text(encoding="utf-8"))
+    except ValueError as exc:
         raise ValueError(
             f"posteriors sidecar {sidecar_path} is not valid JSON: {exc}"
         ) from exc
@@ -314,8 +314,8 @@ def load_posteriors(
     if graphspec is not None:
         spec_path = Path(graphspec)
         try:
-            spec_document = json.loads(spec_path.read_text(encoding="utf-8"))
-        except json.JSONDecodeError as exc:
+            spec_document = strict_json_loads(spec_path.read_text(encoding="utf-8"))
+        except ValueError as exc:
             raise ValueError(
                 f"graphspec {spec_path} is not valid JSON: {exc}"
             ) from exc
