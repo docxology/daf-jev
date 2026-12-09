@@ -10,6 +10,7 @@ from typing import Any
 import pytest
 
 from daf_jev.cli import main, parse_question_spec
+from daf_jev.docs_verify import verify_manifest
 
 
 def run_cli(argv: list[str]) -> int:
@@ -86,6 +87,21 @@ def test_docs_verify_default_manifest_matches_real_snapshot(capsys) -> None:
     assert run_cli(["docs-verify"]) == 0
     payload = json.loads(capsys.readouterr().out)
     assert isinstance(payload, dict)
+
+
+@pytest.mark.parametrize("payload,match", [
+    ("{not json", "invalid JSON"),
+    ('["not", "an", "object"]', "must be a JSON object"),
+    ('{"pages": []}', "'pages' must be a JSON object"),
+    ('{"pages": {"page.md": []}}', "page 'page.md' must be a JSON object"),
+])
+def test_docs_verify_rejects_malformed_manifest_shapes(
+    tmp_path: Path, payload: str, match: str,
+) -> None:
+    manifest = tmp_path / "MANIFEST.json"
+    manifest.write_text(payload, encoding="utf-8")
+    with pytest.raises(ValueError, match=match):
+        verify_manifest(manifest)
 
 
 # ----------------------------------------------------------- ask/spec parsing
