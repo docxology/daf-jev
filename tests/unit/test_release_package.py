@@ -59,9 +59,9 @@ def artifacts(tmp_path: Path) -> tuple[Path, Path, Path]:
     package = root / "src/daf_jev"
     package.mkdir(parents=True)
     (root / "pyproject.toml").write_text(
-        '[project]\nname="daf-jev"\nversion="0.7.0"\nrequires-python=">=3.10"\n'
+        '[project]\nname="daf-jev"\nversion="0.7.0"\nrequires-python=">=3.14"\n'
         'license="MIT"\nlicense-files=["LICENSE"]\nclassifiers=["Typing :: Typed"]\n'
-        '''dependencies=["httpx>=0.27.0", "tomli>=1.1.0; python_version < '3.11'"]\n'''
+        '''dependencies=["httpx>=0.27.0", "typing-extensions>=4.12; python_version < '3.15'"]\n'''
         '[project.urls]\nRepository="https://github.com/docxology/daf-jev"\n'
         '[project.scripts]\ndaf-jev="daf_jev.cli:main"\n'
         '[project.optional-dependencies]\nfigures=["matplotlib>=3.7,<4"]\nmcp=["mcp>=1.2,<2"]\n'
@@ -74,11 +74,11 @@ def artifacts(tmp_path: Path) -> tuple[Path, Path, Path]:
     prefix = "daf_jev-0.7.0.dist-info/"
     metadata = (
             b"Metadata-Version: 2.4\nName: daf-jev\nVersion: 0.7.0\n"
-            b"Requires-Python: >=3.10\nLicense-Expression: MIT\n"
+            b"Requires-Python: >=3.14\nLicense-Expression: MIT\n"
             b"Description-Content-Type: text/markdown\n"
             b"Project-URL: Repository, https://github.com/docxology/daf-jev\n"
             b"Classifier: Typing :: Typed\nLicense-File: LICENSE\n"
-            b"Requires-Dist: httpx>=0.27.0\nRequires-Dist: tomli>=1.1.0; python_version < \"3.11\"\n"
+            b"Requires-Dist: httpx>=0.27.0\nRequires-Dist: typing-extensions>=4.12; python_version < \"3.15\"\n"
             b'Provides-Extra: figures\nRequires-Dist: matplotlib<4,>=3.7; extra == "figures"\n'
             b'Provides-Extra: mcp\nRequires-Dist: mcp<2,>=1.2; extra == "mcp"\n'
             b"\nA literal fixture description.\n"
@@ -95,7 +95,7 @@ def artifacts(tmp_path: Path) -> tuple[Path, Path, Path]:
     (egg / "entry_points.txt").write_bytes(entries)
     (egg / "top_level.txt").write_bytes(b"daf_jev\n")
     (egg / "dependency_links.txt").write_bytes(b"\n")
-    (egg / "requires.txt").write_text('httpx>=0.27.0\n\n[:python_version < "3.11"]\ntomli>=1.1.0\n\n[figures]\nmatplotlib<4,>=3.7\n\n[mcp]\nmcp<2,>=1.2\n')
+    (egg / "requires.txt").write_text('httpx>=0.27.0\n\n[:python_version < "3.15"]\ntyping-extensions>=4.12\n\n[figures]\nmatplotlib<4,>=3.7\n\n[mcp]\nmcp<2,>=1.2\n')
     names = {path.relative_to(root).as_posix() for path in root.rglob("*") if path.is_file()}
     (egg / "SOURCES.txt").write_text("\n".join(sorted(names | {"src/daf_jev.egg-info/SOURCES.txt"})) + "\n")
     (root / "PKG-INFO").write_bytes(metadata)
@@ -198,7 +198,7 @@ def test_malformed_archive_fails_without_receipt(tmp_path: Path) -> None:
 @pytest.mark.parametrize("before,after,reason", [
     (b"Requires-Dist: httpx>=0.27.0\n", b"Requires-Dist: httpx>=0.27.0\nRequires-Dist: numpy>=2\n", "dependencies"),
     (b"Requires-Dist: httpx>=0.27.0\n", b"", "dependencies"),
-    (b'python_version < "3.11"', b'python_version >= "3.11"', "dependencies"),
+    (b'python_version < "3.15"', b'python_version >= "3.15"', "dependencies"),
     (b' extra == "figures"', b' extra == "mcp"', "dependencies"),
     (b"Provides-Extra: figures\n", b"Provides-Extra: unknown\n", "extras"),
     (b"Provides-Extra: figures\n", b"Provides-Extra: figures\nProvides-Extra: figures\n", "extras"),
@@ -296,7 +296,7 @@ def test_legitimate_specifier_order_quotes_and_dependency_name_normalization(tmp
     root, wheel, sdist = artifacts(tmp_path)
     members = wheel_members(wheel)
     key = "daf_jev-0.7.0.dist-info/METADATA"
-    members[key] = members[key].replace(b"matplotlib<4,>=3.7", b"Matplotlib>=3.7,<4").replace(b'python_version < "3.11"', b"python_version < '3.11'")
+    members[key] = members[key].replace(b"matplotlib<4,>=3.7", b"Matplotlib>=3.7,<4").replace(b'python_version < "3.15"', b"python_version < '3.15'")
     write_wheel(wheel, members)
     assert INSPECTOR.inspect_artifacts(root, wheel, sdist)["dependencies_and_extras_equal"] is True
 
