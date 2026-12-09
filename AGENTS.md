@@ -29,7 +29,7 @@ upstream (`docxology/daf-jev`). Repository-local guidance lives in this file.
     Decoder recursion failures become `ValueError` for the malformed-response
     path; no fixed nesting limit is imposed by this helper.
   - `_yaml.py` — `strict_yaml_loads`: a private safe loader for literal frozen
-    benchmark/manuscript configuration. Duplicate mapping keys, including
+    benchmark/manuscript configuration and CLI question files. Duplicate mapping keys, including
     collisions after merge expansion, aliases, unsafe tags and nonfinite numbers
     fail before planning or generation; global PyYAML behavior is unchanged.
   - `_cancellation.py` — private recovery of explicitly owned cancellation

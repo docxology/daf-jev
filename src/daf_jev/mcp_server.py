@@ -23,13 +23,13 @@ supported transport).
 from __future__ import annotations
 
 import dataclasses
-import json
 from pathlib import Path
 from typing import Any, Literal
 
 from mcp.server.fastmcp import FastMCP
 
 from daf_jev import config
+from daf_jev._json import strict_json_loads
 from daf_jev._records import (
     error_record,
     posteriors_record,
@@ -421,7 +421,7 @@ def _snapshot_summary(manifest_path: Path | None = None) -> dict[str, Any]:
     if manifest_path is None:
         manifest_path = DEFAULT_MANIFEST
     try:
-        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        manifest = strict_json_loads(manifest_path.read_text(encoding="utf-8"))
     except (OSError, ValueError) as exc:
         return {**error_record(exc), "ok": False}
     return {

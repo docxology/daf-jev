@@ -390,8 +390,9 @@ wire path is silently coerced.
     pick models.
   - `daf-jev evaluate --questions-file PATH --states-file PATH
     [--concurrency N] [--model M] [--include-records]` — YAML questions (SPEC
-    strings or native `{type, instructions, criteria}` mappings; duplicate
-    keys rejected, nested included), states one per line or a JSON array of
+    strings or native `{type, instructions, criteria}` mappings; parsed by
+    `strict_yaml_loads`, so duplicate keys, aliases and nonfinite numbers are
+    rejected at every nesting level), states one per line or a JSON array of
     strings; prints the summary JSON (`--include-records` adds per-state
     records).
   - `daf-jev docs-verify [--manifest PATH]` — delegates to
@@ -1609,14 +1610,15 @@ consumer schemas still enforce their own numeric bounds. Decoder `RecursionError
 there is no fixed depth limit and accepted nesting depends on the interpreter.
 Decimal parsing is
 available for charges; schema-specific bounds remain with the consuming parser.
-Native response, generated answer and prepared benchmark ingestion use this
-decoder. A malformed paid response retains its attempt receipt before semantic
-failure; ambiguous answers or charges never select the last duplicate value.
+Native response, generated answer, prepared benchmark, posterior-sidecar and
+docs-manifest ingestion use this decoder. A malformed paid response retains its
+attempt receipt before semantic failure; ambiguous answers, charges or manifest
+entries never select the last duplicate value.
 
 ### `_yaml.py`
 
 `strict_yaml_loads(value: str | bytes) -> Any` uses a private `SafeLoader` for
-benchmark configuration and manuscript experiment knobs. It preserves literal
+benchmark configuration, manuscript experiment knobs and CLI question files. It preserves literal
 mapping order and rejects duplicate keys, including collisions after merge
 expansion, aliases, unsafe tags, nonfinite numbers and malformed input. Global
 PyYAML constructors and `safe_load` behavior are unchanged. Configuration-specific

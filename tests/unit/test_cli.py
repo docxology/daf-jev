@@ -312,6 +312,15 @@ def test_cli_docs_verify_url_rel_mismatch_is_drift(tmp_path, capsys) -> None:
     assert out["ok"] is False
 
 
+def test_cli_docs_verify_duplicate_manifest_keys_exit_one(tmp_path, capsys) -> None:
+    manifest = tmp_path / "MANIFEST.json"
+    manifest.write_text('{"pages": {}, "pages": {}}', encoding="utf-8")
+    assert run_cli(["docs-verify", "--manifest", str(manifest)]) == 1
+    payload = json.loads(capsys.readouterr().err)
+    assert payload["error"] == "ValueError"
+    assert "duplicate JSON object key" in payload["message"]
+
+
 def test_cli_docs_verify_pretty_output(tmp_path, capsys) -> None:
     manifest = build_docs_fixture(tmp_path)
     assert run_cli(["docs-verify", "--manifest", str(manifest), "--pretty"]) == 0
@@ -651,6 +660,9 @@ def test_cli_evaluate_rejects_invalid_concurrency(
     ("label", "content", "fragment"),
     [
         ("invalid-yaml", "[", "invalid YAML in"),
+        ("duplicate-key", "a: noul:first?\na: noul:second?\n", "duplicate YAML mapping key"),
+        ("yaml-alias", "base: &b [1]\nq: *b\n", "aliases are unsupported"),
+        ("nonfinite-number", "q: .nan\n", "non-finite YAML number"),
         ("root-not-mapping", "- a\n", "must be a non-empty YAML mapping"),
         ("missing-type", "q:\n  instructions: hi\n", "requires 'type'"),
         ("missing-instructions", "q:\n  type: noul\n", "requires 'instructions'"),
