@@ -26,6 +26,7 @@ from pathlib import Path
 
 import pytest
 
+from daf_jev._yaml import strict_yaml_loads
 from daf_jev.manuscript_variables import generate_variables, save_variables
 
 FAKE_VERSION = "1.2.3"
@@ -428,6 +429,22 @@ def test_generate_variables_batching_n_tokens_derive_from_config(fake_project: P
     assert "CONFIG_BATCHING_N5" not in variables
     assert "CONFIG_BATCHING_N10" not in variables
     assert "CONFIG_BATCHING_N20" not in variables
+
+
+def test_render_cover_substitutes_configured_title_and_subtitle() -> None:
+    """The cover carries tokens, so config edits are never silently duplicated."""
+    root = Path(__file__).resolve().parents[2]
+    paper = strict_yaml_loads(
+        (root / "docs/manuscript/config.yaml").read_text(encoding="utf-8")
+    )["paper"]
+    cover = (root / "docs/manuscript/render/cover.tex").read_text(encoding="utf-8")
+    assert "{{CONFIG_TITLE}}" in cover and "{{CONFIG_SUBTITLE}}" in cover
+    assert "Hosted Capability Pilot" not in cover
+    cover = cover.replace("{{CONFIG_TITLE}}", paper["title"]).replace(
+        "{{CONFIG_SUBTITLE}}", paper["subtitle"]
+    )
+    assert "{{CONFIG_" not in cover
+    assert paper["title"] in cover and paper["subtitle"] in cover
 
 
 def test_generate_variables_unit_count_reflects_pytest_collection(fake_project: Path) -> None:
