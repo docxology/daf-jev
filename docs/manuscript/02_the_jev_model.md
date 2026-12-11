@@ -49,7 +49,6 @@ The native request carries a state and caller-keyed questions [@typesafe2026apid
 | `noul` | Instructions and optional true/false criteria | Declared probability for the binary condition |
 | `choice` | Instructions and a non-empty option vocabulary | Selected label, distribution over the vocabulary, scalar confidence |
 | `score` | Instructions and at least two ordered levels | Probability-weighted score, level legend, level distribution, scalar confidence |
-
 : The three native question primitives and the answer fields the parser requires. Builders validate requests eagerly; the parser validates responses before composition. {#tbl:primitives}
 
 [@tbl:primitives] is a shape contract, not a correctness contract. The parser for [@def:question-set] rejects unknown answer types, malformed required fields, non-finite numbers, and rows outside the allowance of [@def:admissible-row]. It does not check that the label is right, that confidence is meaningful, or that the provider used the assumed tokenization. Strict decoding rejects duplicate keys, nonstandard `NaN` and `Infinity`, overflowing numbers, and ambiguous YAML constructs rather than choosing one of two purported values.

@@ -42,11 +42,11 @@ test statistics.
 
 ## Pinned template PDF
 
-The [template exemplar](https://github.com/docxology/template/tree/87704feae0a4490ef7dad9c931d268e8c30273c2/projects/templates/template_code_project/manuscript)
+The [template exemplar](https://github.com/docxology/template/tree/8b2af45ba858e8419e1d9452610c261344ee8e6c/projects/templates/template_code_project/manuscript)
 defines the Markdown, configuration, preamble, and bibliography layout. The
-[template source resolver](https://github.com/docxology/template/blob/87704feae0a4490ef7dad9c931d268e8c30273c2/infrastructure/core/project_paths.py#L59-L75)
+[template source resolver](https://github.com/docxology/template/blob/8b2af45ba858e8419e1d9452610c261344ee8e6c/infrastructure/core/project_paths.py#L59-L75)
 reads `docs/manuscript/`. Use a disposable checkout of the same JEV commit as a
-[template working project](https://github.com/docxology/template/blob/87704feae0a4490ef7dad9c931d268e8c30273c2/projects/README.md#L208-L223)
+[template working project](https://github.com/docxology/template/blob/8b2af45ba858e8419e1d9452610c261344ee8e6c/projects/README.md#L208-L223)
 so generated copies stay separate from the retained artifacts in your checkout.
 
 Install Python 3.14 or newer, Pandoc 3.11, `pandoc-crossref` v0.3.25a built for
@@ -58,7 +58,7 @@ jev_source="$PWD"
 render_workspace="$(mktemp -d)"
 git clone https://github.com/docxology/template.git "$render_workspace/template"
 cd "$render_workspace/template"
-git checkout --detach 87704feae0a4490ef7dad9c931d268e8c30273c2
+git checkout --detach 8b2af45ba858e8419e1d9452610c261344ee8e6c
 uv sync --locked --no-dev
 mkdir -p projects/working
 git clone --no-local "$jev_source" projects/working/daf-jev
@@ -98,5 +98,5 @@ uv run --locked --no-sync python scripts/pipeline/stage_04_validate.py \
 
 Inspect the combined PDF in `projects/working/daf-jev/output/pdf/` and the
 validation reports in `projects/working/daf-jev/output/reports/`. Use the
-[template stage guide](https://github.com/docxology/template/blob/87704feae0a4490ef7dad9c931d268e8c30273c2/docs/RUN_GUIDE.md#L563-L574)
+[template stage guide](https://github.com/docxology/template/blob/8b2af45ba858e8419e1d9452610c261344ee8e6c/docs/RUN_GUIDE.md#L563-L574)
 for stage options. Rendering is separate from publication acceptance.
