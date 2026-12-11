@@ -39,7 +39,6 @@ The batching benchmark compares one batched call with one sequential single-ques
 | Proxy-agreement ECE | {{BENCH_CALIB_STATES}} states x {{BENCH_CALIB_REPEATS}} repeats | {{BENCH_CALIB_ECE}} |
 | Proxy-agreement Brier score | same run | {{BENCH_CALIB_BRIER}} |
 | Mean pairwise noul gap | same run | {{BENCH_CALIB_MEAN_GAP}} |
-
 : Selected historical API measurements recorded on {{BENCH_DATE}} against the {{BENCH_MODEL}} model, with calibration on {{BENCH_CALIB_DATE}} against {{BENCH_CALIB_MODEL}}. Values are injected from the selected JSON. Calibration uses modal repeat agreement as the correctness target, not independent ground truth. {#tbl:benchmarks}
 
 The pipeline benchmark measures the network call plus local composition; no isolated transport or composition baseline was recorded. The calibration benchmark runs {{BENCH_CALIB_STATES}} states {{BENCH_CALIB_REPEATS}} times each and scores choice answers under a self-consistency proxy: a sample is correct when it agrees with the modal choice across repeats. Noul answers are scored for repeat stability. No external ground truth is consulted, so the ECE of {{BENCH_CALIB_ECE}} and Brier score of {{BENCH_CALIB_BRIER}} describe confidence against modal self-agreement, not independent accuracy.
