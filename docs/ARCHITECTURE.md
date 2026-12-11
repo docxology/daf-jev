@@ -746,16 +746,17 @@ wire path is silently coerced.
   sidecar; same policy as the `reask` module; makes no API call),
   `jev_posteriors_load` (async sidecar ingest: `path` plus optional
   `graphspec_path` cross-checked against a `dafjev.bayesnet/1` document;
-  same loader as the CLI `posteriors-load` command; makes no API call —
-  the only tool that needs no provider/key; error shape
+  same loader as the CLI `posteriors-load` command; makes no API call
+  and needs no provider/key; error shape
   `{error, message, ok: False}`) — plus
   the `jev://docs/snapshot` resource via `docs_verify` (CWD-independent).
   Every return is JSON-safe (`dataclasses.asdict`); stdio transport only;
   `mcp` imports at module level (optional extra — never from core modules);
   client/compose/evaluate import lazily inside the tools; the posteriors
   helpers import at module level (pure stdlib, no client).
-  Every tool except `jev_posteriors_load` (sidecar ingest, no API call)
-  additionally accepts an optional string `provider` argument
+  Every tool except `jev_posteriors_load` and `jev_reask_plan` (sidecar
+  ingest and re-ask planning, both no API call) additionally accepts an
+  optional string `provider` argument
   (default `"jev"`; validated via `get_provider` — unknown providers return
   a JSON-safe error result listing the available keys, no traceback); MCP
   stays stdio-only. Details in the Provider dispatch section.
@@ -952,8 +953,8 @@ CLI + MCP (`cli.py` / `mcp_server.py`):
   flows into client construction (`open_client` / `open_async_client`).
   The keyless error JSON for `--provider kev models` mentions
   `KEV_API_KEY`.
-- `mcp_server.py`: every tool except `jev_posteriors_load` gains optional
-  string arg `provider`
+- `mcp_server.py`: every tool except `jev_posteriors_load` and
+  `jev_reask_plan` gains optional string arg `provider`
   (default "jev"), validated via `get_provider`; unknown provider => error
   result listing available keys (JSON-safe, no traceback). MCP stays
   stdio-only.

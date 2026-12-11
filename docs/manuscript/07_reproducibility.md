@@ -18,7 +18,10 @@ The selected record binds {{TEST_FILES_COUNT}} test files, {{TEST_UNIT_COUNT}} u
 | `scripts/render_pdf.py` | Bibliography, references, images, vertical boxes | Zero unresolved entries and failed gates |
 : Required offline checks and acceptance conditions. The test and coverage values come from the selected verification record, not from a new run during prose editing. {#tbl:checks}
 
-[@tbl:checks] lists the offline gate. It runs the same extras as continuous integration because the suite asserts benchmark runtime and figure paths. It does not execute live tests; those require a separate explicit command and a key. The render gate requires a successful warning-free native BibTeX run and checks zero unresolved bibliography entries, undefined references, unloadable images, and overfull vertical boxes. A successful render is artifact evidence, not scientific acceptance or permission to publish.
+[@tbl:checks] lists the offline gate. The first five rows are the steps of
+`bash scripts/gate.sh`; the render row is a separate publication build. It runs
+the same extras as continuous integration because the suite asserts benchmark
+runtime and figure paths. It does not execute live tests; those require a separate explicit command and a key. The render gate requires a successful warning-free native BibTeX run and checks zero unresolved bibliography entries, undefined references, unloadable images, and overfull vertical boxes. A successful render is artifact evidence, not scientific acceptance or permission to publish.
 
 ## Evidence selection
 
