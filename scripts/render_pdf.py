@@ -79,7 +79,11 @@ def build(install: bool, output: pathlib.Path | None = None,
 
     # Citation-form cross-refs must become LaTeX \ref: pandoc --natbib would
     # otherwise turn [@sec:x] into \citep{sec:x} and feed it to bibtex.
-    combined, n = re.subn(r'\[@((?:sec|fig|tbl):[A-Za-z0-9_-]+)\]', r'\\ref{\1}', combined)
+    combined, n = re.subn(
+        r'\[@((?:sec|fig|tbl|def|prop|eq|thm|lem|cor|rem|ax):[A-Za-z0-9_-]+)\]',
+        r'\\ref{\1}',
+        combined,
+    )
     print(f'cross-refs converted: {n}')
     bib_keys = re.findall(r'^@\w+\{([^,]+),', (source_dir / 'references.bib').read_text(), re.M)
     pattern = '|'.join(re.escape(k) for k in bib_keys)
