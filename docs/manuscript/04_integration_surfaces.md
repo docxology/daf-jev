@@ -22,7 +22,6 @@ The `daf-jev` console script exposes `ask`, `evaluate`, `models`, `docs-verify`,
 | Cancelled task | `CancelledError` or task chain | No | Cancellation evidence only |
 | Open breaker | `CircuitOpenError` | No | Remaining seconds |
 | Budget or gate rejection | `DecisionEvent` reason | No | Reason and receipt |
-
 : Implemented failure classes, default retry treatment, and retained evidence. Retryable statuses are configurable; the default retries only 429 and 529. {#tbl:errors}
 
 A successful HTTP status with a malformed body is a decoding failure, not a model answer. Strict decoder failures propagate as `ValueError`; malformed error bodies retain raw text, or `None` when empty, with the status exception. The client does not substitute a default prediction.
@@ -66,5 +65,4 @@ flowchart TB
 | Failed | Terminal failure retained | Attempted coverage |
 | Unresolved | Started without terminal outcome | Planned obligation |
 | Unattempted | Never started | Planned obligation |
-
 : Benchmark cell statuses and denominator treatment. The statuses partition the frozen planned obligation under [@prop:status-partition]. {#tbl:statuses}
