@@ -1,22 +1,42 @@
-# Introduction: From Generated Text to Typed Decisions {#sec:introduction}
+# Scope, Definitions, and Threat Model {#sec:scope_definitions}
 
-Applications often need a bounded judgment at a particular point in their control flow: classify an intent, estimate whether a condition holds, or assign a rubric score. Free-form answers require an interpretation layer, but modern generative systems can also constrain their output to a grammar or JSON schema [@willard2023guided; @openrouter2026structured]. The research problem therefore extends beyond parsing. A valid output must still refer to the right task, preserve its complete answer vocabulary, communicate only the uncertainty it actually supports, and enter a policy whose quality and cost can be evaluated.
+Applications need bounded judgments: classify an intent, decide whether a condition holds, or assign a rubric score. Constrained generation can make output parseable [@willard2023guided; @openrouter2026structured], but a valid output must still refer to the right task, preserve the complete answer vocabulary, communicate only the uncertainty it supports, and enter an evaluable policy.
 
-TypeSafe describes Jev as a System One model returning typed judgments and distributions, with reinforcement learning for calibrated decisions (RLCD) as a training objective [@typesafe2026systemone; @typesafe2026systemoneconcept]. That documented objective motivates an interface; it does not establish calibration on a new dataset. A generated label, a normalized compatibility distribution, a supervised class-probability estimate, and an analytical conditional probability are distinct outputs even when they share a JSON shape. This manuscript treats their origin, declared meaning and empirical validation as separate parts of the decision contract.
+{{PACKAGE_NAME}} is a Python client and evaluation toolkit for that problem. It began as a typed adapter to TypeSafe's System One surface and now includes pure composition, provider dispatch, a batch evaluator, a decision loop, a frozen benchmark protocol, and exact inference over finite discrete Bayes nets. This report describes version {{PACKAGE_VERSION}} (Python {{PACKAGE_PYTHON_MIN}} or newer) and the evidence selected for this edition. It does not report a new training method, a provider ranking, or a deployment guarantee. Terms are collected in [@sec:glossary].
 
-## The problem this package solves
+## Definitions
 
-The initial package implemented the native System One surface: typed questions, response validation, transport errors and pure composition. Its extension addresses a broader methodological need: compare local open-source runtimes, hosted decision endpoints, constrained chat models and fixed supervised references without silently making their outputs or experimental conditions equivalent. An orchestration layer must retain unsupported tasks and failed attempts, distinguish selection from evaluation, and account for unresolved costs before admitting more requests.
+::: {.definition #def:question-set title="Question set"}
+A *question set* is a state $x$ and a finite mapping from caller-chosen identifiers to questions. Each question declares `noul`, `choice`, or `score` with instructions and criteria. A response is *admissible* for that set when every requested identifier is present exactly once and each answer has the shape declared for its primitive. Builders validate the request; the parser validates the response. Neither establishes that the selected value is correct.
+:::
 
-{{PACKAGE_NAME}} provides four connected components:
+::: {.definition #def:admissible-row title="Admissible probability row"}
+Let $p=(p_1,\dots,p_K)$ be a reported row over $K$ outcomes and $d$ an optional declared decimal precision. The row is *admissible* when every $p_k$ is finite and nonnegative and
+$$
+\left|\sum_{k=1}^{K} p_k - 1\right| \le 10^{-6} + K\cdot\frac{1}{2}10^{-d},
+$$ {#eq:mass}
+where the second term applies only when every entry matches $d$ decimal places. The parser retains the reported values; it never renormalizes a row or replaces an out-of-range value. A row that fails the allowance raises.
+:::
 
-- **Typed primitives**: ergonomic builders (`noul()`, `choice()`, `score()`) and a `QuestionSet` container, with strict request and response validation.
-- **Provider adapters**: synchronous and asynchronous native clients, plus a benchmark backend boundary for native decisions, constrained generated values and local references. Capabilities and probability meanings remain explicit.
-- **Composable policies**: pure functions over answers (`composite_score`, `confidence_gate`, `route`, `pick`), validation-selected gates and cascade replay. Policy selection and executed policy timing have separate evidence requirements.
-- **A reproducible evaluation protocol**: frozen dataset views, question and option order, source/runtime identities, per-attempt receipts, planned denominators, cost admission and offline reports. Real HTTP and owned-process fixtures test failure paths without substituting a fixture result for model execution.
+[@def:admissible-row] separates numerical validity from meaning. A row can be valid and concentrated, valid and poorly calibrated, or invalid because its mass exceeds the allowance. [@eq:mass] is the implemented budget, not a claim that the latent distribution is exactly normalized.
 
-The contribution is a modular implementation and an auditable study design, rather than a new learning algorithm or a claim that one provider is universally superior. Following the multi-axis evaluation motivation of HELM [@liang2023helm], the protocol exposes quality, probability interpretation, selective coverage, reliability, latency and cost together. The selected evidence is heterogeneous: historical hosted measurements, completed CPU comparator studies, partial native execution and a failed hosted capability probe. Their boundaries are part of the results, not omissions to be concealed by reporting only successful predictions.
+::: {.definition #def:selective-policy title="Selective policy"}
+A *selective policy* is a rule $a_\tau(x)\in\{0,1\}$ that accepts or rejects a decision at threshold $\tau$. Its coverage and accepted risk are
+$$
+C(\tau)=\mathbb{E}[a_\tau(X)],\qquad
+R(\tau)=\frac{\mathbb{E}[a_\tau(X)\,\ell(\hat Y,Y)]}{C(\tau)}
+$$ {#eq:selective}
+when coverage is positive, where $\ell$ is the declared loss. Rejection without a fallback is not a correct decision. The package supplies gate and routing mechanics; the threshold, loss, and fallback remain application policy.
+:::
 
-## Reader's guide
+The quantities in [@eq:selective] are narrower than a distribution-free risk guarantee. The benchmark scans thresholds on validation groups, records a Wilson upper bound, and freezes the policy before test evaluation. Scanning the same validation data makes the bound descriptive rather than simultaneous.
 
-[@sec:jev_model] distinguishes native decision contracts from constrained generation and discusses probability semantics. [@sec:methodology] defines the modular implementation, metrics, selective policies and exact graphical inference. [@sec:integration_surfaces] describes its software interfaces. [@sec:results] separates historical observations from current selected comparator and execution evidence. [@sec:experimental_setup] records datasets, splits, controls and measurement units; [@sec:reproducibility] explains exact evidence selection and regeneration. [@sec:scope] relates the approach to forecasting, selective prediction, cost-aware cascades and benchmark-overlap research, and identifies the remaining limits.
+::: {.definition #def:attempt-receipt title="Attempt receipt"}
+An *attempt receipt* is an immutable record binding a run, cell, and physical attempt identity to the request identity, terminal status, retained usage fields, reported or reserved charge, and any error text. A started attempt without a terminal outcome is *unresolved*, not completed. Missing billing metadata remains unknown; a successful HTTP status does not supply a charge.
+:::
+
+[@def:attempt-receipt] is the accounting unit for [@sec:operations]. It prevents treating a planned cell as executed, a token count as a dollar charge, or a missing observation as zero.
+
+## Threat model
+
+The design addresses seven threats. **Ambiguous decoding** covers duplicate JSON keys, nonstandard `NaN` or `Infinity`, overflowing numbers, duplicate YAML keys, aliases, and unsafe tags; `_json.py` and `_yaml.py` reject them before planning or answer interpretation. **Semantic substitution** covers a label, compatibility distribution, training-label frequency, and analytical conditional probability sharing one JSON shape; the package records declared meaning and leaves undocumented meaning unknown. **Silent repair** covers renormalizing a row, clipping a zero before log loss, or inferring a missing charge; the implementation retains the deviation, infinite loss, or unknown charge. **Unsupported capacity** covers a task, vocabulary, input length, or primitive that does not fit a backend; the benchmark retains the cell as unsupported instead of shortening the state or substituting another model. **Accounting ambiguity** covers catalog price, reported charge, reserved liability, and local compute cost; admission requires a sourced conservative liability, and unknown billing stops hosted admission unless a reviewed bound is accepted for an identified finished attempt. **Policy overconfidence** covers confidence that need not estimate the probability a decision is correct [@typesafe2026confidence; @guo2017calibration]; gate thresholds remain caller-owned and frozen policies are evaluated on data not used for selection. **Evidence drift** covers a moving website, newest-file heuristic, or rebuilt figure; selected inputs are SHA-256-bound, the documentation snapshot has a manifest, and figures and variables consume the same selection.
