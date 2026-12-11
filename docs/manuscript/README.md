@@ -25,9 +25,12 @@ and regenerate the token map and figures from the selected inputs.
 The report uses the template's auto-numbered formalism, equation, figure, and
 table labels (`[@def:...]`, `[@prop:...]`, `[@eq:...]`, `[@fig:...]`,
 `[@tbl:...]`). The template pipeline resolves them with `formalism.lua` and
-`pandoc-crossref`. The in-repo standalone renderer below resolves only section,
-figure, and table references and rejects other bracketed cross-references, so
-the pinned-template path is required for this edition.
+`pandoc-crossref`. The in-repo standalone renderer below converts citation-form
+references for `sec`, `fig`, `tbl`, `def`, `prop`, `eq`, `thm`, `lem`, `cor`,
+`rem`, and `ax` labels to LaTeX `\ref` and rejects any other citation-form
+cross-reference, but it does not invoke those two filters. Without them,
+definitions and propositions are not numbered and display-equation labels are
+not emitted, so the pinned-template path is required for this edition.
 
 ```bash
 uv run --locked --no-sync python scripts/render_pdf.py \
