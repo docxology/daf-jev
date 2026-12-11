@@ -4,7 +4,7 @@ A decision client must distinguish a request that never reached a provider from 
 
 ## Interfaces
 
-The `daf-jev` console script exposes `ask`, `evaluate`, `models`, `docs-verify`, `serve`, `providers`, `posteriors-load`, `posteriors-reask`, `stack-member`, and `benchmark`. The CLI parses arguments, delegates, and serializes JSON; it owns no retry policy, answer parser beyond the shared one, or thresholds. `serve` launches the MCP server over stdio only; the `mcp` package is optional and never imported by core modules. The skill and examples are documentation surfaces; model-backed examples skip without a key, and `providers_example.py` uses an injected transport. The benchmark CLI is the only surface that performs explicit preparation, catalog snapshots, planning, execution, resume, and reporting. Planning and reporting are inference-free.
+The `daf-jev` console script exposes `ask`, `evaluate`, `models`, `docs-verify`, `verification-status`, `serve`, `providers`, `posteriors-load`, `posteriors-reask`, `stack-member`, and `benchmark`. The CLI parses arguments, delegates, and serializes JSON; it owns no retry policy, answer parser beyond the shared one, or thresholds. `serve` launches the MCP server over stdio only; the `mcp` package is optional and never imported by core modules. The skill and examples are documentation surfaces; model-backed examples skip without a key, and `providers_example.py` uses an injected transport. The benchmark CLI is the only surface that performs explicit preparation, catalog snapshots, planning, execution, resume, and reporting. Planning and reporting are inference-free.
 
 ## Failure taxonomy
 

@@ -4,7 +4,7 @@ The layers of [@fig:architecture] support two execution styles. The batch evalua
 
 ## Batch evaluation
 
-`Evaluator` runs one question set over many states. The synchronous path uses a thread pool; the asynchronous path uses `asyncio.Semaphore` on the caller's loop. Each state receives an evaluation record with answers, measured latency, and an optional error. A malformed state or transport failure is captured in that record and never aborts the batch. The summary aggregates completed records and retains failures. The asynchronous entry point closes its client at batch end, including cancellation; this single-use lifecycle is intentional for the legacy harness.
+`Evaluator` runs one question set over many states. The synchronous path uses a thread pool; the asynchronous path uses `asyncio.Semaphore` on the caller's loop. Each state receives an evaluation record with answers, measured latency, and an optional error. A malformed state or transport failure is captured in that record and never aborts the batch. The summary reports the failure count, aggregates token totals and per-question statistics over successful responses, and computes latency over every record, including failed ones. The asynchronous entry point closes its client at batch end, including cancellation; this single-use lifecycle is intentional for the legacy harness.
 
 ## Decision loop
 
