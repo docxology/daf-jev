@@ -511,10 +511,11 @@ network use.
 ### Live receipts
 
 The committed artifacts come from a real end-to-end run (provider
-`openrouter`, model `jev-latest`, two batched asks: topology proposal
-plus the full 8-CPT elicitation). Exact posteriors under cumulative
-evidence — P(tub) climbs 0.120 → 0.371 → 0.434 as x-ray and dyspnea
-arrive:
+`openrouter`, model `jev-latest`, two batched asks: a topology proposal
+and the full 8-CPT elicitation). The net and GraphSpec use the reference
+Asia edges; the separate proposal is recorded in `receipts.json`. Exact
+posteriors under cumulative evidence — P(tub) climbs 0.120 → 0.371 →
+0.434 as x-ray and dyspnea arrive:
 
 | evidence | P(tub) | P(lung) | P(bronc) |
 | --- | --- | --- | --- |
@@ -527,7 +528,8 @@ Committed run artifacts (reproduce with the command above; keyless runs
 skip cleanly):
 
 - [`asia_graphspec.json`](output/experiments/asia/asia_graphspec.json) —
-  the elicited net as GraphSpec `dafjev.bayesnet/1`
+  the elicited net over the reference Asia edges as GraphSpec
+  `dafjev.bayesnet/1`
 - [`network.png`](output/experiments/asia/network.png) — layered DAG
   layout
 - [`posterior_trajectory.png`](output/experiments/asia/posterior_trajectory.png) —
@@ -637,8 +639,9 @@ uv sync --extra mcp
 uv run daf-jev serve          # stdio; --transport stdio is the only choice
 ```
 
-Tools (each returns JSON-safe values; keys resolve per call from env or
-`.env`, and a missing API key surfaces as a tool error):
+Tools (each returns JSON-safe values; the API-calling tools resolve keys per
+call from env or `.env`, and a missing key surfaces as a tool error; tools
+marked no API call need no key):
 
 | Tool | What it does |
 | --- | --- |
