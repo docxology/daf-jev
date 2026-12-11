@@ -859,7 +859,7 @@ hardcoded in the prose.
 
 ```bash
 uv sync --extra dev --extra figures --extra benchmark
-uv run python scripts/generate_figures.py --include-study  # selected 13-figure manuscript registry
+uv run python scripts/generate_figures.py --include-study  # selected 15-figure manuscript registry
 uv run python scripts/generate_figures.py --only batching   # single figure by name
 ```
 
