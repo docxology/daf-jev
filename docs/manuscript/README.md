@@ -1,10 +1,14 @@
 # DAF-JEV manuscript
 
-The numbered Markdown files are the maintained paper. [`config.yaml`](config.yaml)
-defines paper metadata, [`references.bib`](references.bib) holds the citations,
-and [`evidence.json`](evidence.json) binds each selected result to its SHA-256.
-See the [documentation index](../README.md) and [reproducibility guide](../reproducibility.md)
-for the project and its evidence requirements.
+The numbered Markdown files are the maintained report. They are ordered as an
+abstract; scope, definitions, and threat model; architecture and contract;
+operations and failure modes; evidence; verification; limitations and
+discussion; glossary; and references. [`config.yaml`](config.yaml) defines paper
+metadata, [`references.bib`](references.bib) holds the citations, and
+[`evidence.json`](evidence.json) binds each selected result to its SHA-256. See
+the [documentation index](../README.md) and
+[reproducibility guide](../reproducibility.md) for the project and its evidence
+requirements.
 
 ## Standalone PDF
 
@@ -17,6 +21,13 @@ When validating the layout, use the checked-in, previously validated token map
 and figures. For current source statistics, first capture and select
 [verification evidence](../reproducibility.md#retained-verification-for-exact-offline-regeneration)
 and regenerate the token map and figures from the selected inputs.
+
+The report uses the template's auto-numbered formalism, equation, figure, and
+table labels (`[@def:...]`, `[@prop:...]`, `[@eq:...]`, `[@fig:...]`,
+`[@tbl:...]`). The template pipeline resolves them with `formalism.lua` and
+`pandoc-crossref`. The in-repo standalone renderer below resolves only section,
+figure, and table references and rejects other bracketed cross-references, so
+the pinned-template path is required for this edition.
 
 ```bash
 uv run --locked --no-sync python scripts/render_pdf.py \
