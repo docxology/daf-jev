@@ -1,35 +1,96 @@
-# Decision Interfaces: Native Judgments, Generated Values, and Probability Meaning {#sec:jev_model}
+# Architecture and Contract: Interfaces and Probability Meaning {#sec:contract}
 
-The original native interface is documented by TypeSafe's retained System One snapshot. Its statements about training, architecture and performance are vendor claims, distinguished here from the package's validation rules and selected measurements. The wider benchmark interface also supports generated values and supervised references; compatibility with that interface does not establish identical uncertainty semantics.
+The package is a strict layering: CLI commands, MCP tools, scripts, and benchmarks sit over pure composition, which sits over typed primitives and wire records, which sit over explicit transport and backend boundaries. [@fig:architecture] shows the module graph. Composition and primitives import no I/O machinery, so decision patterns are testable against constructed answers without a network stand-in.
 
-## The native decision contract
+::: {#fig:architecture}
 
-TypeSafe positions Jev as a component supplying narrow judgments to application-owned control flow [@typesafe2026systemone]. Its documented RLCD objective aims at calibrated decisions [@typesafe2026systemoneconcept]. The manuscript does not infer achieved calibration, correctness or deployment suitability from that objective. Third-party launch coverage remains historical commentary, rather than evidence for a model's present behavior [@register2026jev; @orcarouter2026jev].
+```mermaid
+flowchart TB
+  subgraph Surface["Ergonomic surface"]
+    CLI["CLI: cli.py"]
+    MCP["MCP server: mcp_server.py"]
+    Scripts["scripts / benchmarks"]
+  end
+  subgraph Logic["Pure logic"]
+    Compose["compose.py"]
+    Primitives["primitives.py"]
+    Types["_types.py"]
+  end
+  subgraph Boundary["Explicit I/O boundary"]
+    Client["client.py"]
+    HTTP["_http.py transport"]
+    Backends["benchmark backends"]
+    Graphical["graphical.py inference"]
+  end
+  CLI --> Client
+  MCP --> Client
+  CLI --> Compose
+  MCP --> Compose
+  Scripts --> Backends
+  Scripts --> Graphical
+  Client --> HTTP
+  Client --> Types
+  Compose --> Types
+  Primitives --> Types
+  Backends --> Types
+```
+<!-- alt: A layered module graph. CLI, MCP, and scripts sit at the top; compose, primitives, and wire types form a pure-logic middle; client, transport, benchmark backends, and graphical inference form an explicit I/O boundary at the bottom. Arrows point downward from surfaces to logic and from logic to I/O. -->
 
-A native request carries a state and caller-keyed questions. The documented primitives are [@typesafe2026apidocs; @typesafe2026primitives]:
+*Module layering in `src/daf_jev/`. The pure-logic layer has no network access; the CLI and MCP server are thin adapters over the client and composition functions.*
 
-- **`noul`**: a declared probability for a binary condition, optionally described by contrasting true/false criteria.
-- **`choice`**: a selected label, a distribution over the complete named vocabulary, and a scalar confidence field.
-- **`score`**: a possibly fractional rating over ordered level indices, with its level legend, distribution and confidence field.
+:::
 
-Native clients validate response shape, finite numeric values and question compatibility. Benchmark adapters retain available usage and request identifiers in attempt receipts, including when later semantic parsing fails. These checks establish an admissible response under the stated contract; they do not establish that the selected label is correct. Missing usage, resolved provider or billing fields remain unavailable rather than being inferred from a successful status code.
+## Wire contract
 
-## Documented isolation and backend capacity
+The native request carries a state and caller-keyed questions [@typesafe2026apidocs; @typesafe2026primitives]. [@tbl:primitives] summarizes the implemented shapes.
 
-TypeSafe describes questions as independently evaluated within a parallel request [@typesafe2026systemone; @typesafe2026patterns]. That supports the documented batching pattern, but independence is a provider claim to test when comparing actual runtimes. The package can express isolated questions without proving a backend's internal computation is isolated. A paired experiment with identical state, questions and options is needed to assess whether batching changes predictions.
+| Primitive | Request criteria | Answer fields |
+|---|---|---|
+| `noul` | Instructions and optional true/false criteria | Declared probability for the binary condition |
+| `choice` | Instructions and a non-empty option vocabulary | Selected label, distribution over the vocabulary, scalar confidence |
+| `score` | Instructions and at least two ordered levels | Probability-weighted score, level legend, level distribution, scalar confidence |
 
-Capacity is profile-specific: question count, complete option vocabulary, input size and supported primitive types must all fit. A broad catalog context field alone does not establish how a native server tokenizes multiple questions or bills their aggregate input. Oversized or uncertain inputs remain planned unsupported cells; the evaluation does not shorten states, drop rare classes or substitute another model to improve completion.
+: The three native question primitives and the answer fields the parser requires. Builders validate requests eagerly; the parser validates responses before composition. {#tbl:primitives}
 
-## Constrained generation is a separate instrument
+[@tbl:primitives] is a shape contract, not a correctness contract. The parser for [@def:question-set] rejects unknown answer types, malformed required fields, non-finite numbers, and rows outside the allowance of [@def:admissible-row]. It does not check that the label is right, that confidence is meaningful, or that the provider used the assumed tokenization. Strict decoding rejects duplicate keys, nonstandard `NaN` and `Infinity`, overflowing numbers, and ambiguous YAML constructs rather than choosing one of two purported values.
 
-Guided decoding can restrict a language model's output to a formal language [@willard2023guided]. The chat adapter supplies a strict per-request JSON schema containing all required question identifiers, full choice enumerations and numeric bounds. Official OpenRouter documentation describes structured outputs, while warning that support and enforcement depend on the selected endpoint [@openrouter2026structured]. The adapter therefore validates returned values itself.
+## Probability meaning
 
-A generated label or bounded scalar remains a generated value. No one-hot belief or confidence is manufactured from it. Token likelihoods, where available, concern token sequences and need an independently justified mapping before they can be treated as probabilities over decision outcomes. Native Decisions and generated chat also use distinct documented endpoints [@openrouter2026decisions]; catalog discovery and documentation availability do not prove a particular authenticated request will succeed.
+Validity, concentration, and calibration are distinct. A distribution is valid when it satisfies [@def:admissible-row]; it is concentrated when it favors few outcomes; it is calibrated when its stated probabilities match observed frequencies. A concentrated but systematically wrong forecast can be valid and poorly calibrated. Forecasting theory separates calibration from sharpness and motivates proper scoring rules [@gneiting2007proper].
 
-## Probability validity, concentration and calibration
+For a genuine distribution $p$ and hard label $y$, multiclass Brier loss is
 
-Numerical validity asks whether a distribution is finite, nonnegative and has the permitted total mass. Concentration asks how strongly that distribution favors particular outcomes. Calibration concerns its relationship to observed outcomes; a concentrated but systematically wrong forecast can be valid and poorly calibrated. Forecasting theory distinguishes calibration from sharpness and motivates evaluating both with proper scoring rules [@gneiting2007proper].
+$$
+B(p,y)=\sum_{k=1}^{K}\left(p_k-\mathbf{1}\{y=k\}\right)^2.
+$$ {#eq:brier}
 
-The benchmark retains declared meanings such as training-label frequency, estimated class probability and analytical conditional probability. A native row with undocumented meaning stays unknown. Its distribution can still be compared descriptively with a labeled target, but a numeric score does not convert compatibility weights into established posterior beliefs. Provider confidence fields and entropy-derived statistics likewise do not automatically estimate the probability that a selected decision is correct [@typesafe2026confidence; @guo2017calibration].
+[@eq:brier] descends from probabilistic forecast verification [@brier1950verification]. The binary Brier loss is separately named and equals half the multiclass expression on an exact two-class simplex; the convention must be declared when scores are compared. Strict propriety incentivizes reporting the true distribution in expectation, not guaranteeing that a model has learned it. A rounded row can pass its allowance while its mass differs from one; the report retains that deviation, so scores describe the supplied approximation. A rounded zero can give infinite reported log loss without identifying the latent probability as zero. Provider confidence and entropy statistics do not automatically estimate the probability that a decision is correct [@typesafe2026confidence; @guo2017calibration].
 
-Historical self-agreement is narrower still. Repeating a wrong answer consistently produces a stable modal label. Agreement with that label measures repeat behavior, not correctness against an independent target. The historical reliability diagram in [@sec:results] is explicitly a proxy-agreement diagram. Application-owned gates require labeled validation for their actual loss and coverage objective, followed by evaluation of the frozen policy.
+
+## Composition
+
+The composition layer implements the documented patterns as pure functions [@typesafe2026patterns]. The central scalar is the expected level index under a supplied distribution, optionally reweighted by finite caller weights:
+
+$$
+q_i=\frac{p_i w_i}{\sum_{j=1}^{K}p_j w_j},
+\qquad
+S=\sum_{i=1}^{K} q_i\, i.
+$$ {#eq:composite}
+
+[@eq:composite] is scale-invariant: only weight ratios matter. The implementation accumulates duplicate integer spellings of one level, validates probabilities on both paths, rejects a non-positive weight sum or zero weighted mass, and requires a finite result.
+
+::: {.proposition #prop:composite-invariance}
+For nonnegative finite weights with positive total weight, the composite score of [@eq:composite] lies within the range of the sorted level indices, and multiplying every weight by a positive constant leaves the score unchanged.
+:::
+
+[@prop:composite-invariance] follows from $q$ being a probability distribution on the level indices. Negative weights are accepted for scale-invariant reweighting but void the range guarantee. The weighted score is a caller-owned aggregation, not a learned utility model. `confidence_gate` returns the answer's primary value when confidence meets the caller's threshold and the `below` verdict otherwise. `route` dispatches a `choice` label to a registered handler, gated on confidence, with an optional fallback; `pick` applies the same dispatch across a mapping and skips answers without a `choice` field. These are policy mechanics, not recommendations; [@def:selective-policy] states what must be measured before a gate is useful.
+
+## Graphical contract
+
+The graphical layer represents finite discrete variables, a directed acyclic graph, and complete conditional probability tables. Exact variable elimination computes
+
+$$
+P(q\mid e)=\frac{\sum_z\prod_i P(x_i\mid \mathrm{pa}_i)}{P(e)},
+$$ {#eq:posterior}
+
+where the numerator fixes query and evidence assignments and sums hidden variables. Zero-probability evidence has no conditional distribution and raises. Exactness concerns the calculation under the supplied factorization, not whether the factors describe the world. Elimination order and induced width can make computation expensive even for modest networks [@dechter1999bucket]. The `dafjev.bayesnet/1` GraphSpec JSON is a cross-repo contract; changing its row or shape semantics requires both repositories to land in the same wave.
