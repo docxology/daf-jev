@@ -388,7 +388,7 @@ upstream (`docxology/daf-jev`). Repository-local guidance lives in this file.
 - `docs/manuscript/` — 10 sections (`00_abstract.md` …
   `08_scope_and_related_work.md`, `99_references.md`) + `preamble.md` +
   `config.yaml` + `references.bib`
-  (32 entries). Prose only: every measured number is a `{{TOKEN}}`
+  (33 entries). Prose only: every measured number is a `{{TOKEN}}`
   placeholder (see invariants).
 - `docs/manuscript/render/` — render inputs for the standalone PDF renderer
   (`preamble.tex`, `cover.tex`), consumed by `scripts/render_pdf.py`.
