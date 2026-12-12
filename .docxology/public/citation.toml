@@ -6,5 +6,5 @@
 authors = ["Daniel Ari Friedman"]  # array — add co-authors as needed
 title = "daf-jev"           # human-readable project title
 orcid = "0000-0001-6232-9096"     # primary author's ORCID
-year = ""                        # release/publication year, e.g. "2026"
-url = ""                         # canonical repo or citation URL
+year = "2026"                    # release/publication year, e.g. "2026"
+url = "https://github.com/docxology/daf-jev"  # canonical repo or citation URL

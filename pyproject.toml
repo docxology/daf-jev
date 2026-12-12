@@ -7,7 +7,7 @@ build = ["setuptools>=77.0.3"]
 
 [project]
 name = "daf-jev"
-version = "0.7.2"
+version = "2026.12.12"
 license = "MIT"
 license-files = ["LICENSE"]
 description = "Typed decision interfaces, modular orchestration, and reproducible local and hosted model evaluation"
