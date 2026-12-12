@@ -1,5 +1,9 @@
 # Changes
 
+## [2026.12.12] - 2026-12-12
+
+- Adopt calendar versioning (YYYY.M.D); no functional change.
+
 ## 0.7.2
 
 Native Jev hosting now has a sourced input-window billing contract, per-attempt

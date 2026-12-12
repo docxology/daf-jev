@@ -102,7 +102,7 @@ from daf_jev.stack_roster import (
     parse_roster,
 )
 
-__version__ = "0.7.2"
+__version__ = "2026.12.12"
 
 __all__ = [
     "COIN",

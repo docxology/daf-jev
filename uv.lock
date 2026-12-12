@@ -383,7 +383,7 @@ wheels = [
 
 [[package]]
 name = "daf-jev"
-version = "0.7.2"
+version = "2026.12.12"
 source = { editable = "." }
 dependencies = [
     { name = "httpx" },
