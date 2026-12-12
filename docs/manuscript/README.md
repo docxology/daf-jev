@@ -43,6 +43,17 @@ then open the PDF and verify its sections, references, figures, and text across
 all pages. The saved map used for layout checks retains its original source and
 test statistics.
 
+### Canonical fallback
+
+A uniform `pandoc … [0-9][0-9]_*.md` fallback is not available for this
+manuscript. The numbered chapters are templates with 79 unhydrated `{{…}}`
+variables, and the definitions, propositions, equations and figures are
+resolved by the pinned-template hydration and figure-registry path below.
+Running the uniform command leaves those variables literal, so it does not
+produce a valid edition. `filters/mermaid.lua` and `filters/formalism.lua` are
+vendored here for the template path; `scripts/render_pdf.py` does not invoke
+them, as noted above.
+
 ## Pinned template PDF
 
 The [template exemplar](https://github.com/docxology/template/tree/8b2af45ba858e8419e1d9452610c261344ee8e6c/projects/templates/template_code_project/manuscript)
