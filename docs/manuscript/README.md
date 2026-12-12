@@ -10,7 +10,20 @@ the [documentation index](../README.md) and
 [reproducibility guide](../reproducibility.md) for the project and its evidence
 requirements.
 
-## Standalone PDF
+## Sections
+
+- [`00_abstract.md`](00_abstract.md) — Abstract
+- [`01_introduction.md`](01_introduction.md) — Scope, definitions and threat model
+- [`02_the_jev_model.md`](02_the_jev_model.md) — Interfaces and probability meaning
+- [`03_methodology.md`](03_methodology.md) — Composition and evaluation protocol
+- [`04_integration_surfaces.md`](04_integration_surfaces.md) — Operations and failure modes
+- [`05_results.md`](05_results.md) — Selected measurements and execution coverage
+- [`06_experimental_setup.md`](06_experimental_setup.md) — Protocols, datasets and measurement units
+- [`07_reproducibility.md`](07_reproducibility.md) — Tests, evidence selection and render gates
+- [`08_scope_and_related_work.md`](08_scope_and_related_work.md) — Limitations and discussion
+- [`99_references.md`](99_references.md) — Glossary and references
+
+## Render
 
 From a clean DAF-JEV checkout, install Pandoc 3.11, XeLaTeX, BibTeX, the packages
 listed in [`render/preamble.tex`](render/preamble.tex), the Latin Modern Roman
