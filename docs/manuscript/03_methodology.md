@@ -10,25 +10,7 @@ The layers of [@fig:architecture] support two execution styles. The batch evalua
 
 `Decider` implements observe, compose, ask, gate, fail-open, act. [@fig:decision-loop] shows the control flow. The loop renders a state, builds a question set, asks the client, applies an optional confidence gate, maps answers to a typed action, and falls back to a deterministic floor action whenever anything is missing or wrong. `decide()` never raises; the fallback hook is the floor and must not raise.
 
-::: {#fig:decision-loop}
-
-```mermaid
-flowchart LR
-  Observe["Observe state"] --> Compose["Compose questions"]
-  Compose --> Ask["Ask client"]
-  Ask --> Gate{"Gate"}
-  Gate -->|accept| Map["Map answers to action"]
-  Gate -->|reject| Fallback["Fail-open floor"]
-  Ask -->|error| Fallback
-  Map -->|error| Fallback
-  Map --> Act["Act"]
-  Fallback --> Act
-```
-<!-- alt: A left-to-right decision loop. The state is observed, questions are composed, the client is asked, and a gate either accepts the answers for mapping to an action or sends control to a deterministic fallback. Ask and mapping errors also reach the fallback. Both the mapped action and the fallback terminate in the act step. -->
-
-*The `Decider` loop in `decider.py`. Every fallback is classified into a closed reason taxonomy and emitted as a JSON-safe `DecisionEvent`.*
-
-:::
+![The `Decider` loop in `decider.py`. Every fallback is classified into a closed reason taxonomy and emitted as a JSON-safe `DecisionEvent`.](../../output/figures/decision-loop.png){#fig:decision-loop width=92% alt="A left-to-right decision loop. The state is observed, questions are composed, the client is asked, and a gate either accepts the answers for mapping to an action or sends control to a deterministic fallback. Ask and mapping errors also reach the fallback. Both the mapped action and the fallback terminate in the act step."}
 
 The reasons are `not_asked`, `no_key`, `client_error`, `latched`, `budget`, `breaker`, `compose_error`, `ask_error`, `gate`, `mapping_error`, and `error`. A client factory that raises or returns `None` latches `client_error`; `max_consecutive_failures` latches `latched`. A cache hit and a `should_ask` veto retain precedence. Paid usage and request identifiers survive gate and mapping fallbacks, so a fallback action does not erase the fact that a request was made.
 
@@ -42,7 +24,7 @@ Planning and reporting perform no inference. Catalog retrieval is a separate pub
 Every planned benchmark cell has exactly one reported terminal status: completed, unsupported, failed, unresolved, or unattempted. A started cell without a terminal outcome is unresolved; a cell that never started is unattempted; an inapplicable task/backend pair is unsupported. The statuses are disjoint and their union is the frozen planned obligation.
 :::
 
-[@prop:status-partition] is the reporting invariant behind the coverage figures and tables. It prevents a difficult or unsupported arm from disappearing from the denominator. Attempted-outcome coverage and planned-decision coverage are separate: the first describes the observed subset, the second the entire obligation.
+[The status-partition proposition](#prop:status-partition) is the reporting invariant behind the coverage figures and tables. It prevents a difficult or unsupported arm from disappearing from the denominator. Attempted-outcome coverage and planned-decision coverage are separate: the first describes the observed subset, the second the entire obligation.
 
 ## Graphical inference and elicitation
 

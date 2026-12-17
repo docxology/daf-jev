@@ -1,0 +1,28 @@
+flowchart TB
+  subgraph Surface["Ergonomic surface"]
+    CLI["CLI: cli.py"]
+    MCP["MCP server: mcp_server.py"]
+    Scripts["scripts / benchmarks"]
+  end
+  subgraph Logic["Pure logic"]
+    Compose["compose.py"]
+    Primitives["primitives.py"]
+    Types["_types.py"]
+  end
+  subgraph Boundary["Explicit I/O boundary"]
+    Client["client.py"]
+    HTTP["_http.py transport"]
+    Backends["benchmark backends"]
+    Graphical["graphical.py inference"]
+  end
+  CLI --> Client
+  MCP --> Client
+  CLI --> Compose
+  MCP --> Compose
+  Scripts --> Backends
+  Scripts --> Graphical
+  Client --> HTTP
+  Client --> Types
+  Compose --> Types
+  Primitives --> Types
+  Backends --> Types
