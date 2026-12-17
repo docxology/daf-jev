@@ -445,7 +445,9 @@ wire path is silently coerced.
     network); the global `--provider` flag selects the backend for every
     command (invalid keys are usage errors, exit 2). Details in the
     Provider dispatch section.
-  - All output JSON to stdout; exit 0 ok, 2 usage, 1 runtime error.
+  - Result-producing commands write JSON to stdout. `serve` reserves stdout
+    for MCP protocol messages over stdio. Exit 0 indicates success, 2 usage,
+    and 1 runtime error.
 - `__init__.py` — eager imports only (no ImportError guards). Public exports
   (listed in `src/daf_jev/__init__.py`, including `__version__`): the wire/client/compose/evaluate/decider/
   provider-dispatch core plus the jaggedness fixtures and statistics
