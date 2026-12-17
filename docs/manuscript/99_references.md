@@ -1,8 +1,8 @@
 # Glossary {#sec:glossary}
 
-**Admissible row.** A reported probability row that is finite, nonnegative, and within the declared mass allowance of [@def:admissible-row]; admissibility does not establish meaning or correctness.
+**Admissible row.** A reported probability row that is finite, bounded entrywise between zero and one, and within the declared mass allowance of [the admissible-row definition](#def:admissible-row); admissibility does not establish meaning or correctness.
 
-**Attempt receipt.** The immutable record of one physical attempt, including request identity, terminal status, usage, charge fields, and error text [@def:attempt-receipt].
+**Attempt receipt.** The immutable record of one physical attempt, including request identity, terminal status, usage, charge fields, and error text [the attempt-receipt definition](#def:attempt-receipt).
 
 **Cell.** The benchmark scheduling unit. A cell can contain several question-level decisions and several physical requests.
 
@@ -16,7 +16,7 @@
 
 **Proxy agreement.** Agreement with the modal answer across repeated calls on the same state. It measures repeat stability, not correctness against an independent label.
 
-**Selective policy.** An acceptance rule with a threshold, a decision loss, and a fallback, evaluated through coverage and accepted risk [@def:selective-policy].
+**Selective policy.** An acceptance rule with a threshold, a decision loss, and a fallback, evaluated through coverage and accepted risk [the selective-policy definition](#def:selective-policy).
 
 **Unresolved.** A started cell or attempt without a terminal outcome. It is not completed and not equivalent to a never-started cell.
 

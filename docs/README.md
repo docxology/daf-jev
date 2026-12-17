@@ -6,6 +6,8 @@ Documentation for daf-jev.
 
 **Docs:**
 
+- [API and integration index](api/README.md) — maintained Python, CLI, MCP and data interfaces.
+
 - [ARCHITECTURE.md](ARCHITECTURE.md) — the design contract:
   [Wire facts](ARCHITECTURE.md#wire-facts-verified) ·
   [Environment](ARCHITECTURE.md#environment) ·
@@ -22,7 +24,7 @@ Documentation for daf-jev.
   sections: [10. Sibling System One servers: jeff and kev](models.md#10-sibling-system-one-servers-jeff-and-kev) ·
   [11. Sibling ecosystem (second tier)](models.md#11-sibling-ecosystem-second-tier) ·
   [12. Jev as a factor source for graphical models](models.md#12-jev-as-a-factor-source-for-graphical-models)
-- [reference/](reference/) — the hashed TypeSafe docs snapshot
+- [TypeSafe reference map](reference-index.md) — navigation for the hashed upstream snapshot
   ([MANIFEST.json](reference/MANIFEST.json)); details below.
 - [providers.md](providers.md) — legacy dispatch and explicit local/hosted
   benchmark adapters, output semantics, capability evidence and accounting.

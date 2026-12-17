@@ -1,0 +1,10 @@
+flowchart LR
+  Observe["Observe state"] --> Compose["Compose questions"]
+  Compose --> Ask["Ask client"]
+  Ask --> Gate{"Gate"}
+  Gate -->|accept| Map["Map answers to action"]
+  Gate -->|reject| Fallback["Fail-open floor"]
+  Ask -->|error| Fallback
+  Map -->|error| Fallback
+  Map --> Act["Act"]
+  Fallback --> Act

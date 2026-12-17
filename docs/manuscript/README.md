@@ -25,6 +25,9 @@ requirements.
 
 ## Render
 
+The [filter guide](filters/README.md) and [standalone TeX guide](render/README.md)
+describe the source files used by the two rendering paths.
+
 From a clean DAF-JEV checkout, install Pandoc 3.11, XeLaTeX, BibTeX, the packages
 listed in [`render/preamble.tex`](render/preamble.tex), the Latin Modern Roman
 and Math fonts, and DejaVu Sans Mono. Install the Python dependencies with
@@ -35,15 +38,17 @@ and figures. For current source statistics, first capture and select
 [verification evidence](../reproducibility.md#retained-verification-for-exact-offline-regeneration)
 and regenerate the token map and figures from the selected inputs.
 
-The report uses the template's auto-numbered formalism, equation, figure, and
-table labels (`[@def:...]`, `[@prop:...]`, `[@eq:...]`, `[@fig:...]`,
-`[@tbl:...]`). The template pipeline resolves them with `formalism.lua` and
-`pandoc-crossref`. The in-repo standalone renderer below converts citation-form
-references for `sec`, `fig`, `tbl`, `def`, `prop`, `eq`, `thm`, `lem`, `cor`,
-`rem`, and `ax` labels to LaTeX `\ref` and rejects any other citation-form
-cross-reference, but it does not invoke those two filters. Without them,
-definitions and propositions are not numbered and display-equation labels are
-not emitted, so the pinned-template path is required for this edition.
+The report links directly to the labeled definition and proposition blocks.
+The Template formalism filter numbers those blocks without changing their
+anchors. Equations, figures, and tables retain the citation-form cross-references
+(`[@eq:...]`, `[@fig:...]`, `[@tbl:...]`) resolved by `pandoc-crossref`.
+The standalone renderer converts supported citation-form labels to LaTeX
+`\ref` and rejects unrecognized cross-references. It omits the canonical
+filters, so it does not number the formalism blocks or emit display-equation
+labels. Use the pinned Template build for the canonical edition.
+
+The [claim ledger](claim_ledger.yaml) traces the probability-row mass tolerance
+to the [parser constant](../../src/daf_jev/_types.py).
 
 ```bash
 uv run --locked --no-sync python scripts/render_pdf.py \
@@ -75,6 +80,11 @@ defines the Markdown, configuration, preamble, and bibliography layout. The
 reads `docs/manuscript/`. Use a disposable checkout of the same JEV commit as a
 [template working project](https://github.com/docxology/template/blob/8b2af45ba858e8419e1d9452610c261344ee8e6c/projects/README.md#L208-L223)
 so generated copies stay separate from the retained artifacts in your checkout.
+
+The [authored diagram assets](assets/diagrams/README.md) include offline
+Graphviz projections, alternative text and SHA-256 bindings for the four
+schematics. The preparation command below stages their PNGs and merges
+the supplemental registry into the disposable checkout.
 
 Install Python 3.14 or newer, Pandoc 3.11, `pandoc-crossref` v0.3.25a built for
 Pandoc 3.11, and the TeX packages and fonts from the standalone instructions.
@@ -108,6 +118,24 @@ figures = project / "output/figures"
 shutil.copyfile(matrix, figures / matrix.name)
 registry = figures / "figure_registry.json"
 entries = json.loads(registry.read_text())
+# Supplement the retained registry with the manuscript's authored diagrams.
+from hashlib import sha256
+
+diagrams = project / "docs/manuscript/assets/diagrams"
+supplement = json.loads((diagrams / "figure_registry.json").read_text())
+for label, entry in supplement.items():
+    source = project / entry["source"]
+    projection = project / entry["projection"]
+    asset = diagrams / entry["filename"]
+    for path, digest_field in (
+        (source, "source_sha256"),
+        (projection, "projection_sha256"),
+        (asset, "asset_sha256"),
+    ):
+        if sha256(path.read_bytes()).hexdigest() != entry[digest_field]:
+            raise ValueError(f"Diagram source binding mismatch: {path}")
+    shutil.copyfile(asset, figures / asset.name)
+    entries[label] = entry
 entries["fig:hosted_admission"] = {
     "label": "fig:hosted_admission",
     "filename": matrix.name,
