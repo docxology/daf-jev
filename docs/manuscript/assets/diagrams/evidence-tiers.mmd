@@ -1,0 +1,12 @@
+flowchart LR
+  Source["Source and dataset identity"] --> Tests["Unit and live-collection verification"]
+  Source --> Bench["Historical benchmark receipts"]
+  Source --> Studies["CPU, native, hosted study summaries"]
+  Tests --> Verification["Retained verification record"]
+  Bench --> Selection["evidence.json selection"]
+  Studies --> Selection
+  Verification --> Selection
+  Selection --> Variables["Manuscript variable map"]
+  Selection --> Figures["Selected figures"]
+  Variables --> Render["Rendered report"]
+  Figures --> Render

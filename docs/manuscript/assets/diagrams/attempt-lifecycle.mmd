@@ -1,0 +1,9 @@
+flowchart TB
+  Plan["Frozen plan and allocation"] --> Admit{"Admission"}
+  Admit -->|unknown or unreviewed billing| Stop["Stop hosted admission"]
+  Admit -->|approved liability| Reserve["Reserve shared liability"]
+  Reserve --> Transport["Transport attempt"]
+  Transport --> Receipt["Attempt receipt"]
+  Receipt --> Reconcile{"Reconcile charge"}
+  Reconcile -->|known charge| Next["Next planned cell"]
+  Reconcile -->|unknown charge| Stop

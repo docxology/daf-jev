@@ -1,0 +1,35 @@
+digraph flow {
+  graph [rankdir=TB, bgcolor="white", pad=0.22, nodesep=0.28, ranksep=0.50];
+  node [shape=box, style="rounded,filled", fillcolor="#eaf1f5", color="#24465a", fontname="DejaVu Sans", fontsize=17, margin="0.19,0.12"];
+  edge [color="#24465a", fontcolor="#172c39", fontname="DejaVu Sans", fontsize=14, arrowsize=0.8];
+  subgraph cluster_Surface {
+    label="Ergonomic surface"; fontname="DejaVu Sans"; fontsize=16; color="#a6bfce"; style=rounded;
+    CLI [label="CLI: cli.py"];
+    MCP [label="MCP server: mcp_server.py"];
+    Scripts [label="scripts / benchmarks"];
+  }
+  subgraph cluster_Logic {
+    label="Pure logic"; fontname="DejaVu Sans"; fontsize=16; color="#a6bfce"; style=rounded;
+    Compose [label="compose.py"];
+    Primitives [label="primitives.py"];
+    Types [label="_types.py"];
+  }
+  subgraph cluster_Boundary {
+    label="Explicit I/O boundary"; fontname="DejaVu Sans"; fontsize=16; color="#a6bfce"; style=rounded;
+    Client [label="client.py"];
+    HTTP [label="_http.py transport"];
+    Backends [label="benchmark backends"];
+    Graphical [label="graphical.py inference"];
+  }
+    CLI -> Client;
+    MCP -> Client;
+    CLI -> Compose;
+    MCP -> Compose;
+    Scripts -> Backends;
+    Scripts -> Graphical;
+    Client -> HTTP;
+    Client -> Types;
+    Compose -> Types;
+    Primitives -> Types;
+    Backends -> Types;
+}
