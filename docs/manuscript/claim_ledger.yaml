@@ -1,0 +1,7 @@
+# Evidence source for the absolute probability-row mass budget in eq:mass.
+claims:
+  - claim_id: "probability-row-mass-tolerance"
+    kind: "number"
+    value: 0.000001
+    artifact_path: "src/daf_jev/_types.py"
+    source: "src/daf_jev/_types.py::PROBABILITY_ROW_TOLERANCE (1e-6)"

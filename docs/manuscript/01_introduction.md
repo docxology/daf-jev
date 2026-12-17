@@ -11,14 +11,14 @@ A *question set* is a state $x$ and a finite mapping from caller-chosen identifi
 :::
 
 ::: {.definition #def:admissible-row title="Admissible probability row"}
-Let $p=(p_1,\dots,p_K)$ be a reported row over $K$ outcomes and $d$ an optional declared decimal precision. The row is *admissible* when every $p_k$ is finite and nonnegative and
+Let $p=(p_1,\dots,p_K)$ be a reported row over $K$ outcomes and $d$ an optional declared decimal precision. The row is *admissible* when every $p_k$ is finite and lies in $[0,1]$ and
 $$
-\left|\sum_{k=1}^{K} p_k - 1\right| \le 10^{-6} + K\cdot\frac{1}{2}10^{-d},
+\left|\sum_{k=1}^{K} p_k - 1\right| \le 0.000001 + K\cdot\frac{1}{2}10^{-d},
 $$ {#eq:mass}
-where the second term applies only when every entry matches $d$ decimal places. The parser retains the reported values; it never renormalizes a row or replaces an out-of-range value. A row that fails the allowance raises.
+where the first term is the implemented row-mass tolerance and the second term applies only when every entry matches $d$ decimal places. The parser retains the reported values; it never renormalizes a row or replaces an out-of-range value. A row that fails the allowance raises.
 :::
 
-[@def:admissible-row] separates numerical validity from meaning. A row can be valid and concentrated, valid and poorly calibrated, or invalid because its mass exceeds the allowance. [@eq:mass] is the implemented budget, not a claim that the latent distribution is exactly normalized.
+[The admissible-row definition](#def:admissible-row) separates numerical validity from meaning. A row can be valid and concentrated, valid and poorly calibrated, or invalid because its mass exceeds the allowance. [@eq:mass] is the implemented budget, not a claim that the latent distribution is exactly normalized.
 
 ::: {.definition #def:selective-policy title="Selective policy"}
 A *selective policy* is a rule $a_\tau(x)\in\{0,1\}$ that accepts or rejects a decision at threshold $\tau$. Its coverage and accepted risk are
@@ -35,7 +35,7 @@ The quantities in [@eq:selective] are narrower than a distribution-free risk gua
 An *attempt receipt* is an immutable record binding a run, cell, and physical attempt identity to the request identity, terminal status, retained usage fields, reported or reserved charge, and any error text. A started attempt without a terminal outcome is *unresolved*, not completed. Missing billing metadata remains unknown; a successful HTTP status does not supply a charge.
 :::
 
-[@def:attempt-receipt] is the accounting unit for [@sec:operations]. It prevents treating a planned cell as executed, a token count as a dollar charge, or a missing observation as zero.
+[The attempt-receipt definition](#def:attempt-receipt) is the accounting unit for [@sec:operations]. It prevents treating a planned cell as executed, a token count as a dollar charge, or a missing observation as zero.
 
 ## Threat model
 

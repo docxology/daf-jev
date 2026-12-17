@@ -1,0 +1,50 @@
+{
+  "fig:architecture": {
+    "label": "fig:architecture",
+    "filename": "architecture-inline.png",
+    "caption": "Module layering in `src/daf_jev/`. The pure-logic layer has no network access; the CLI and MCP server are thin adapters over the client and composition functions.",
+    "alt_text": "A layered module graph. CLI, MCP, and scripts sit at the top; compose, primitives, and wire types form a pure-logic middle; client, transport, benchmark backends, and graphical inference form an explicit I/O boundary at the bottom. Arrows point downward from surfaces to logic and from logic to I/O.",
+    "generated_by": "Graphviz 16.1.2 (20261121.0218): docs/manuscript/assets/diagrams/architecture.dot",
+    "source": "docs/manuscript/assets/diagrams/architecture.mmd",
+    "source_sha256": "94ea976508b0154f19d40a76f1e7a2dff7d376058f2f28e719be86914348505f",
+    "projection": "docs/manuscript/assets/diagrams/architecture.dot",
+    "projection_sha256": "3aa1c396f0816a7ca4b6156beaa6a8d66db537a96615b657b7ba6b1a1999f897",
+    "asset_sha256": "302d337b790a20541bfcbe16d1885bd2a6309c0db3401c707b4b043d19de0f33"
+  },
+  "fig:decision-loop": {
+    "label": "fig:decision-loop",
+    "filename": "decision-loop.png",
+    "caption": "The `Decider` loop in `decider.py`. Every fallback is classified into a closed reason taxonomy and emitted as a JSON-safe `DecisionEvent`.",
+    "alt_text": "A left-to-right decision loop. The state is observed, questions are composed, the client is asked, and a gate either accepts the answers for mapping to an action or sends control to a deterministic fallback. Ask and mapping errors also reach the fallback. Both the mapped action and the fallback terminate in the act step.",
+    "generated_by": "Graphviz 16.1.2 (20261121.0218): docs/manuscript/assets/diagrams/decision-loop.dot",
+    "source": "docs/manuscript/assets/diagrams/decision-loop.mmd",
+    "source_sha256": "0603f0d33763e5bb1018a13ddbcb2888abd380b8a8264c2fc9f8ac799bf47fc0",
+    "projection": "docs/manuscript/assets/diagrams/decision-loop.dot",
+    "projection_sha256": "d7300b32117e63b895f6a95b642a76a976a96d63394ef3244636c1d35fd3b4bf",
+    "asset_sha256": "4ffb3a0c60dc899b68dea16c70299264c5f7717238d39df1735a4aac848b0c21"
+  },
+  "fig:attempt-lifecycle": {
+    "label": "fig:attempt-lifecycle",
+    "filename": "attempt-lifecycle.png",
+    "caption": "Hosted attempt lifecycle. Reservation precedes transport; a run receipt precedes reconciliation; unknown billing stops further admission. The schematic carries no measured cost or timing.",
+    "alt_text": "A vertical accounting flow. A frozen plan and allocation reach an admission decision. Unknown or unreviewed billing stops hosted admission; an approved liability is reserved before transport. Each transport attempt produces an attempt receipt, which is reconciled. A known charge proceeds to the next planned cell; an unknown charge stops admission.",
+    "generated_by": "Graphviz 16.1.2 (20261121.0218): docs/manuscript/assets/diagrams/attempt-lifecycle.dot",
+    "source": "docs/manuscript/assets/diagrams/attempt-lifecycle.mmd",
+    "source_sha256": "bd9b4f35e8e8d68c16243cce54d79648926ed4c60560a2b92c4a1349806c597a",
+    "projection": "docs/manuscript/assets/diagrams/attempt-lifecycle.dot",
+    "projection_sha256": "afe54dc6b5916cba123728cf34a4dc92c2f5fb04d17d222eb98257fcff6ab3fc",
+    "asset_sha256": "daa69bf96102aa78964cb7aa96a1c43b7832687e74dfcfef671521425727f563"
+  },
+  "fig:evidence-tiers": {
+    "label": "fig:evidence-tiers",
+    "filename": "evidence-tiers.png",
+    "caption": "Evidence tiers and the shared selection. Prose, figures, and generated variables consume the same SHA-256-bound inputs; the verification record is a separate tier from model execution.",
+    "alt_text": "An evidence flow. Source and dataset identity feeds unit verification, historical benchmark receipts, and study summaries. Verification and the selected receipts and studies meet in the evidence.json selection, which feeds both the manuscript variable map and the selected figures; those two feed the rendered report.",
+    "generated_by": "Graphviz 16.1.2 (20261121.0218): docs/manuscript/assets/diagrams/evidence-tiers.dot",
+    "source": "docs/manuscript/assets/diagrams/evidence-tiers.mmd",
+    "source_sha256": "b7ec91f4d271f0e04c4d0f500858aef56dd6af68788f0b054a6f033e4363bf34",
+    "projection": "docs/manuscript/assets/diagrams/evidence-tiers.dot",
+    "projection_sha256": "fd7fed48ae661fe9e5efaf252c69a0071e8e07f00ddcb23e530c64b807baa3a3",
+    "asset_sha256": "d814ed59bc635ab4a9413b4fd08eda7e9c30784794c79036a5410a3a2005e094"
+  }
+}

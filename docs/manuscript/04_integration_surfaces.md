@@ -35,24 +35,7 @@ A successful HTTP status with a malformed body is a decoding failure, not a mode
 
 [@fig:attempt-lifecycle] shows the hosted accounting sequence. A frozen manifest binds an existing shared allocation. Every transport attempt, including a retry or cascade child, requires a durable shared reservation before its run intent. A run receipt precedes shared reconciliation. Unknown billing or an abandoned intent stops further hosted admission across bound runs. An exclusive allocation lease coordinates separate executors, while requests within a run retain declared concurrency.
 
-::: {#fig:attempt-lifecycle}
-
-```mermaid
-flowchart TB
-  Plan["Frozen plan and allocation"] --> Admit{"Admission"}
-  Admit -->|unknown or unreviewed billing| Stop["Stop hosted admission"]
-  Admit -->|approved liability| Reserve["Reserve shared liability"]
-  Reserve --> Transport["Transport attempt"]
-  Transport --> Receipt["Attempt receipt"]
-  Receipt --> Reconcile{"Reconcile charge"}
-  Reconcile -->|known charge| Next["Next planned cell"]
-  Reconcile -->|unknown charge| Stop
-```
-<!-- alt: A vertical accounting flow. A frozen plan and allocation reach an admission decision. Unknown or unreviewed billing stops hosted admission; an approved liability is reserved before transport. Each transport attempt produces an attempt receipt, which is reconciled. A known charge proceeds to the next planned cell; an unknown charge stops admission. -->
-
-*Hosted attempt lifecycle. Reservation precedes transport; a run receipt precedes reconciliation; unknown billing stops further admission. The schematic carries no measured cost or timing.*
-
-:::
+![Hosted attempt lifecycle. Reservation precedes transport; a run receipt precedes reconciliation; unknown billing stops further admission. The schematic carries no measured cost or timing.](../../output/figures/attempt-lifecycle.png){#fig:attempt-lifecycle width=92% alt="A vertical accounting flow. A frozen plan and allocation reach an admission decision. Unknown or unreviewed billing stops hosted admission; an approved liability is reserved before transport. Each transport attempt produces an attempt receipt, which is reconciled. A known charge proceeds to the next planned cell; an unknown charge stops admission."}
 
 [@fig:attempt-lifecycle] is a control-flow diagram, not a billing model. Reported charges, reserved liability, and local economic cost are different measurements. Known API charges are summed exactly; an unknown charge remains unknown. A nominally free model does not reconcile a response with missing billing metadata. A separately reviewed continuation may retain a finished historical unknown charge under an exact request-specific upper bound; the held bound consumes the existing allowance and remains distinct from reported charges. Unfinished transport, malformed accounting, overcharges, and new unreviewed uncertainty still stop admission.
 
@@ -65,4 +48,4 @@ flowchart TB
 | Failed | Terminal failure retained | Attempted coverage |
 | Unresolved | Started without terminal outcome | Planned obligation |
 | Unattempted | Never started | Planned obligation |
-: Benchmark cell statuses and denominator treatment. The statuses partition the frozen planned obligation under [@prop:status-partition]. {#tbl:statuses}
+: Benchmark cell statuses and denominator treatment. The statuses partition the frozen planned obligation under [the status-partition proposition](#prop:status-partition). {#tbl:statuses}
