@@ -25,6 +25,9 @@ requirements.
 
 ## Render
 
+The [filter guide](filters/README.md) and [standalone TeX guide](render/README.md)
+describe the source files used by the two rendering paths.
+
 From a clean DAF-JEV checkout, install Pandoc 3.11, XeLaTeX, BibTeX, the packages
 listed in [`render/preamble.tex`](render/preamble.tex), the Latin Modern Roman
 and Math fonts, and DejaVu Sans Mono. Install the Python dependencies with
