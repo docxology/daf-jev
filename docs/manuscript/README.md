@@ -44,8 +44,9 @@ anchors. Equations, figures, and tables retain the citation-form cross-reference
 (`[@eq:...]`, `[@fig:...]`, `[@tbl:...]`) resolved by `pandoc-crossref`.
 The standalone renderer converts supported citation-form labels to LaTeX
 `\ref` and rejects unrecognized cross-references. It omits the canonical
-filters, so it does not number the formalism blocks or emit display-equation
-labels. Use the pinned Template build for the canonical edition.
+formalism filter, so it does not number the formalism blocks; labelled display
+equations are emitted as numbered LaTeX equations. Use the pinned Template
+build for the canonical edition.
 
 The [claim ledger](claim_ledger.yaml) traces the probability-row mass tolerance
 to the [parser constant](../../src/daf_jev/_types.py).

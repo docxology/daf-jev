@@ -48,6 +48,49 @@ PANDOC = ['pandoc', 'combined.md', '-o', 'out.tex', '--standalone', '--natbib',
           '--pdf-engine=xelatex']
 
 
+DIAGRAMS = pathlib.Path('docs/manuscript/assets/diagrams')
+LABELLED_EQUATION = re.compile(
+    r'\$\$[ \t]*\n(?P<body>.+?)\n\$\$[ \t]*\{#(?P<label>eq:[A-Za-z0-9_-]+)\}',
+    re.DOTALL,
+)
+
+
+def label_equations(text: str) -> str:
+    """Emit numbered LaTeX equations for ``$$ ... $$ {#eq:...}`` blocks.
+
+    The standalone renderer omits the canonical pandoc-crossref pipeline, so
+    without this conversion equation labels would be literal text and every
+    ``\\ref{eq:...}`` would stay undefined.
+    """
+    def replace(match: re.Match[str]) -> str:
+        return ('\\begin{equation}\\label{' + match.group('label') + '}\n'
+                + match.group('body') + '\n\\end{equation}')
+
+    return LABELLED_EQUATION.sub(replace, text)
+
+
+def stage_output_view(build_dir: pathlib.Path, repo: pathlib.Path = REPO) -> None:
+    """Link the checkout's output tree and stage authored diagram PNGs.
+
+    The manuscript resolves figures under ``output/figures``; the four authored
+    diagrams are tracked under ``docs/manuscript/assets/diagrams``. Writing the
+    staged view beneath the temporary build directory keeps the checkout
+    untouched while every referenced image resolves.
+    """
+    view = build_dir / 'output'
+    view.mkdir(parents=True, exist_ok=True)
+    figures = view / 'figures'
+    figures.mkdir(exist_ok=True)
+    originals = repo / 'output/figures'
+    if originals.is_dir():
+        for child in sorted(originals.iterdir()):
+            (figures / child.name).symlink_to(child.resolve())
+    diagrams = repo / DIAGRAMS
+    if diagrams.is_dir():
+        for asset in sorted(diagrams.glob('*.png')):
+            shutil.copyfile(asset, figures / asset.name)
+
+
 def bibtex_succeeded(returncode: int, log: str) -> bool:
     """Require native BibTeX success without suppressing style/data warnings."""
     return returncode == 0 and 'Warning--' not in log
@@ -76,6 +119,7 @@ def build(install: bool, output: pathlib.Path | None = None,
         assert '{{' not in text, f'unresolved token in {name}'
         parts.append(text)
     combined = '\n\n'.join(parts)
+    combined = label_equations(combined)
 
     # Citation-form cross-refs must become LaTeX \ref: pandoc --natbib would
     # otherwise turn [@sec:x] into \citep{sec:x} and feed it to bibtex.
@@ -107,7 +151,7 @@ def build(install: bool, output: pathlib.Path | None = None,
         cover = cover.replace('{{' + key + '}}', value)
     assert '{{' not in cover, 'unresolved cover token'
     (man / 'cover.tex').write_text(cover)
-    (build_dir / 'output').symlink_to(REPO / 'output')
+    stage_output_view(build_dir)
 
     epoch = subprocess.run(['git', 'show', '-s', '--format=%ct', 'HEAD'], cwd=REPO,
                            capture_output=True, text=True).stdout.strip()

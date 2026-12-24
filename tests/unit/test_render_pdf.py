@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import importlib.util
+import json
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -63,3 +65,41 @@ def test_complete_current_bibliography_is_plainnat_compatible(tmp_path: Path) ->
     assert returncode == 0, log
     assert "Warning--" not in log
     assert RENDERER.bibtex_succeeded(returncode, log)
+
+
+def test_labelled_equations_become_numbered_latex() -> None:
+    source = "$$\nx = 1\n$$ {#eq:mass}\n\nSee [@eq:mass].\n"
+    converted = RENDERER.label_equations(source)
+    assert "\\begin{equation}\\label{eq:mass}\nx = 1\n\\end{equation}" in converted
+    assert "{#eq:mass}" not in converted
+    assert "$$" not in converted
+
+
+def test_staged_output_view_resolves_authored_manuscript_diagrams(tmp_path: Path) -> None:
+    diagrams = ROOT / "docs/manuscript/assets/diagrams"
+    registry = json.loads((diagrams / "figure_registry.json").read_text())
+    RENDERER.stage_output_view(tmp_path, repo=ROOT)
+    for entry in registry.values():
+        staged = tmp_path / "output/figures" / entry["filename"]
+        assert staged.is_file()
+        assert staged.read_bytes() == (diagrams / entry["filename"]).read_bytes()
+
+    for section in (
+        "02_the_jev_model.md",
+        "03_methodology.md",
+        "04_integration_surfaces.md",
+        "05_results.md",
+    ):
+        text = (ROOT / "docs/manuscript" / section).read_text()
+        refs = re.findall(r"\]\((\.\./\.\./output/figures/[^)\s]+)\)", text)
+        assert refs, f"no output/figures references found in {section}"
+        for ref in refs:
+            assert (tmp_path / "docs/manuscript" / ref).resolve().is_file()
+
+
+def test_staged_output_view_keeps_checkout_untouched(tmp_path: Path) -> None:
+    before = sorted(p.relative_to(ROOT) for p in (ROOT / "output/figures").iterdir())
+    RENDERER.stage_output_view(tmp_path, repo=ROOT)
+    after = sorted(p.relative_to(ROOT) for p in (ROOT / "output/figures").iterdir())
+    assert before == after
+    assert (tmp_path / "output/figures").is_dir()
