@@ -253,6 +253,26 @@ token/evidence custody, then remove it. Missing/stale data or `N/A` is unavailab
 measurement, not permission to substitute a remembered result. A layout-only
 rerender may reuse the unchanged, already validated saved map.
 
+Every tracked file in the inventory invalidates an existing capture, including
+`uv.lock` after a routine dependency bump and any edit under source, tests,
+scripts, benchmarks, docs, skills or the project metadata. When a dependency-only
+commit bumps the lockfile, refresh the selection in the same change:
+
+1. Land the source, test, documentation and lockfile edits first; the capture
+   records the exact inventory, so nothing in the inventory may move afterwards.
+2. Capture a fresh native record, keeping earlier captures intact:
+   `uv run python scripts/capture_verification.py --out-dir output/verification/<fresh-name>`.
+3. Point `docs/manuscript/evidence.json` `verification` at that `verification.json`
+   and replace its SHA-256 with the new digest.
+4. Regenerate `output/data/manuscript_variables.json` with
+   `uv run python scripts/z_generate_manuscript_variables.py` and refresh the
+   token-substituted `output/manuscript/` sections and `web/_combined_manuscript.md`.
+5. Confirm `uv run daf-jev verification-status --root .` reports `current` and
+   the regenerated token map carries the captured count and coverage.
+
+Selecting a capture does not re-run or notarize it; the retained record stands
+for the exact source identity captured at step 2.
+
 ## Manuscript and figures
 
 Measured manuscript values remain `{{TOKEN}}` placeholders. A reviewed evidence
