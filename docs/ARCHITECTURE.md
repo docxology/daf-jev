@@ -545,10 +545,23 @@ wire path is silently coerced.
   on bounded owned toy data with a complete absent-class vocabulary. CLI has
   no arguments and prints `dafjev.benchmark-runtime-check/1` JSON, exit 0/1.
   Requires the benchmark extra; no provider calls or full-study acceptance.
+- `scripts/check_local_links.py` — offline Markdown image-target check over
+  `docs/`, `web/` and `output/manuscript/`: resolves every relative image
+  reference against its containing file and exits 1 naming each missing
+  target. `scripts/gate.sh` runs it so broken manuscript images fail the
+  package gate.
 - `scripts/render_pdf.py` — standalone saved-token substitution and
-  Pandoc/XeLaTeX renderer. `--output FILE` requires a fresh PDF path;
-  `--artifacts-dir DIR` optionally retains intermediate Markdown, TeX and logs
-  in a fresh directory. `--install` separately replaces the root PDF.
+  Pandoc/XeLaTeX renderer. It substitutes the saved token map into the ordered
+  `docs/manuscript/*.md` sections, converts `$$ ... $$ {#eq:...}` display blocks
+  into numbered LaTeX equations (`label_equations`), rewrites citation-form
+  cross-references to `\ref` and rejects leftover non-bibliography citations.
+  Before Pandoc runs, `stage_output_view` links the checkout's `output/figures/`
+  tree and copies the authored diagram PNGs from
+  `docs/manuscript/assets/diagrams/*.png` into a temporary `output/figures`
+  view under the build directory, leaving the checkout untouched. `--output
+  FILE` requires a fresh PDF path; `--artifacts-dir DIR` optionally retains
+  intermediate Markdown, TeX and logs in a fresh directory. `--install`
+  separately replaces the root PDF.
   BibTeX must exit successfully with no warnings; a generated bibliography file
   does not excuse syntax or style errors. Bibliography misses, undefined
   references, unloadable images and overfull vertical boxes must all be zero.

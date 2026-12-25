@@ -230,6 +230,12 @@ SHA-256 to the optional `verification` entry in `docs/manuscript/evidence.json`:
 
 This is a fragment of the existing `dafjev.publication-evidence/1` selection;
 keep its historical benchmark selection intact and use the actual hash.
+Raw native captures contain local project, interpreter and standard-library
+paths plus JUnit hostnames. For a capture that enters the public tree, select
+a projected derivative instead: run
+`uv run python scripts/project_verification.py --capture <raw-verification.json> --out-dir <fresh-directory>`,
+bind the projected `verification.json` and its SHA-256 here, and keep the raw
+capture outside the public tree.
 The parser checks every selected artifact and requires the before, after, and
 current inventories to match. The verifier inventories Python source and tests,
 script and benchmark definitions, checked-in documentation and skills, the
@@ -260,14 +266,19 @@ commit bumps the lockfile, refresh the selection in the same change:
 
 1. Land the source, test, documentation and lockfile edits first; the capture
    records the exact inventory, so nothing in the inventory may move afterwards.
-2. Capture a fresh native record, keeping earlier captures intact:
-   `uv run python scripts/capture_verification.py --out-dir output/verification/<fresh-name>`.
-3. Point `docs/manuscript/evidence.json` `verification` at that `verification.json`
-   and replace its SHA-256 with the new digest.
-4. Regenerate `output/data/manuscript_variables.json` with
+2. Capture a fresh native record outside the public tree, keeping earlier
+   captures intact:
+   `uv run python scripts/capture_verification.py --out-dir .benchmarks/verification-<fresh-name>`.
+3. Project the native capture into a fresh public derivative:
+   `uv run python scripts/project_verification.py --capture .benchmarks/verification-<fresh-name>/verification.json --out-dir output/verification/<fresh-name>`.
+   Keep the raw native capture private; the projection relocates absolute
+   paths and removes JUnit hostnames.
+4. Point `docs/manuscript/evidence.json` `verification` at the projected
+   `verification.json` and replace its SHA-256 with the new digest.
+5. Regenerate `output/data/manuscript_variables.json` with
    `uv run python scripts/z_generate_manuscript_variables.py` and refresh the
    token-substituted `output/manuscript/` sections and `web/_combined_manuscript.md`.
-5. Confirm `uv run daf-jev verification-status --root .` reports `current` and
+6. Confirm `uv run daf-jev verification-status --root .` reports `current` and
    the regenerated token map carries the captured count and coverage.
 
 Selecting a capture does not re-run or notarize it; the retained record stands

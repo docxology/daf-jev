@@ -17,6 +17,7 @@ run=(uv run --locked --extra dev --extra figures --extra benchmark)
 "${run[@]}" ruff check .
 "${run[@]}" mypy src/daf_jev
 "${run[@]}" daf-jev docs-verify
+"${run[@]}" python scripts/check_local_links.py
 "${run[@]}" python scripts/scrape_docs.py --check --manifest docs/reference/MANIFEST.json
 report=()
 if [ -n "${DAF_JEV_JUNIT_XML:-}" ]; then

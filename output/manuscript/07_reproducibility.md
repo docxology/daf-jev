@@ -6,7 +6,7 @@ Verification concerns the software and reporting chain, not the truth of a model
 
 The suite follows a no-mock convention. The network stand-in is a real local HTTP server on an ephemeral loopback port with programmable queued responses and per-request hit recording. Tests drive the real `HttpxTransport` and `JevClient` through it, including retry after a 429 with a retry hint, error mapping for 401, 422, and 529, timeout handling, persistent connections, and cancellation. Relocating an input path is not treated as patching behavior; tests point parameterized seams at fixture paths rather than replacing module globals.
 
-The selected record binds 72 test files, 2520 unit tests, and 2 live tests. Coverage is 93.20% under the configured branch-coverage gate on `src/`. Live tests skip without an explicitly supplied process-environment key; skipped live tests do not establish live acceptance. Collection counts and completed runtime coverage are different observations. The record also checks that source, test, script, config, and documentation inventories agree before and after capture.
+The selected record binds 73 test files, 2521 unit tests, and 2 live tests. Coverage is 93.20% under the configured branch-coverage gate on `src/`. Live tests skip without an explicitly supplied process-environment key; skipped live tests do not establish live acceptance. Collection counts and completed runtime coverage are different observations. The record also checks that source, test, script, config, and documentation inventories agree before and after capture.
 
 | Check | Scope | Required outcome |
 |---|---|---|

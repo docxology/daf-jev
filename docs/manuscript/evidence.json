@@ -38,7 +38,7 @@
     }
   },
   "verification": {
-    "path": "output/verification/2026-12-23-public-macos-python3.15-audit-remediation/verification.json",
-    "sha256": "88d7ecf212d5f13da1e5be09af3af20b241e871c82a8f1c6030cf87470ebf62e"
+    "path": "output/verification/2026-12-24-public-macos-python3.15-round2/verification.json",
+    "sha256": "8c7831a3665cf260294b72a58cccb53a259116424fb27725a8ce451665708b1c"
   }
 }

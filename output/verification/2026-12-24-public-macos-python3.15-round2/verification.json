@@ -113,8 +113,8 @@
       "sha256": "dbcbe0419b35f65c28e34c8e7e4a8dd83a47aba619496ff834ddbb94914b2582"
     },
     "docs/ARCHITECTURE.md": {
-      "bytes": 150530,
-      "sha256": "caeb4f681afe28c13389bc87a02c13423d1c78a3e3fcb4a5126c0426d4053319"
+      "bytes": 151404,
+      "sha256": "81907665a39c4ef3cd54e48044007fb52688f2157aafda1f60777be535c0defb"
     },
     "docs/README.md": {
       "bytes": 14642,
@@ -197,8 +197,8 @@
       "sha256": "b8c3e64950e58019bb70dea1f26cf84cd2ab4d5d5b6610867c2c88e08d942638"
     },
     "docs/manuscript/MANUSCRIPT_STATUS.md": {
-      "bytes": 928,
-      "sha256": "f13236780d106db278900238e88caf7e21896656325d5dc776b46a14f0a11627"
+      "bytes": 1071,
+      "sha256": "966d34e963ae0b9b4259fdaf4e91c22a9373314e992edb63a6771d18c78cb3f2"
     },
     "docs/manuscript/README.md": {
       "bytes": 8053,
@@ -741,8 +741,8 @@
       "sha256": "6db9cac35683eee3030cf835157785b5b2e711f56897cfd52952b5a673e7a31f"
     },
     "docs/reproducibility.md": {
-      "bytes": 21966,
-      "sha256": "88fcad35c93b7af3458c3df98f753ea40d60dfef1494ef3ec117d2c42afc8fa4"
+      "bytes": 22754,
+      "sha256": "01772efd82acae867a8e3ea6e14d45367c238bd117d6bf15112a1b9c40725012"
     },
     "docs/shared_allocations.md": {
       "bytes": 16946,
@@ -820,6 +820,10 @@
       "bytes": 4581,
       "sha256": "5bf8da47927a38249a260c48bb9852f69a2e7a7b75bae500f145c9528410cf0d"
     },
+    "scripts/check_local_links.py": {
+      "bytes": 1504,
+      "sha256": "832d360df2857b432db02280e5d81907cbcaf89a36c606a4f0c76590915d666c"
+    },
     "scripts/check_release_package.py": {
       "bytes": 20838,
       "sha256": "bfd55355b1a8d283b0ca32d2c1b920cc68e30e8a44126d437312e63988163f9c"
@@ -829,8 +833,8 @@
       "sha256": "ae1b265f5e21ec1e37976280a1dc5deda305d6803da0727c0ff5887664cbea8a"
     },
     "scripts/gate.sh": {
-      "bytes": 1215,
-      "sha256": "5dd0b38fcbeea6c290d6bc35df9d8953cb13c082d2bdaa684aa04ee95b2f9876"
+      "bytes": 1263,
+      "sha256": "e4b1c1bd7a0e5f4a10e3018861208322de3abb02e3141d78b43119b86ae92be3"
     },
     "scripts/generate_figures.py": {
       "bytes": 4959,
@@ -1303,6 +1307,10 @@
     "tests/unit/test_legacy_benchmarks.py": {
       "bytes": 2574,
       "sha256": "930daffffaa8bb22a1039b4dcf87d52f1e49f3c672be5abfbd6b31a80285b3eb"
+    },
+    "tests/unit/test_local_links.py": {
+      "bytes": 535,
+      "sha256": "589c6ef6dd830941dc76cee4527c59af2bf692753c071c641405dc2313da850d"
     },
     "tests/unit/test_manuscript_variables.py": {
       "bytes": 24191,
@@ -1507,8 +1515,8 @@
       "sha256": "dbcbe0419b35f65c28e34c8e7e4a8dd83a47aba619496ff834ddbb94914b2582"
     },
     "docs/ARCHITECTURE.md": {
-      "bytes": 150530,
-      "sha256": "caeb4f681afe28c13389bc87a02c13423d1c78a3e3fcb4a5126c0426d4053319"
+      "bytes": 151404,
+      "sha256": "81907665a39c4ef3cd54e48044007fb52688f2157aafda1f60777be535c0defb"
     },
     "docs/README.md": {
       "bytes": 14642,
@@ -1591,8 +1599,8 @@
       "sha256": "b8c3e64950e58019bb70dea1f26cf84cd2ab4d5d5b6610867c2c88e08d942638"
     },
     "docs/manuscript/MANUSCRIPT_STATUS.md": {
-      "bytes": 928,
-      "sha256": "f13236780d106db278900238e88caf7e21896656325d5dc776b46a14f0a11627"
+      "bytes": 1071,
+      "sha256": "966d34e963ae0b9b4259fdaf4e91c22a9373314e992edb63a6771d18c78cb3f2"
     },
     "docs/manuscript/README.md": {
       "bytes": 8053,
@@ -2135,8 +2143,8 @@
       "sha256": "6db9cac35683eee3030cf835157785b5b2e711f56897cfd52952b5a673e7a31f"
     },
     "docs/reproducibility.md": {
-      "bytes": 21966,
-      "sha256": "88fcad35c93b7af3458c3df98f753ea40d60dfef1494ef3ec117d2c42afc8fa4"
+      "bytes": 22754,
+      "sha256": "01772efd82acae867a8e3ea6e14d45367c238bd117d6bf15112a1b9c40725012"
     },
     "docs/shared_allocations.md": {
       "bytes": 16946,
@@ -2214,6 +2222,10 @@
       "bytes": 4581,
       "sha256": "5bf8da47927a38249a260c48bb9852f69a2e7a7b75bae500f145c9528410cf0d"
     },
+    "scripts/check_local_links.py": {
+      "bytes": 1504,
+      "sha256": "832d360df2857b432db02280e5d81907cbcaf89a36c606a4f0c76590915d666c"
+    },
     "scripts/check_release_package.py": {
       "bytes": 20838,
       "sha256": "bfd55355b1a8d283b0ca32d2c1b920cc68e30e8a44126d437312e63988163f9c"
@@ -2223,8 +2235,8 @@
       "sha256": "ae1b265f5e21ec1e37976280a1dc5deda305d6803da0727c0ff5887664cbea8a"
     },
     "scripts/gate.sh": {
-      "bytes": 1215,
-      "sha256": "5dd0b38fcbeea6c290d6bc35df9d8953cb13c082d2bdaa684aa04ee95b2f9876"
+      "bytes": 1263,
+      "sha256": "e4b1c1bd7a0e5f4a10e3018861208322de3abb02e3141d78b43119b86ae92be3"
     },
     "scripts/generate_figures.py": {
       "bytes": 4959,
@@ -2698,6 +2710,10 @@
       "bytes": 2574,
       "sha256": "930daffffaa8bb22a1039b4dcf87d52f1e49f3c672be5abfbd6b31a80285b3eb"
     },
+    "tests/unit/test_local_links.py": {
+      "bytes": 535,
+      "sha256": "589c6ef6dd830941dc76cee4527c59af2bf692753c071c641405dc2313da850d"
+    },
     "tests/unit/test_manuscript_variables.py": {
       "bytes": 24191,
       "sha256": "616ac73a89ce24da8b2c21c8a5a4d2aa9444e3aa7bff23b98c044240a13788f3"
@@ -2788,26 +2804,26 @@
     }
   },
   "coverage": {
-    "path": "output/verification/2026-12-23-public-macos-python3.15-audit-remediation/coverage.json",
-    "sha256": "79fe41bc0ab38dc2689e23f54bb04c925760566979f72fb301f5e6de12b2561a"
+    "path": "output/verification/2026-12-24-public-macos-python3.15-round2/coverage.json",
+    "sha256": "36419073f09214e8e6fdddbc5e258427a577f46ba0e15143b55a32629ff0c529"
   },
   "environment": {
     "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
     "python_version": "3.15.2",
-    "stdlib_directory": "/Volumes/GitVault/Local/runtimes/uv-python/cpython-3.15.2-macos-aarch64-none/lib/python3.15"
+    "stdlib_directory": "<PYTHON_STDLIB>"
   },
-  "finished_at": "2026-12-24T02:48:43.053668+00:00",
+  "finished_at": "2026-12-25T00:53:41.147653+00:00",
   "format": "dafjev.verification-evidence/1",
   "junit": {
-    "path": "output/verification/2026-12-23-public-macos-python3.15-audit-remediation/junit.xml",
-    "sha256": "2fffa5a149e93569406509a2543ab0685f642e9116997a0e791310ae6bd2b039"
+    "path": "output/verification/2026-12-24-public-macos-python3.15-round2/junit.xml",
+    "sha256": "c78f8767886827230d7056f00f78b0266debb89dd7dbcb75a536680a6f248bd1"
   },
   "live_collection": {
-    "path": "output/verification/2026-12-23-public-macos-python3.15-audit-remediation/live-collection.txt",
-    "sha256": "b6c5d98049e5ca8447cd2bdb9b923b73324c336b080457831f90752c6551cfa6"
+    "path": "output/verification/2026-12-24-public-macos-python3.15-round2/live-collection.txt",
+    "sha256": "6e7e929fa12ba6920294db43776ece3cc1c3f096a3a95fbc9c063034913c35cd"
   },
   "live_collection_command": [
-    "/Volumes/GitVault/Username/docxology/Public/daf-jev/.venv/bin/python",
+    "<PYTHON_EXECUTABLE>",
     "-m",
     "pytest",
     "tests/live",
@@ -2816,20 +2832,41 @@
   ],
   "live_collection_exit_code": 0,
   "live_execution": false,
-  "started_at": "2026-12-24T02:44:37.661631+00:00",
+  "public_projection": {
+    "commands_are_relocated_display": true,
+    "format": "dafjev.verification-public-projection/1",
+    "original_files_sha256": {
+      "coverage": "aacf487e32015fd2df13cef9c91cb97d9d23c4ff362413ef01fc9376825ceff4",
+      "junit": "77f74c21c225594c0658dac8c9e5cdd34354d97301bc7ac1a48b566d2dd877f5",
+      "live_collection": "bbe4b631ab1f4a725f4097867c51bb576457a1fabc0ee2c9b1152387e799886d",
+      "unit_log": "f4a441e7ade5fa5421a57ff5448bb22b8b5443e5227b6f63700e0e0fc0d9b52c"
+    },
+    "original_native_capture_retained_privately": true,
+    "original_record_sha256": "4946bd45ed3e1e89cb4c8591a2790feab8a55155fe7a31982cf2a01cb652795f",
+    "removed_hostname_attributes": 1,
+    "transformations": [
+      "relocate project-root display",
+      "relocate interpreter display",
+      "relocate exactly captured version-specific stdlib-directory display",
+      "strictly decode coverage JSON; relocate string keys/values; serialize JSON",
+      "remove JUnit hostname attributes; inspect decoded XML values; serialize XML",
+      "reject recognized credential and private-path markers in decoded display forms"
+    ]
+  },
+  "started_at": "2026-12-25T00:50:22.428025+00:00",
   "unit_command": [
-    "/Volumes/GitVault/Username/docxology/Public/daf-jev/.venv/bin/python",
+    "<PYTHON_EXECUTABLE>",
     "-m",
     "pytest",
     "tests/unit",
     "--cov=src",
     "--cov-report=term-missing",
-    "--cov-report=json:/Volumes/GitVault/Username/docxology/Public/daf-jev/output/verification/2026-12-23-public-macos-python3.15-audit-remediation/coverage.json",
-    "--junitxml=/Volumes/GitVault/Username/docxology/Public/daf-jev/output/verification/2026-12-23-public-macos-python3.15-audit-remediation/junit.xml"
+    "--cov-report=json:<PROJECT_ROOT>/.benchmarks/verification-round2/coverage.json",
+    "--junitxml=<PROJECT_ROOT>/.benchmarks/verification-round2/junit.xml"
   ],
   "unit_exit_code": 0,
   "unit_log": {
-    "path": "output/verification/2026-12-23-public-macos-python3.15-audit-remediation/unit.txt",
-    "sha256": "9dad64908852c32a515b290e42759396150abc94d723948d2dd9fdb84c3fba0f"
+    "path": "output/verification/2026-12-24-public-macos-python3.15-round2/unit.txt",
+    "sha256": "b03e1919d656a3c3d60fab4e84207e6327e664266db3ea4951805c83cfda50d8"
   }
 }

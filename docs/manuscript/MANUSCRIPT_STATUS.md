@@ -2,7 +2,9 @@
 
 Repo type: Python package and research report (`daf-jev` 2026.12.12).
 
-Manuscript revision: `60b0ebe1fdfdd874c27b3b1c4c3d1c2cd31155f0`.
+Revision provenance: not pinned by hand in this file. The selected
+verification capture and [`evidence.json`](evidence.json) bind the report to
+exact sources, and git records the manuscript revision history.
 
 Scope: A technical report on modular decision models with typed interfaces,
 orchestration and reproducible evaluation, drawing on CPU baselines, partial
