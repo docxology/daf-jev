@@ -38,7 +38,7 @@
   "DOCS_SNAPSHOT_ID": "708902db9820d9d8",
   "DOCS_SNAPSHOT_PAGES": "111",
   "FIGURES": "architecture.png, batching_speedup.png, calibration_reliability.png, cohort_sensitivity.png, confidence_bands.png, cpu_quality.png, execution_coverage.png, graphical_abstract.png, hosted_admission.png, latency_percentiles.png, native_capabilities.png, primitives_overview.png, selective_validation.png, validation_folds.png, wine_ordinal.png",
-  "GENERATION_TIMESTAMP": "2026-12-23T03:21:57Z",
+  "GENERATION_TIMESTAMP": "2026-12-24T02:58:10Z",
   "NATIVE_HOSTED_ATTEMPTS": "12",
   "NATIVE_HOSTED_PLANNED": "25077",
   "NATIVE_HOSTED_PROBES_COMPLETED": "12",
@@ -69,7 +69,7 @@
   "STUDY_WINE_MAE": "0.2770",
   "STUDY_WINE_PRIOR_MAE": "0.3319",
   "TEST_COVERAGE_PCT": "93.20",
-  "TEST_FILES_COUNT": "72",
+  "TEST_FILES_COUNT": "73",
   "TEST_LIVE_COUNT": "2",
-  "TEST_UNIT_COUNT": "2520"
+  "TEST_UNIT_COUNT": "2521"
 }

@@ -2,7 +2,7 @@
 
 The selected evidence is heterogeneous: historical hosted API receipts, completed offline CPU comparators, a partial native sensitivity study, a halted hosted pilot, and a later native hosted capability cut. [@fig:evidence-tiers] shows how they enter the manuscript. Each tier remains separate; software verification cannot upgrade an older inference receipt, and a capability probe cannot fill a missing quality observation.
 
-![Evidence tiers and the shared selection. Prose, figures, and generated variables consume the same SHA-256-bound inputs; the verification record is a separate tier from model execution.](../output/figures/evidence-tiers.png){#fig:evidence-tiers width=92% alt="An evidence flow. Source and dataset identity feeds unit verification, historical benchmark receipts, and study summaries. Verification and the selected receipts and studies meet in the evidence.json selection, which feeds both the manuscript variable map and the selected figures; those two feed the rendered report."}
+![Evidence tiers and the shared selection. Prose, figures, and generated variables consume the same SHA-256-bound inputs; the verification record is a separate tier from model execution.](../figures/evidence-tiers.png){#fig:evidence-tiers width=92% alt="An evidence flow. Source and dataset identity feeds unit verification, historical benchmark receipts, and study summaries. Verification and the selected receipts and studies meet in the evidence.json selection, which feeds both the manuscript variable map and the selected figures; those two feed the rendered report."}
 
 ## Historical API receipts
 

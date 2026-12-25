@@ -1,13 +1,13 @@
 ============================= test session starts ==============================
-platform darwin -- Python 3.15.2, pytest-9.1.1, pluggy-1.6.0 -- /Volumes/GitVault/Username/docxology/Public/daf-jev/.venv/bin/python
+platform darwin -- Python 3.15.2, pytest-9.1.1, pluggy-1.6.0 -- <PYTHON_EXECUTABLE>
 cachedir: .pytest_cache
-rootdir: /Volumes/GitVault/Username/docxology/Public/daf-jev
+rootdir: <PROJECT_ROOT>
 configfile: pyproject.toml
 plugins: cov-7.1.0, timeout-2.4.0, anyio-4.15.1
 timeout: 120.0s
 timeout method: signal
 timeout func_only: False
-collecting ... collected 2520 items
+collecting ... collected 2521 items
 
 tests/unit/test_async_client.py::test_ask_happy_path PASSED              [  0%]
 tests/unit/test_async_client.py::test_ask_retries_after_429_then_succeeds PASSED [  0%]
@@ -134,7 +134,7 @@ tests/unit/test_benchmark_allocation.py::test_malformed_but_hash_valid_allocatio
 tests/unit/test_benchmark_allocation.py::test_malformed_but_hash_valid_allocation_events_refuse[event5] PASSED [  4%]
 tests/unit/test_benchmark_allocation.py::test_shared_observer_reconstruction_with_current_pending_is_not_old_crash PASSED [  4%]
 tests/unit/test_benchmark_allocation.py::test_run_manifest_or_lock_changes_cannot_release_global_pending PASSED [  4%]
-tests/unit/test_benchmark_allocation.py::test_replayed_reservation_cannot_violate_cap_or_required_imports PASSED [  5%]
+tests/unit/test_benchmark_allocation.py::test_replayed_reservation_cannot_violate_cap_or_required_imports PASSED [  4%]
 tests/unit/test_benchmark_allocation.py::test_active_forged_start_cannot_admit_next_attempt_or_release_cost[change0] PASSED [  5%]
 tests/unit/test_benchmark_allocation.py::test_active_forged_start_cannot_admit_next_attempt_or_release_cost[change1] PASSED [  5%]
 tests/unit/test_benchmark_allocation.py::test_active_forged_start_cannot_admit_next_attempt_or_release_cost[change2] PASSED [  5%]
@@ -260,7 +260,7 @@ tests/unit/test_benchmark_bounded_unknown.py::test_tariff_document_itself_is_str
 tests/unit/test_benchmark_bounded_unknown.py::test_tariff_document_itself_is_strict_and_exact[scope-exact_attempt_account_charge] PASSED [  9%]
 tests/unit/test_benchmark_bounded_unknown.py::test_tariff_document_itself_is_strict_and_exact[upper_bound_usd-1] PASSED [  9%]
 tests/unit/test_benchmark_bounded_unknown.py::test_tariff_document_itself_is_strict_and_exact[rationale-] PASSED [  9%]
-tests/unit/test_benchmark_bounded_unknown.py::test_tariff_document_itself_is_strict_and_exact[request-value4] PASSED [ 10%]
+tests/unit/test_benchmark_bounded_unknown.py::test_tariff_document_itself_is_strict_and_exact[request-value4] PASSED [  9%]
 tests/unit/test_benchmark_bounded_unknown.py::test_tariff_document_itself_is_strict_and_exact[authority-other] PASSED [ 10%]
 tests/unit/test_benchmark_bounded_unknown.py::test_tariff_document_itself_is_strict_and_exact[currency-EUR] PASSED [ 10%]
 tests/unit/test_benchmark_bounded_unknown.py::test_tariff_document_itself_is_strict_and_exact[extra-True] PASSED [ 10%]
@@ -386,7 +386,7 @@ tests/unit/test_benchmark_datasets.py::test_clinc_source_rejects_duplicate_split
 tests/unit/test_benchmark_datasets.py::test_clinc_source_rejects_duplicate_split_or_nested_label_and_constants[{"train":[],"val":[],"test":[],"oos_train":[],"oos_val":[],"oos_test":[],"untrusted":-Infinity}] PASSED [ 14%]
 tests/unit/test_benchmark_datasets.py::test_banking_label_source_rejects_ambiguity_before_group_split[[{"label":"card_arrival","label":"cash_withdrawal"}]] PASSED [ 14%]
 tests/unit/test_benchmark_datasets.py::test_banking_label_source_rejects_ambiguity_before_group_split[[{"label":"card_arrival","la\\u0062el":"cash_withdrawal"}]] PASSED [ 14%]
-tests/unit/test_benchmark_datasets.py::test_banking_label_source_rejects_ambiguity_before_group_split[["card_arrival",NaN]] PASSED [ 15%]
+tests/unit/test_benchmark_datasets.py::test_banking_label_source_rejects_ambiguity_before_group_split[["card_arrival",NaN]] PASSED [ 14%]
 tests/unit/test_benchmark_datasets.py::test_banking_label_source_rejects_ambiguity_before_group_split[["card_arrival",Infinity]] PASSED [ 15%]
 tests/unit/test_benchmark_graphical.py::test_reconstructs_disclosed_factors_and_preserves_caller_lifecycle PASSED [ 15%]
 tests/unit/test_benchmark_graphical.py::test_reasking_conditions_other_variables_not_only_observed_row PASSED [ 15%]
@@ -512,7 +512,7 @@ tests/unit/test_benchmark_policies.py::test_frozen_gate_rejects_inconsistent_or_
 tests/unit/test_benchmark_policies.py::test_frozen_gate_rejects_inconsistent_or_fabricated_admission_statistics[change3] PASSED [ 19%]
 tests/unit/test_benchmark_policies.py::test_frozen_gate_rejects_inconsistent_or_fabricated_admission_statistics[change4] PASSED [ 19%]
 tests/unit/test_benchmark_policies.py::test_frozen_gate_rejects_inconsistent_or_fabricated_admission_statistics[change5] PASSED [ 19%]
-tests/unit/test_benchmark_policies.py::test_frozen_gate_rejects_inconsistent_or_fabricated_admission_statistics[change6] PASSED [ 20%]
+tests/unit/test_benchmark_policies.py::test_frozen_gate_rejects_inconsistent_or_fabricated_admission_statistics[change6] PASSED [ 19%]
 tests/unit/test_benchmark_policies.py::test_frozen_gate_rejects_inconsistent_or_fabricated_admission_statistics[change7] PASSED [ 20%]
 tests/unit/test_benchmark_policies.py::test_frozen_gate_rejects_inconsistent_or_fabricated_admission_statistics[change8] PASSED [ 20%]
 tests/unit/test_benchmark_policies.py::test_frozen_gate_rejects_inconsistent_or_fabricated_admission_statistics[change9] PASSED [ 20%]
@@ -613,7 +613,7 @@ tests/unit/test_benchmark_reconciliation.py::test_real_process_duplicate_race_ch
 tests/unit/test_benchmark_reconciliation.py::test_real_file_limit_partial_journal_write_never_reopens_admission PASSED [ 23%]
 tests/unit/test_benchmark_reconciliation.py::test_cli_preview_is_keyless_no_write_and_explicit_apply PASSED [ 23%]
 tests/unit/test_benchmark_reconciliation.py::test_preview_target_pending_reported_or_readonly_apply_refuses PASSED [ 23%]
-tests/unit/test_benchmark_reconciliation.py::test_statement_reference_cannot_clear_two_identical_requests PASSED [ 24%]
+tests/unit/test_benchmark_reconciliation.py::test_statement_reference_cannot_clear_two_identical_requests PASSED [ 23%]
 tests/unit/test_benchmark_reconciliation.py::test_allocation_cut_binding_rejects_wrong_identity[directory] PASSED [ 24%]
 tests/unit/test_benchmark_reconciliation.py::test_allocation_cut_binding_rejects_wrong_identity[allocation_id] PASSED [ 24%]
 tests/unit/test_benchmark_reconciliation.py::test_allocation_cut_binding_rejects_wrong_identity[manifest_hash] PASSED [ 24%]
@@ -638,7 +638,7 @@ tests/unit/test_benchmark_reporter_identity.py::test_missing_reporter_python_inv
 tests/unit/test_benchmark_reporter_identity.py::test_real_relocated_package_reports_its_loaded_python_inventory PASSED [ 24%]
 tests/unit/test_benchmark_resources.py::test_actual_read_only_hardware_and_process_sampling PASSED [ 24%]
 tests/unit/test_benchmark_rule_models.py::test_all_generator_v3_variants_and_honest_choice_rotations[binary] PASSED [ 24%]
-tests/unit/test_benchmark_rule_models.py::test_all_generator_v3_variants_and_honest_choice_rotations[categorical] PASSED [ 25%]
+tests/unit/test_benchmark_rule_models.py::test_all_generator_v3_variants_and_honest_choice_rotations[categorical] PASSED [ 24%]
 tests/unit/test_benchmark_rule_models.py::test_all_generator_v3_variants_and_honest_choice_rotations[ordinal] PASSED [ 25%]
 tests/unit/test_benchmark_rule_models.py::test_all_generator_v3_variants_and_honest_choice_rotations[bayes] PASSED [ 25%]
 tests/unit/test_benchmark_rule_models.py::test_binary_authoritative_field_perturbations[Record 0: amount=5, limit=5, enabled=true.-1] PASSED [ 25%]
@@ -739,7 +739,7 @@ tests/unit/test_benchmark_runner.py::test_catalog_aliases_preserve_different_tar
 tests/unit/test_benchmark_runner.py::test_catalog_aliases_preserve_different_tariffs_or_routing_contracts[difference2] PASSED [ 28%]
 tests/unit/test_benchmark_runner.py::test_catalog_aliases_preserve_different_tariffs_or_routing_contracts[difference3] PASSED [ 28%]
 tests/unit/test_benchmark_runner.py::test_catalog_unknown_alias_equivalence_is_retained_with_unknown_price PASSED [ 28%]
-tests/unit/test_benchmark_runner.py::test_catalog_cyclic_aliases_do_not_erase_the_executable_pool PASSED [ 29%]
+tests/unit/test_benchmark_runner.py::test_catalog_cyclic_aliases_do_not_erase_the_executable_pool PASSED [ 28%]
 tests/unit/test_benchmark_runner.py::test_catalog_matching_incomplete_contracts_do_not_establish_alias_equivalence[incomplete0] PASSED [ 29%]
 tests/unit/test_benchmark_runner.py::test_catalog_matching_incomplete_contracts_do_not_establish_alias_equivalence[incomplete1] PASSED [ 29%]
 tests/unit/test_benchmark_runner.py::test_catalog_matching_incomplete_contracts_do_not_establish_alias_equivalence[incomplete2] PASSED [ 29%]
@@ -764,7 +764,7 @@ tests/unit/test_benchmark_runner.py::test_native_billing_contract_refuses_unsupp
 tests/unit/test_benchmark_runner.py::test_native_billing_contract_refuses_unsupported_identity_or_controls[extra_route] PASSED [ 29%]
 tests/unit/test_benchmark_runner.py::test_native_billing_contract_refuses_unsupported_identity_or_controls[extra_price_cap] PASSED [ 29%]
 tests/unit/test_benchmark_runner.py::test_native_billing_contract_refuses_unsupported_identity_or_controls[missing_price_cap] PASSED [ 29%]
-tests/unit/test_benchmark_runner.py::test_native_billing_contract_refuses_unsupported_identity_or_controls[temperature] PASSED [ 30%]
+tests/unit/test_benchmark_runner.py::test_native_billing_contract_refuses_unsupported_identity_or_controls[temperature] PASSED [ 29%]
 tests/unit/test_benchmark_runner.py::test_native_billing_contract_refuses_unsupported_identity_or_controls[max_tokens] PASSED [ 30%]
 tests/unit/test_benchmark_runner.py::test_native_billing_contract_refuses_unsupported_identity_or_controls[plugins] PASSED [ 30%]
 tests/unit/test_benchmark_runner.py::test_native_billing_contract_refuses_unsupported_identity_or_controls[response_format] PASSED [ 30%]
@@ -821,7 +821,30 @@ tests/unit/test_benchmark_runner.py::test_cascade_cancellation_has_fixed_pretran
 tests/unit/test_benchmark_runner.py::test_cascade_cancellation_has_fixed_pretransport_and_inflight_outcomes[False-0.02] PASSED [ 32%]
 tests/unit/test_benchmark_runner.py::test_cascade_cancellation_has_fixed_pretransport_and_inflight_outcomes[False-0.2] PASSED [ 32%]
 tests/unit/test_benchmark_runner.py::test_cascade_resume_carries_prior_local_time_and_unknown_windows PASSED [ 32%]
-tests/unit/test_benchmark_runner.py::test_cascade_carries_same_execution_direct_weak_time_before_hosted_phase PASSED [ 32%]
+tests/unit/test_benchmark_runner.py::test_cascade_carries_same_execution_direct_weak_time_before_hosted_phase PASSED [ 32%]----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 60190)
+Traceback (most recent call last):
+  File "<PYTHON_STDLIB>/socketserver.py", line 694, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_STDLIB>/socketserver.py", line 359, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_STDLIB>/socketserver.py", line 763, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "<PYTHON_STDLIB>/http/server.py", line 476, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "<PYTHON_STDLIB>/http/server.py", line 442, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "<PYTHON_STDLIB>/socket.py", line 738, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [Errno 54] Connection reset by peer
+----------------------------------------
+
 tests/unit/test_benchmark_runtime_dependencies.py::test_release_checker_preserves_compound_benchmark_markers[==] PASSED [ 32%]
 tests/unit/test_benchmark_runtime_dependencies.py::test_release_checker_preserves_compound_benchmark_markers[!=] PASSED [ 32%]
 tests/unit/test_benchmark_runtime_dependencies.py::test_benchmark_scipy_requirement_is_platform_scoped[darwin-3.14-None] PASSED [ 32%]
@@ -865,7 +888,7 @@ tests/unit/test_benchmark_shared_allocation_runner.py::test_unknown_import_halts
 tests/unit/test_benchmark_shared_allocation_runner.py::test_missing_shared_evidence_does_not_break_historical_run_report PASSED [ 33%]
 tests/unit/test_benchmark_shared_allocation_runner.py::test_two_run_observers_share_one_cap_with_real_keyless_http PASSED [ 33%]
 tests/unit/test_benchmark_shared_allocation_runner.py::test_allocation_cli_explicit_init_inspect_import_and_no_implicit_creation PASSED [ 33%]
-tests/unit/test_benchmark_shared_allocation_runner.py::test_duplicate_legacy_binding_json_is_refused_before_allocation_creation PASSED [ 34%]
+tests/unit/test_benchmark_shared_allocation_runner.py::test_duplicate_legacy_binding_json_is_refused_before_allocation_creation PASSED [ 33%]
 tests/unit/test_benchmark_shared_allocation_runner.py::test_source_and_reducer_runtime_inventories_bind_scipy_metadata PASSED [ 34%]
 tests/unit/test_benchmark_store.py::test_unsupported_usd_rejects_before_accounting[True] PASSED [ 34%]
 tests/unit/test_benchmark_store.py::test_unsupported_usd_rejects_before_accounting[-1] PASSED [ 34%]
@@ -890,7 +913,7 @@ tests/unit/test_benchmark_store.py::test_receipt_must_match_the_admitted_cell PA
 tests/unit/test_benchmark_store.py::test_reported_charge_reconciles_shared_ledgers_and_cannot_finish_twice PASSED [ 34%]
 tests/unit/test_benchmark_store.py::test_overage_is_retained_and_stops_new_admission PASSED [ 34%]
 tests/unit/test_benchmark_store.py::test_extreme_finite_cost_never_leaves_paid_admission_open PASSED [ 34%]
-tests/unit/test_benchmark_store.py::test_invalid_receipt_numbers_latch_stop_without_poisoning_the_journal[change0] PASSED [ 35%]
+tests/unit/test_benchmark_store.py::test_invalid_receipt_numbers_latch_stop_without_poisoning_the_journal[change0] PASSED [ 34%]
 tests/unit/test_benchmark_store.py::test_invalid_receipt_numbers_latch_stop_without_poisoning_the_journal[change1] PASSED [ 35%]
 tests/unit/test_benchmark_store.py::test_invalid_receipt_numbers_latch_stop_without_poisoning_the_journal[change2] PASSED [ 35%]
 tests/unit/test_benchmark_store.py::test_invalid_receipt_numbers_latch_stop_without_poisoning_the_journal[change3] PASSED [ 35%]
@@ -968,7 +991,29 @@ tests/unit/test_calibration.py::test_brier_score_hand_computed PASSED    [ 37%]
 tests/unit/test_calibration.py::test_brier_score_bounds PASSED           [ 37%]
 tests/unit/test_calibration.py::test_brier_score_rejects_empty_pairs PASSED [ 38%]
 tests/unit/test_calibration.py::test_brier_score_rejects_nan_confidence PASSED [ 38%]
-tests/unit/test_calibration.py::test_brier_score_rejects_out_of_range_confidence PASSED [ 38%]
+tests/unit/test_calibration.py::test_brier_score_rejects_out_of_range_confidence PASSED [ 38%]Exception occurred during processing of request from ('127.0.0.1', 60259)
+Traceback (most recent call last):
+  File "<PYTHON_STDLIB>/socketserver.py", line 694, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_STDLIB>/socketserver.py", line 359, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_STDLIB>/socketserver.py", line 763, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "<PYTHON_STDLIB>/http/server.py", line 476, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "<PYTHON_STDLIB>/http/server.py", line 442, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "<PYTHON_STDLIB>/socket.py", line 738, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [Errno 54] Connection reset by peer
+----------------------------------------
+
 tests/unit/test_cancellation.py::test_original_cancellation_and_workflow_survive_wrappers_and_chain_cycles PASSED [ 38%]
 tests/unit/test_cancellation.py::test_real_nested_tasks_and_wait_for_keep_cancelled_state_and_partial_work[1] PASSED [ 38%]
 tests/unit/test_cancellation.py::test_real_nested_tasks_and_wait_for_keep_cancelled_state_and_partial_work[3] PASSED [ 38%]
@@ -991,7 +1036,7 @@ tests/unit/test_cli.py::test_cli_missing_required_option_exits_two PASSED [ 38%]
 tests/unit/test_cli.py::test_parse_question_spec_rejects_malformed_specs PASSED [ 38%]
 tests/unit/test_cli.py::test_parse_question_spec_escapes_commas_backslashes_and_colons PASSED [ 38%]
 tests/unit/test_cli.py::test_cli_ask_malformed_question_entry_exits_two_with_usage_json PASSED [ 38%]
-tests/unit/test_cli.py::test_cli_models_connection_error_exits_one_with_error_json PASSED [ 39%]
+tests/unit/test_cli.py::test_cli_models_connection_error_exits_one_with_error_json PASSED [ 38%]
 tests/unit/test_cli.py::test_cli_docs_verify_missing_manifest_exits_one_with_error_json PASSED [ 39%]
 tests/unit/test_cli.py::test_cli_docs_verify_url_rel_mismatch_is_drift PASSED [ 39%]
 tests/unit/test_cli.py::test_cli_docs_verify_duplicate_manifest_keys_exit_one PASSED [ 39%]
@@ -1016,7 +1061,7 @@ tests/unit/test_cli.py::test_cli_evaluate_questions_file_validation_matrix[missi
 tests/unit/test_cli.py::test_cli_evaluate_questions_file_validation_matrix[noul-criteria-non-dict-q:\n  type: noul\n  instructions: hi\n  criteria: [a]\n-noul criteria must be a mapping] PASSED [ 39%]
 tests/unit/test_cli.py::test_cli_evaluate_questions_file_validation_matrix[choice-criteria-empty-tone:\n  type: choice\n  instructions: t\n  criteria: {}\n-choice criteria must be a non-empty mapping] PASSED [ 39%]
 tests/unit/test_cli.py::test_cli_evaluate_questions_file_validation_matrix[score-criteria-single-level-sev:\n  type: score\n  instructions: r\n  criteria: [only]\n-score criteria must be a list of >= 2] PASSED [ 39%]
-tests/unit/test_cli.py::test_cli_evaluate_questions_file_validation_matrix[spec-neither-string-nor-mapping-42: 42\n-got int] PASSED [ 40%]
+tests/unit/test_cli.py::test_cli_evaluate_questions_file_validation_matrix[spec-neither-string-nor-mapping-42: 42\n-got int] PASSED [ 39%]
 tests/unit/test_cli.py::test_cli_evaluate_json_states_file_rejects_non_string_items PASSED [ 40%]
 tests/unit/test_cli.py::test_cli_evaluate_missing_required_files_exits_two PASSED [ 40%]
 tests/unit/test_cli.py::test_cli_evaluate_without_api_key_exits_one_before_network PASSED [ 40%]
@@ -1092,7 +1137,7 @@ tests/unit/test_client.py::test_ask_rejects_invalid_response_without_retry[wrong
 tests/unit/test_client.py::test_ask_rejects_invalid_response_without_retry[wrong_legend-True] PASSED [ 42%]
 tests/unit/test_client.py::test_ask_rejects_invalid_response_without_retry[score_below-False] PASSED [ 42%]
 tests/unit/test_client.py::test_ask_rejects_invalid_response_without_retry[score_below-True] PASSED [ 42%]
-tests/unit/test_client.py::test_ask_rejects_invalid_response_without_retry[score_above-False] PASSED [ 43%]
+tests/unit/test_client.py::test_ask_rejects_invalid_response_without_retry[score_above-False] PASSED [ 42%]
 tests/unit/test_client.py::test_ask_rejects_invalid_response_without_retry[score_above-True] PASSED [ 43%]
 tests/unit/test_client.py::test_ask_rejects_invalid_response_without_retry[nonfinite_confidence-False] PASSED [ 43%]
 tests/unit/test_client.py::test_ask_rejects_invalid_response_without_retry[nonfinite_confidence-True] PASSED [ 43%]
@@ -1117,7 +1162,7 @@ tests/unit/test_compose.py::test_composite_score_requires_probabilities PASSED [
 tests/unit/test_compose.py::test_composite_score_preserves_scale_invariance_for_extreme_finite_weights[1.7e+308] PASSED [ 43%]
 tests/unit/test_compose.py::test_composite_score_preserves_scale_invariance_for_extreme_finite_weights[1e-323] PASSED [ 43%]
 tests/unit/test_compose.py::test_composite_score_preserves_mass_with_zero_probability_extreme_weight PASSED [ 43%]
-tests/unit/test_compose.py::test_composite_score_preserves_tiny_active_weights PASSED [ 44%]
+tests/unit/test_compose.py::test_composite_score_preserves_tiny_active_weights PASSED [ 43%]
 tests/unit/test_compose.py::test_composite_score_accepts_negative_mass_with_positive_weight_sum PASSED [ 44%]
 tests/unit/test_compose.py::test_composite_score_preserves_signed_result_outside_level_bounds[weights0] PASSED [ 44%]
 tests/unit/test_compose.py::test_composite_score_preserves_signed_result_outside_level_bounds[weights1] PASSED [ 44%]
@@ -1142,7 +1187,7 @@ tests/unit/test_compose.py::test_confidence_gate_score_without_probabilities_or_
 tests/unit/test_compose.py::test_confidence_gate_score_below_threshold_returns_fallback PASSED [ 44%]
 tests/unit/test_compose.py::test_confidence_gate_rejects_non_finite_score PASSED [ 44%]
 tests/unit/test_compose.py::test_confidence_gate_score_half_scores_tie_to_even PASSED [ 44%]
-tests/unit/test_compose.py::test_route_dispatches_to_matching_handler PASSED [ 45%]
+tests/unit/test_compose.py::test_route_dispatches_to_matching_handler PASSED [ 44%]
 tests/unit/test_compose.py::test_route_rejects_answers_without_choice PASSED [ 45%]
 tests/unit/test_compose.py::test_route_low_confidence_without_fallback_raises PASSED [ 45%]
 tests/unit/test_compose.py::test_route_unmapped_choice_without_fallback_raises PASSED [ 45%]
@@ -1218,7 +1263,7 @@ tests/unit/test_decider.py::test_confidence_gate_rejects_boolean_threshold[False
 tests/unit/test_decider.py::test_mapping_error_counts_toward_latch PASSED [ 47%]
 tests/unit/test_decider.py::test_repeated_mapping_failures_latch_despite_successful_asks PASSED [ 47%]
 tests/unit/test_decider.py::test_full_pipeline_success_resets_mapping_failure_counter PASSED [ 47%]
-tests/unit/test_decider.py::test_paid_fallback_retains_usage_and_request_id[gate] PASSED [ 48%]
+tests/unit/test_decider.py::test_paid_fallback_retains_usage_and_request_id[gate] PASSED [ 47%]
 tests/unit/test_decider.py::test_paid_fallback_retains_usage_and_request_id[mapping] PASSED [ 48%]
 tests/unit/test_decider.py::test_paid_fallback_retains_usage_and_request_id[raising_gate] PASSED [ 48%]
 tests/unit/test_decider.py::test_paid_fallback_retains_usage_and_request_id[cache] PASSED [ 48%]
@@ -1243,7 +1288,7 @@ tests/unit/test_errors.py::test_error_from_status_mapping[403-PermissionDeniedEr
 tests/unit/test_errors.py::test_error_from_status_mapping[404-NotFoundError] PASSED [ 48%]
 tests/unit/test_errors.py::test_error_from_status_mapping[422-UnprocessableEntityError] PASSED [ 48%]
 tests/unit/test_errors.py::test_error_from_status_mapping[429-RateLimitError] PASSED [ 48%]
-tests/unit/test_errors.py::test_error_from_status_mapping[529-OverloadedError] PASSED [ 49%]
+tests/unit/test_errors.py::test_error_from_status_mapping[529-OverloadedError] PASSED [ 48%]
 tests/unit/test_errors.py::test_error_from_status_mapping[500-InternalServerError] PASSED [ 49%]
 tests/unit/test_errors.py::test_error_from_status_mapping[503-InternalServerError] PASSED [ 49%]
 tests/unit/test_errors.py::test_error_from_status_200_is_none PASSED     [ 49%]
@@ -1268,7 +1313,7 @@ tests/unit/test_evaluate.py::test_async_session_closed_after_batch PASSED [ 49%]
 tests/unit/test_evaluate.py::test_async_session_closed_even_when_gather_is_cancelled PASSED [ 49%]
 tests/unit/test_evaluate.py::test_evaluate_async_public_happy_path PASSED [ 49%]
 tests/unit/test_evaluate.py::test_evaluate_async_rejects_sync_client PASSED [ 49%]
-tests/unit/test_evaluate.py::test_evaluate_async_rejects_sync_jev_client PASSED [ 50%]
+tests/unit/test_evaluate.py::test_evaluate_async_rejects_sync_jev_client PASSED [ 49%]
 tests/unit/test_evaluate.py::test_evaluate_async_closes_session_after_batch PASSED [ 50%]
 tests/unit/test_evaluate.py::test_per_state_error_keeps_batch_alive PASSED [ 50%]
 tests/unit/test_evaluate.py::test_async_per_state_error_keeps_batch_alive PASSED [ 50%]
@@ -1344,7 +1389,7 @@ tests/unit/test_evidence.py::test_native_junit_rejects_structural_and_per_suite_
 tests/unit/test_evidence.py::test_native_junit_rejects_structural_and_per_suite_count_conflicts[<testsuite tests="0" failures="0" errors="0" skipped="0"/>] PASSED [ 52%]
 tests/unit/test_evidence.py::test_native_junit_rejects_structural_and_per_suite_count_conflicts[<testsuite tests="1" failures="0" errors="0" skipped="0"><testcase><skipped/></testcase></testsuite>] PASSED [ 52%]
 tests/unit/test_evidence.py::test_native_junit_rejects_structural_and_per_suite_count_conflicts[<!DOCTYPE testsuite [<!ENTITY v "hello">]><testsuite/>] PASSED [ 52%]
-tests/unit/test_evidence.py::test_native_junit_preserves_properties_and_aggregates_valid_suites PASSED [ 53%]
+tests/unit/test_evidence.py::test_native_junit_preserves_properties_and_aggregates_valid_suites PASSED [ 52%]
 tests/unit/test_evidence.py::test_verification_status_reads_native_capture_without_writes PASSED [ 53%]
 tests/unit/test_evidence.py::test_stack_gate_and_board_changes_invalidate_capture[scripts/gate.sh] PASSED [ 53%]
 tests/unit/test_evidence.py::test_stack_gate_and_board_changes_invalidate_capture[tasks.yaml] PASSED [ 53%]
@@ -1369,7 +1414,7 @@ tests/unit/test_figures.py::test_each_registered_figure_renders[generate_primiti
 tests/unit/test_figures.py::test_each_registered_figure_renders[generate_batching-batching_speedup.png] PASSED [ 53%]
 tests/unit/test_figures.py::test_each_registered_figure_renders[generate_latency-latency_percentiles.png] PASSED [ 53%]
 tests/unit/test_figures.py::test_each_registered_figure_renders[generate_confidence-confidence_bands.png] PASSED [ 53%]
-tests/unit/test_figures.py::test_each_registered_figure_renders[generate_calibration-calibration_reliability.png] PASSED [ 54%]
+tests/unit/test_figures.py::test_each_registered_figure_renders[generate_calibration-calibration_reliability.png] PASSED [ 53%]
 tests/unit/test_figures.py::test_generate_one_dispatches_by_name PASSED  [ 54%]
 tests/unit/test_figures.py::test_generate_one_unknown_name_raises_value_error PASSED [ 54%]
 tests/unit/test_figures.py::test_missing_batching_benchmark_raises_file_not_found PASSED [ 54%]
@@ -1394,7 +1439,7 @@ tests/unit/test_graphical.py::test_validate_rejects_self_loop PASSED     [ 54%]
 tests/unit/test_graphical.py::test_validate_rejects_missing_cpt PASSED   [ 54%]
 tests/unit/test_graphical.py::test_validate_rejects_cpt_missing_graph_parent PASSED [ 54%]
 tests/unit/test_graphical.py::test_validate_rejects_cpt_extra_parent PASSED [ 54%]
-tests/unit/test_graphical.py::test_validate_rejects_cpt_parent_order_mismatch PASSED [ 55%]
+tests/unit/test_graphical.py::test_validate_rejects_cpt_parent_order_mismatch PASSED [ 54%]
 tests/unit/test_graphical.py::test_validate_rejects_wrong_probability_tuple_length PASSED [ 55%]
 tests/unit/test_graphical.py::test_validate_rejects_missing_assignment_row PASSED [ 55%]
 tests/unit/test_graphical.py::test_validate_rejects_duplicate_assignment_row PASSED [ 55%]
@@ -1470,7 +1515,7 @@ tests/unit/test_graphical.py::test_posterior_rejects_unknown_evidence_key_and_st
 tests/unit/test_graphical.py::test_decompose_three_parent_structure PASSED [ 57%]
 tests/unit/test_graphical.py::test_decompose_preserves_joint_over_originals[evidence0] PASSED [ 57%]
 tests/unit/test_graphical.py::test_decompose_preserves_joint_over_originals[evidence1] PASSED [ 57%]
-tests/unit/test_graphical.py::test_decompose_preserves_joint_over_originals[evidence2] PASSED [ 58%]
+tests/unit/test_graphical.py::test_decompose_preserves_joint_over_originals[evidence2] PASSED [ 57%]
 tests/unit/test_graphical.py::test_decompose_preserves_joint_over_originals[evidence3] PASSED [ 58%]
 tests/unit/test_graphical.py::test_decompose_is_deterministic PASSED     [ 58%]
 tests/unit/test_graphical.py::test_decomposed_net_graphspec_round_trips PASSED [ 58%]
@@ -1495,7 +1540,7 @@ tests/unit/test_graphical_elicitation.py::test_legacy_async_bridge_closes_on_its
 tests/unit/test_graphical_elicitation.py::test_sync_async_bridge_rejects_running_loop_without_consuming_client PASSED [ 58%]
 tests/unit/test_graphical_elicitation.py::test_async_cancellation_leaves_client_for_caller_cleanup PASSED [ 58%]
 tests/unit/test_graphical_elicitation.py::test_elicit_cpts_single_request_18_canonical_asia PASSED [ 58%]
-tests/unit/test_graphical_elicitation.py::test_elicit_cpts_chunking_three_requests_preserves_order PASSED [ 59%]
+tests/unit/test_graphical_elicitation.py::test_elicit_cpts_chunking_three_requests_preserves_order PASSED [ 58%]
 tests/unit/test_graphical_elicitation.py::test_elicit_cpts_missing_answer_names_question_id PASSED [ 59%]
 tests/unit/test_graphical_elicitation.py::test_elicit_cpts_rejects_non_finite_probability PASSED [ 59%]
 tests/unit/test_graphical_elicitation.py::test_elicit_cpts_rejects_unknown_state_label PASSED [ 59%]
@@ -1505,7 +1550,30 @@ tests/unit/test_graphical_elicitation.py::test_propose_structure_single_request_
 tests/unit/test_graphical_elicitation.py::test_propose_structure_request_is_deterministic PASSED [ 59%]
 tests/unit/test_graphical_elicitation.py::test_propose_structure_exact_search_recovers_reference_edges PASSED [ 59%]
 tests/unit/test_graphical_elicitation.py::test_propose_structure_greedy_fallback_matches_exact PASSED [ 59%]
-tests/unit/test_graphical_elicitation.py::test_propose_structure_edge_penalty_sparsifies PASSED [ 59%]
+tests/unit/test_graphical_elicitation.py::test_propose_structure_edge_penalty_sparsifies ----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 60572)
+Traceback (most recent call last):
+  File "<PYTHON_STDLIB>/socketserver.py", line 694, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_STDLIB>/socketserver.py", line 359, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_STDLIB>/socketserver.py", line 763, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "<PYTHON_STDLIB>/http/server.py", line 476, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "<PYTHON_STDLIB>/http/server.py", line 442, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "<PYTHON_STDLIB>/socket.py", line 738, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [Errno 54] Connection reset by peer
+----------------------------------------
+PASSED [ 59%]
 tests/unit/test_graphical_methods.py::test_mpe_priors_match_brute_force PASSED [ 59%]
 tests/unit/test_graphical_methods.py::test_mpe_single_evidence_matches_brute_force PASSED [ 59%]
 tests/unit/test_graphical_methods.py::test_mpe_multi_evidence_matches_brute_force PASSED [ 59%]
@@ -1520,7 +1588,7 @@ tests/unit/test_graphical_methods.py::test_mpe_every_variable_evidence_matches_b
 tests/unit/test_graphical_methods.py::test_mpe_pins_evidence_variables PASSED [ 59%]
 tests/unit/test_graphical_methods.py::test_mpe_random_nets_match_brute_force PASSED [ 59%]
 tests/unit/test_graphical_methods.py::test_mpe_tiebreak_takes_lexicographically_smallest_labels PASSED [ 59%]
-tests/unit/test_graphical_methods.py::test_mpe_tiebreak_compares_labels_not_declaration_order PASSED [ 60%]
+tests/unit/test_graphical_methods.py::test_mpe_tiebreak_compares_labels_not_declaration_order PASSED [ 59%]
 tests/unit/test_graphical_methods.py::test_mpe_rejects_unknown_evidence_key PASSED [ 60%]
 tests/unit/test_graphical_methods.py::test_mpe_rejects_unknown_evidence_state PASSED [ 60%]
 tests/unit/test_graphical_methods.py::test_mpe_rejects_zero_probability_evidence PASSED [ 60%]
@@ -1571,7 +1639,7 @@ tests/unit/test_hosted_expansion_projection.py::test_malformed_or_changed_contra
 tests/unit/test_hosted_expansion_projection.py::test_malformed_or_changed_contract_refused[counts_bool] PASSED [ 61%]
 tests/unit/test_hosted_expansion_projection.py::test_malformed_or_changed_contract_refused[counts_order] PASSED [ 61%]
 tests/unit/test_hosted_expansion_projection.py::test_malformed_or_changed_contract_refused[control_role] PASSED [ 61%]
-tests/unit/test_hosted_expansion_projection.py::test_malformed_or_changed_contract_refused[pack_id] PASSED [ 62%]
+tests/unit/test_hosted_expansion_projection.py::test_malformed_or_changed_contract_refused[pack_id] PASSED [ 61%]
 tests/unit/test_hosted_expansion_projection.py::test_malformed_or_changed_contract_refused[duplicate_catalog] PASSED [ 62%]
 tests/unit/test_hosted_expansion_projection.py::test_malformed_or_changed_contract_refused[endpoint_model] PASSED [ 62%]
 tests/unit/test_hosted_expansion_projection.py::test_receipt_duplicate_ids_and_changed_input_refused PASSED [ 62%]
@@ -1596,7 +1664,7 @@ tests/unit/test_invariant_pins.py::test_skill_md_relative_link_targets_exist PAS
 tests/unit/test_jaggedness.py::test_chi2_sf_matches_df2_closed_form PASSED [ 62%]
 tests/unit/test_jaggedness.py::test_chi2_sf_reproduces_standard_critical_values PASSED [ 62%]
 tests/unit/test_jaggedness.py::test_chi2_sf_zero_is_one PASSED           [ 62%]
-tests/unit/test_jaggedness.py::test_chi2_sf_strictly_decreasing_in_x PASSED [ 63%]
+tests/unit/test_jaggedness.py::test_chi2_sf_strictly_decreasing_in_x PASSED [ 62%]
 tests/unit/test_jaggedness.py::test_chi2_sf_rejects_bad_arguments PASSED [ 63%]
 tests/unit/test_jaggedness.py::test_uniform_chi2_hand_example PASSED     [ 63%]
 tests/unit/test_jaggedness.py::test_uniform_chi2_zero_counts_keep_df_minus_one PASSED [ 63%]
@@ -1621,7 +1689,7 @@ tests/unit/test_jaggedness.py::test_run_battery_rejects_bad_configuration PASSED
 tests/unit/test_jaggedness.py::test_run_battery_coin_deterministic_server PASSED [ 63%]
 tests/unit/test_jaggedness.py::test_run_battery_coin_varying_responses PASSED [ 63%]
 tests/unit/test_jaggedness.py::test_run_battery_failure_isolation PASSED [ 63%]
-tests/unit/test_jaggedness.py::test_run_battery_all_asks_fail_leaves_derived_keys_absent PASSED [ 64%]
+tests/unit/test_jaggedness.py::test_run_battery_all_asks_fail_leaves_derived_keys_absent PASSED [ 63%]
 tests/unit/test_jaggedness.py::test_run_battery_noul_path PASSED         [ 64%]
 tests/unit/test_jaggedness.py::test_battery_counts_invalid_numeric_responses_as_errors[probability] PASSED [ 64%]
 tests/unit/test_jaggedness.py::test_battery_counts_invalid_numeric_responses_as_errors[confidence] PASSED [ 64%]
@@ -1646,6 +1714,7 @@ tests/unit/test_legacy_benchmarks.py::test_invalid_counts_reject_before_credenti
 tests/unit/test_legacy_benchmarks.py::test_invalid_counts_reject_before_credentials_or_network[main-args2] PASSED [ 64%]
 tests/unit/test_legacy_benchmarks.py::test_invalid_counts_reject_before_credentials_or_network[main-args3] PASSED [ 64%]
 tests/unit/test_legacy_benchmarks.py::test_same_day_concurrent_receipts_never_overwrite_and_json_is_strict PASSED [ 64%]
+tests/unit/test_local_links.py::test_manuscript_image_targets_resolve PASSED [ 64%]
 tests/unit/test_manuscript_variables.py::test_generate_variables_full_token_dict PASSED [ 65%]
 tests/unit/test_manuscript_variables.py::test_generate_variables_token_count_stable PASSED [ 65%]
 tests/unit/test_manuscript_variables.py::test_generate_variables_timestamp_honors_source_date_epoch PASSED [ 65%]
@@ -1671,7 +1740,7 @@ tests/unit/test_manuscript_variables.py::test_generate_variables_stale_coverage_
 tests/unit/test_manuscript_variables.py::test_generate_variables_fresh_coverage_still_reported PASSED [ 65%]
 tests/unit/test_manuscript_variables.py::test_generate_variables_timestamp_derived_from_head_commit PASSED [ 65%]
 tests/unit/test_manuscript_variables.py::test_generate_variables_timestamp_falls_back_to_wall_clock_without_git PASSED [ 65%]
-tests/unit/test_manuscript_variables.py::test_save_variables_round_trip PASSED [ 65%]
+tests/unit/test_manuscript_variables.py::test_save_variables_round_trip PASSED [ 66%]
 tests/unit/test_manuscript_variables.py::test_save_variables_output_is_byte_stable_across_calls PASSED [ 66%]
 tests/unit/test_mcp_server.py::test_build_server_names_and_registers_everything PASSED [ 66%]
 tests/unit/test_mcp_server.py::test_jev_ask_spec_string_questions PASSED [ 66%]
@@ -1797,7 +1866,7 @@ tests/unit/test_native_capability_export.py::test_raw_input_corruption_refuses_b
 tests/unit/test_native_capability_export.py::test_raw_input_corruption_refuses_before_output[partial_line] PASSED [ 70%]
 tests/unit/test_native_capability_export.py::test_raw_input_corruption_refuses_before_output[blank_line] PASSED [ 70%]
 tests/unit/test_native_capability_export.py::test_raw_input_corruption_refuses_before_output[duplicate_key] PASSED [ 70%]
-tests/unit/test_native_capability_export.py::test_raw_input_corruption_refuses_before_output[nan] PASSED [ 70%]
+tests/unit/test_native_capability_export.py::test_raw_input_corruption_refuses_before_output[nan] PASSED [ 71%]
 tests/unit/test_native_capability_export.py::test_raw_input_corruption_refuses_before_output[overflow] PASSED [ 71%]
 tests/unit/test_native_capability_export.py::test_existing_output_is_never_overwritten PASSED [ 71%]
 tests/unit/test_native_capability_export.py::test_input_symlink_is_refused_and_outputs_not_created PASSED [ 71%]
@@ -1923,7 +1992,7 @@ tests/unit/test_primitives.py::test_noul_builder_with_descriptions PASSED [ 75%]
 tests/unit/test_primitives.py::test_choice_builder PASSED                [ 75%]
 tests/unit/test_primitives.py::test_score_builder PASSED                 [ 75%]
 tests/unit/test_primitives.py::test_builders_reject_invalid_criteria PASSED [ 75%]
-tests/unit/test_primitives.py::test_question_set_add_and_getitem PASSED  [ 75%]
+tests/unit/test_primitives.py::test_question_set_add_and_getitem PASSED  [ 76%]
 tests/unit/test_primitives.py::test_question_set_mapping_protocol PASSED [ 76%]
 tests/unit/test_primitives.py::test_question_set_merge_combines PASSED   [ 76%]
 tests/unit/test_primitives.py::test_question_set_to_wire PASSED          [ 76%]
@@ -2530,7 +2599,7 @@ tests/unit/test_types.py::test_usage_rejects_negative_token_counts[input_tokens]
 tests/unit/test_types.py::test_usage_rejects_negative_token_counts[output_tokens] PASSED [ 99%]
 tests/unit/test_types.py::test_response_validator_binds_questions_and_preserves_answers PASSED [100%]
 
-- generated xml file: /Volumes/GitVault/Username/docxology/Public/daf-jev/output/verification/2026-12-23-public-macos-python3.15-audit-remediation/junit.xml -
+- generated xml file: <PROJECT_ROOT>/.benchmarks/verification-round2/junit.xml -
 ================================ tests coverage ================================
 _______________ coverage: platform darwin, python 3.15.2-final-0 _______________
 
@@ -2589,6 +2658,6 @@ src/daf_jev/study_evidence.py            503     31    312     29  91.90%   147-
 src/daf_jev/study_figures.py             218      3     42      3  97.69%   106, 110, 167
 -----------------------------------------------------------------------------------
 TOTAL                                  10497    524   4160    419  93.20%
-Coverage JSON written to file /Volumes/GitVault/Username/docxology/Public/daf-jev/output/verification/2026-12-23-public-macos-python3.15-audit-remediation/coverage.json
+Coverage JSON written to file <PROJECT_ROOT>/.benchmarks/verification-round2/coverage.json
 Required test coverage of 90.0% reached. Total coverage: 93.20%
-======================= 2520 passed in 239.28s (0:03:59) =======================
+======================= 2521 passed in 196.15s (0:03:16) =======================

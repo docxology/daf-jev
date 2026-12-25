@@ -2,7 +2,7 @@
 
 The package is a strict layering: CLI commands, MCP tools, scripts, and benchmarks sit over pure composition, which sits over typed primitives and wire records, which sit over explicit transport and backend boundaries. [@fig:architecture] shows the module graph. Composition and primitives import no I/O machinery, so decision patterns are testable against constructed answers without a network stand-in.
 
-![Module layering in `src/daf_jev/`. The pure-logic layer has no network access; the CLI and MCP server are thin adapters over the client and composition functions.](../output/figures/architecture-inline.png){#fig:architecture width=92% alt="A layered module graph. CLI, MCP, and scripts sit at the top; compose, primitives, and wire types form a pure-logic middle; client, transport, benchmark backends, and graphical inference form an explicit I/O boundary at the bottom. Arrows point downward from surfaces to logic and from logic to I/O."}
+![Module layering in `src/daf_jev/`. The pure-logic layer has no network access; the CLI and MCP server are thin adapters over the client and composition functions.](../figures/architecture-inline.png){#fig:architecture width=92% alt="A layered module graph. CLI, MCP, and scripts sit at the top; compose, primitives, and wire types form a pure-logic middle; client, transport, benchmark backends, and graphical inference form an explicit I/O boundary at the bottom. Arrows point downward from surfaces to logic and from logic to I/O."}
 
 ## Wire contract
 
