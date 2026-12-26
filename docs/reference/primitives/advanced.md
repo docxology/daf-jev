@@ -338,7 +338,7 @@ questions: {
 }}
 />
 
-In code, you could loop over the potential records and build one of these questions per field, all sent in a single call. The [SDE cascade cookbook](/cookbooks/sde_cascade) does something similar to this.
+In code, you could loop over the potential records and build one of these questions per field, all sent in a single call. The [SDE cascade cookbook](https://docs.typesafe.ai/cookbooks/sde_cascade) does something similar to this.
 
 Arrays work too. Use one when the instruction is a list of things to check or to compare:
 
@@ -428,7 +428,7 @@ questions: {
 
 The bottle plausibly fits under two departments. Showing the subtrees lets the model see that both `Sporting Goods > Cycling > Bike Bottles & Cages` and `Home & Kitchen > Drinkware > Water Bottles` exist, and weigh the listing's emphasis on bike cages against everyday drinkware. The `probabilities` on this answer tell you whether the split is close enough to explore both branches.
 
-Once a department is chosen, ask the next Choice with that department's children as the options and their subtrees as the values, and repeat until you reach a leaf. In code this could be a loop over a nested dict, where each question's `criteria` is simply the current node. The [Hierarchical Classification cookbook](/cookbooks/hierarchical_classification) shows an example of a similar walk of the tree, including a beam search that keeps several candidate paths alive when the probabilities are close.
+Once a department is chosen, ask the next Choice with that department's children as the options and their subtrees as the values, and repeat until you reach a leaf. In code this could be a loop over a nested dict, where each question's `criteria` is simply the current node. The [Hierarchical Classification cookbook](https://docs.typesafe.ai/cookbooks/hierarchical_classification) shows an example of a similar walk of the tree, including a beam search that keeps several candidate paths alive when the probabilities are close.
 
 <Note>
   Subtrees can get large. If a branch is too large, trim the value to its direct children and a sample of leaves.

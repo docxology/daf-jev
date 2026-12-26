@@ -18,4 +18,4 @@ Choose a client SDK for installation instructions, examples, and API details.
   Install the JavaScript client SDK and make your first typed request.
 </Card>
 
-You can also call the [HTTP API](/api) directly from any language.
+You can also call the [HTTP API](https://docs.typesafe.ai/api) directly from any language.

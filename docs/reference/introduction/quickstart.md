@@ -32,7 +32,7 @@ Hi, I've been trying to connect my Stripe account for 3 days and the integration
 
 1. **Get your API key** from the [dashboard](https://console.typesafe.ai/keys)
 2. **Make a POST request** to the API endpoint
-3. **Review the [API Reference](/api)** for all the details.
+3. **Review the [API Reference](https://docs.typesafe.ai/api)** for all the details.
 
 ```http theme={null}
 POST https://api.typesafe.ai/v1/systemone
@@ -136,7 +136,7 @@ EOF
 }
 ```
 
-See the [API Reference](/api) for all the details.
+See the [API Reference](https://docs.typesafe.ai/api) for all the details.
 
 ## Code it: the Python SDK
 

@@ -295,7 +295,7 @@ TypeSafe is designed for building **AI-powered software**, where code owns the w
   </Card>
 
   <Card title="Self-consistent" icon="repeat-2">
-    System One is designed to return stable answers across repeated evaluations. See the [self-consistency cookbook](/cookbooks/consistency_noul_cookbook).
+    System One is designed to return stable answers across repeated evaluations. See the [self-consistency cookbook](https://docs.typesafe.ai/cookbooks/consistency_noul_cookbook).
   </Card>
 </Columns>
 
@@ -316,7 +316,7 @@ Because every output is constrained to the supplied options, the model returns a
       ```
     </Accordion>
 
-    Browse the [System One patterns](/patterns) for bounded ways to compose model decisions with code.
+    Browse the [System One patterns](https://docs.typesafe.ai/patterns) for bounded ways to compose model decisions with code.
   </Step>
 
   <Step title="Decompose the input state">
@@ -753,7 +753,7 @@ Because every output is constrained to the supplied options, the model returns a
     * [Choice](/primitives/choice#structured-instructions-and-criteria) describes two easily confused options with what each covers, what it's not for, and examples.
     * [Score](/primitives/score#structured-level-descriptions) gives each level a description and example situations.
 
-    The [structured-data-extraction cascade cookbook](/cookbooks/sde_cascade) shows the shared-wording case, asking the same battery of questions about every field of an extracted record.
+    The [structured-data-extraction cascade cookbook](https://docs.typesafe.ai/cookbooks/sde_cascade) shows the shared-wording case, asking the same battery of questions about every field of an extracted record.
 
     A short, unambiguous question or criterion can remain a string. Add structure when it separates guidance that would otherwise blur together. For the full set of places structure is accepted, see [Advanced: structure](/primitives/advanced).
   </Step>
@@ -761,7 +761,7 @@ Because every output is constrained to the supplied options, the model returns a
   <Step title="Ask a lot of questions">
     Ask many narrow, independent questions about the same state in one request. This is how you maximize effectiveness and intelligence per dollar with the API: questions run in parallel, and code can combine their signals without adding serial model round trips.
 
-    See the [Speculative Fan-Out pattern](/patterns/fan-out) and [Parallel questions cookbook](/cookbooks/parallel_questions).
+    See the [Speculative Fan-Out pattern](/patterns/fan-out) and [Parallel questions cookbook](https://docs.typesafe.ai/cookbooks/parallel_questions).
   </Step>
 
   <Step title="Combine question outputs in code (or feed into a classical ML model)">
@@ -780,7 +780,7 @@ Because every output is constrained to the supplied options, the model returns a
       ```
     </Accordion>
 
-    [Composite Scoring](/patterns/composite-scoring) shows how to preserve individual judgments while combining them. If you do not have labels for a downstream model, use an ensemble of expensive reasoning models to generate them; the [AutoResearch cookbook](/cookbooks/autoresearch_feature_discovery) shows how to train a classical model on System One outputs.
+    [Composite Scoring](/patterns/composite-scoring) shows how to preserve individual judgments while combining them. If you do not have labels for a downstream model, use an ensemble of expensive reasoning models to generate them; the [AutoResearch cookbook](https://docs.typesafe.ai/cookbooks/autoresearch_feature_discovery) shows how to train a classical model on System One outputs.
   </Step>
 
   <Step title="Route on uncertainty">
@@ -797,7 +797,7 @@ Because every output is constrained to the supplied options, the model returns a
       ```
     </Accordion>
 
-    See [Confidence](/confidence) and [Confidence-Gated Routing](/patterns/confidence-routing) for choosing thresholds and matching them to the risk of each action.
+    See [Confidence](https://docs.typesafe.ai/confidence) and [Confidence-Gated Routing](/patterns/confidence-routing) for choosing thresholds and matching them to the risk of each action.
   </Step>
 </Steps>
 

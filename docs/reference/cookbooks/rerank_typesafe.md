@@ -551,7 +551,7 @@ re-ranks those 30 passages.
 
 This walkthrough asked one question per pair for clarity. A real application would
 ask several questions about the same pair in one call. See the [parallel questions
-cookbook](/cookbooks/parallel_questions) and the
+cookbook](https://docs.typesafe.ai/cookbooks/parallel_questions) and the
 [Speculative Fan-Out pattern](/patterns/fan-out) for how.
 
 ***
@@ -564,5 +564,5 @@ The same building blocks show up elsewhere in TypeSafe's docs:
   question into a score.
 * [Speculative Fan-Out](/patterns/fan-out), for asking
   several questions about one document in a single call.
-* [Line-by-line Search](/cookbooks/semantic_find),
+* [Line-by-line Search](https://docs.typesafe.ai/cookbooks/semantic_find),
   for another way to search a corpus by meaning rather than keywords.

@@ -917,7 +917,7 @@ display(
 
 The same shape shows up elsewhere:
 [Intent Routing](/patterns/intent-routing) for routing to a
-handler rather than a skill, [Confidence](/confidence) for
+handler rather than a skill, [Confidence](https://docs.typesafe.ai/confidence) for
 picking the two thresholds, and
 [Speculative Fan-Out](/patterns/fan-out) for putting every
 question in one request.
