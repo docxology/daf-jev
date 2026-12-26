@@ -8,6 +8,8 @@ Documentation for daf-jev.
 
 - [API and integration index](api/README.md) — maintained Python, CLI, MCP and data interfaces.
 
+- [Standalone guide](../STANDALONE.md) — build, test, serve, and render without a sibling checkout.
+
 - [ARCHITECTURE.md](ARCHITECTURE.md) — the design contract:
   [Wire facts](ARCHITECTURE.md#wire-facts-verified) ·
   [Environment](ARCHITECTURE.md#environment) ·
