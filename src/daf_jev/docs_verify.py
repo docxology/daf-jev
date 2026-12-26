@@ -35,6 +35,39 @@ def _rel_from_url(url: str) -> str:
     return urlparse(url).path.lstrip("/")
 
 
+def _safe_page_path(base: Path, rel: str, manifest_path: Path) -> Path:
+    """Resolve one manifest page path strictly inside ``base``.
+
+    Rejects absolute paths, traversal components and symlinks (including a
+    symlink that resolves outside the manifest directory). A malformed
+    manifest page entry is a ``ValueError``, never a hash oracle over an
+    arbitrary local file.
+    """
+    rel_path = Path(rel)
+    if (
+        not rel
+        or rel_path.is_absolute()
+        or not rel_path.parts
+        or any(part in {"", ".", ".."} for part in rel_path.parts)
+    ):
+        raise ValueError(
+            f"manifest {manifest_path}: page path {rel!r} must be a relative "
+            "path inside the manifest directory"
+        )
+    target = base / rel_path
+    if target.is_symlink():
+        raise ValueError(
+            f"manifest {manifest_path}: page path {rel!r} must not be a symlink"
+        )
+    resolved_base = base.resolve()
+    resolved_target = target.resolve(strict=False)
+    if not resolved_target.is_relative_to(resolved_base):
+        raise ValueError(
+            f"manifest {manifest_path}: page path {rel!r} escapes the manifest directory"
+        )
+    return target
+
+
 def verify_manifest(manifest_path: Path | str | None = None) -> dict[str, Any]:
     """Verify a docs snapshot manifest against the files next to it.
     ``manifest_path=None`` (the default) resolves to the shipped
@@ -79,6 +112,11 @@ def verify_manifest(manifest_path: Path | str | None = None) -> dict[str, Any]:
             raise ValueError(
                 f"manifest {manifest_path}: page {rel!r} must be a JSON object"
             )
+        if not isinstance(rel, str):
+            raise ValueError(
+                f"manifest {manifest_path}: page key {rel!r} must be a string"
+            )
+        target = _safe_page_path(base, rel, manifest_path)
         url = meta.get("url")
         if url:
             expected_rel = _rel_from_url(str(url))
@@ -86,7 +124,7 @@ def verify_manifest(manifest_path: Path | str | None = None) -> dict[str, Any]:
                 drifted.append(f"{rel} (url maps to {expected_rel!r})")
                 continue
         try:
-            data = (base / rel).read_bytes()
+            data = target.read_bytes()
         except OSError:
             missing.append(rel)
             continue
@@ -97,6 +135,8 @@ def verify_manifest(manifest_path: Path | str | None = None) -> dict[str, Any]:
     listed = set(pages)
     added: list[str] = []
     for path in sorted(base.rglob("*.md")):
+        if path.is_symlink() or not path.is_file():
+            continue
         rel = path.relative_to(base).as_posix()
         if rel not in listed:
             added.append(rel)

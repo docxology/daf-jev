@@ -16,6 +16,14 @@ mirroring :mod:`daf_jev.cli`; question inputs normalize through the shared
 :mod:`daf_jev._records`. Docs verification and posteriors sidecar ingest
 retain their shared domain implementations.
 
+Safeguards for the inter-agent surface: API-calling tools are disabled by
+default and require an explicit operator opt-in
+(``DAF_JEV_MCP_ALLOW_PAID_EGRESS=1``), with bounded states, questions,
+request bytes, concurrency and billed calls. Local-file tools accept only
+regular files under the repository root unless the operator authorizes
+additional roots through ``DAF_JEV_MCP_ALLOWED_ROOTS``; symlinks and
+traversal outside the allowed roots are refused.
+
 Run with ``daf-jev serve`` (stdio transport, the default and only
 supported transport).
 """
@@ -23,8 +31,12 @@ supported transport).
 from __future__ import annotations
 
 import dataclasses
+import json
+import os
+from collections.abc import Mapping
 from pathlib import Path
 from typing import Any, Literal
+from urllib.parse import urlparse
 
 from mcp.server.fastmcp import FastMCP
 
@@ -68,11 +80,197 @@ _INSTRUCTIONS = (
     "resource summarizes it. Question specs follow the daf-jev CLI grammar "
     "(noul:<instructions>, choice:<instructions>:k=desc,..., "
     "score:<instructions>:l1,l2,...) or native "
-    "{type, instructions, criteria} dicts."
+    "{type, instructions, criteria} dicts. API-calling tools are disabled "
+    "unless the operator sets DAF_JEV_MCP_ALLOW_PAID_EGRESS=1 and are "
+    "bounded in states, payload, concurrency and billed calls. Local-file "
+    "tools are confined to the repository root unless the operator sets "
+    "DAF_JEV_MCP_ALLOWED_ROOTS."
 )
 
 
 # ------------------------------------------------------------------ helpers
+
+_REPO_ROOT = Path(__file__).resolve().parents[2]
+_PAID_EGRESS_ENV = "DAF_JEV_MCP_ALLOW_PAID_EGRESS"
+_ALLOWED_PROVIDERS_ENV = "DAF_JEV_MCP_ALLOWED_PROVIDERS"
+_ALLOWED_ROOTS_ENV = "DAF_JEV_MCP_ALLOWED_ROOTS"
+_MAX_STATES_ENV = "DAF_JEV_MCP_MAX_STATES"
+_MAX_CONCURRENCY_ENV = "DAF_JEV_MCP_MAX_CONCURRENCY"
+_MAX_REQUEST_BYTES_ENV = "DAF_JEV_MCP_MAX_REQUEST_BYTES"
+_MAX_BILLED_CALLS_ENV = "DAF_JEV_MCP_MAX_BILLED_CALLS"
+
+_DEFAULT_MAX_STATES = 32
+_HARD_MAX_STATES = 256
+_DEFAULT_MAX_CONCURRENCY = 8
+_HARD_MAX_CONCURRENCY = 32
+_DEFAULT_MAX_REQUEST_BYTES = 128 * 1024
+_HARD_MAX_REQUEST_BYTES = 16 * 1024 * 1024
+_DEFAULT_MAX_BILLED_CALLS = 100
+_HARD_MAX_BILLED_CALLS = 10_000
+_MAX_QUESTIONS = 64
+_MAX_FILE_BYTES = 16 * 1024 * 1024
+
+_BILLED_CALLS_USED = 0
+
+
+def _env_setting(name: str) -> str | None:
+    """Read an operator setting with the repository's env > .env precedence."""
+    raw = os.environ.get(name)
+    if raw is not None and raw.strip():
+        return raw.strip()
+    value = config.load_dotenv().get(name)
+    if value is not None and value.strip():
+        return value.strip()
+    return None
+
+
+def _bounded_int_setting(name: str, default: int, maximum: int) -> int:
+    raw = _env_setting(name)
+    if raw is None:
+        return default
+    try:
+        value = int(raw)
+    except ValueError as exc:
+        raise ValueError(f"{name} must be an integer, got {raw!r}") from exc
+    if value < 1 or value > maximum:
+        raise ValueError(f"{name} must be between 1 and {maximum}, got {value}")
+    return value
+
+
+def _require_paid_egress_enabled(tool: str) -> None:
+    if _env_setting(_PAID_EGRESS_ENV) != "1":
+        raise ValueError(
+            f"MCP API egress is disabled by default for {tool}; set "
+            f"{_PAID_EGRESS_ENV}=1 in the server environment to explicitly "
+            "authorize external provider calls"
+        )
+
+
+def _validate_mcp_provider(provider: str) -> str:
+    """Validate the provider key and apply the optional MCP allowlist."""
+    key = _validate_provider(provider)
+    allowlist = _env_setting(_ALLOWED_PROVIDERS_ENV)
+    if allowlist is not None:
+        allowed = {
+            item.strip().lower() for item in allowlist.split(",") if item.strip()
+        }
+        if key not in allowed:
+            raise ValueError(
+                f"provider {key!r} is not allowed by {_ALLOWED_PROVIDERS_ENV}; "
+                f"allowed: {', '.join(sorted(allowed))}"
+            )
+    return key
+
+
+def _require_allowed_base_url(settings: config.Settings, tool: str) -> None:
+    parsed = urlparse(settings.base_url)
+    host = (parsed.hostname or "").lower()
+    loopback = host in {"localhost", "127.0.0.1", "::1"}
+    if parsed.scheme == "https" and host:
+        return
+    if parsed.scheme == "http" and loopback:
+        return
+    raise ValueError(
+        f"{tool}: base URL {settings.base_url!r} must use https or loopback http; "
+        "refusing MCP external egress to this endpoint"
+    )
+
+
+def _json_bytes(value: Any, field: str) -> int:
+    try:
+        encoded = json.dumps(
+            value, ensure_ascii=False, separators=(",", ":"), allow_nan=False
+        )
+    except (TypeError, ValueError) as exc:
+        raise ValueError(f"{field} must be finite JSON-serializable data: {exc}") from exc
+    return len(encoded.encode("utf-8"))
+
+
+def _check_request_size(fields: Mapping[str, Any]) -> None:
+    limit = _bounded_int_setting(
+        _MAX_REQUEST_BYTES_ENV, _DEFAULT_MAX_REQUEST_BYTES, _HARD_MAX_REQUEST_BYTES
+    )
+    total = sum(_json_bytes(value, name) for name, value in fields.items())
+    if total > limit:
+        raise ValueError(
+            f"MCP request payload is {total} bytes; limit is {limit} "
+            f"({_MAX_REQUEST_BYTES_ENV})"
+        )
+
+
+def _check_question_count(questions: dict[str, Any]) -> None:
+    if len(questions) > _MAX_QUESTIONS:
+        raise ValueError(
+            f"MCP question set has {len(questions)} questions; limit is {_MAX_QUESTIONS}"
+        )
+
+
+def _reserve_billed_calls(count: int) -> None:
+    global _BILLED_CALLS_USED
+    if count <= 0:
+        return
+    budget = _bounded_int_setting(
+        _MAX_BILLED_CALLS_ENV, _DEFAULT_MAX_BILLED_CALLS, _HARD_MAX_BILLED_CALLS
+    )
+    if _BILLED_CALLS_USED + count > budget:
+        raise ValueError(
+            f"MCP billed-call budget exceeded: {_BILLED_CALLS_USED} used + "
+            f"{count} requested > {budget} ({_MAX_BILLED_CALLS_ENV}); restart the "
+            "server or raise the configured limit"
+        )
+    _BILLED_CALLS_USED += count
+
+
+def _allowed_roots() -> tuple[Path, ...]:
+    raw = _env_setting(_ALLOWED_ROOTS_ENV)
+    if raw is None:
+        return (_REPO_ROOT.resolve(),)
+    roots: list[Path] = []
+    for part in raw.split(os.pathsep):
+        candidate = part.strip()
+        if not candidate:
+            continue
+        try:
+            root = Path(candidate).expanduser().resolve(strict=True)
+        except OSError as exc:
+            raise ValueError(
+                f"{_ALLOWED_ROOTS_ENV} entry {candidate!r} does not resolve: {exc}"
+            ) from exc
+        if not root.is_dir():
+            raise ValueError(f"{_ALLOWED_ROOTS_ENV} entry {candidate!r} is not a directory")
+        roots.append(root)
+    if not roots:
+        raise ValueError(f"{_ALLOWED_ROOTS_ENV} is set but has no usable roots")
+    return tuple(roots)
+
+
+def _confined_path(value: str, field: str) -> Path:
+    """Require a non-symlink regular file inside an operator-allowed root."""
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(f"{field} must be a non-empty path string")
+    raw = Path(value).expanduser()
+    if raw.is_symlink():
+        raise ValueError(f"{field} must not be a symlink: {value}")
+    try:
+        resolved = raw.resolve(strict=False)
+    except OSError as exc:
+        raise ValueError(f"{field} cannot be resolved: {exc}") from exc
+    roots = _allowed_roots()
+    if not any(resolved == root or resolved.is_relative_to(root) for root in roots):
+        allowed = ", ".join(str(root) for root in roots)
+        raise ValueError(
+            f"{field} {value!r} is outside the allowed MCP roots [{allowed}]; "
+            f"set {_ALLOWED_ROOTS_ENV} to authorize an additional root"
+        )
+    if resolved.exists():
+        if not resolved.is_file():
+            raise ValueError(f"{field} must be a regular file: {value}")
+        size = resolved.stat().st_size
+        if size > _MAX_FILE_BYTES:
+            raise ValueError(
+                f"{field} is {size} bytes; MCP file limit is {_MAX_FILE_BYTES}"
+            )
+    return raw
 
 
 def _require_api_key(provider: str = "jev") -> config.Settings:
@@ -131,12 +329,18 @@ async def jev_ask(
     ``{model, answers: {id: answer dict with type}, usage, request_id}``;
     ``request_id`` is omitted when the API did not return one.
     ``provider`` selects the registered API provider (default ``jev``).
+    Requires the explicit MCP paid-egress opt-in and a bounded payload.
     """
-    provider = _validate_provider(provider)
+    provider = _validate_mcp_provider(provider)
+    questions_obj = _questions_from_mapping(questions)
+    _check_question_count(questions)
+    _check_request_size({"state": state, "questions": questions})
+    _require_paid_egress_enabled("jev_ask")
     settings = _require_api_key(provider)
+    _require_allowed_base_url(settings, "jev_ask")
+    _reserve_billed_calls(1)
     from daf_jev.client import open_async_client
 
-    questions_obj = _questions_from_mapping(questions)
     async with open_async_client(
         provider=provider,
         api_key=settings.api_key,
@@ -162,16 +366,14 @@ async def jev_evaluate(
     ``{n_states, n_errors, total_input_tokens, total_output_tokens,
     mean_latency_s, p95_latency_s, questions}``. Raises ``ValueError``
     on an empty ``states`` list or a state that is neither a string nor
-    a JSON object/array.
+    a JSON object/array. The MCP surface additionally requires the paid
+    egress opt-in and applies bounded state count, concurrency, payload
+    size and billed-call budget.
     ``provider`` selects the registered API provider (default ``jev``).
     """
-    provider = _validate_provider(provider)
+    provider = _validate_mcp_provider(provider)
     if not states:
         raise ValueError("states must be a non-empty list of states to evaluate")
-    settings = _require_api_key(provider)
-    from daf_jev.client import open_async_client
-    from daf_jev.evaluate import Evaluator
-
     questions_obj = _questions_from_mapping(questions)
     # Evaluator accepts bare str states only; object/array states must be
     # (state_id, state) tuples. Mirror its state_0000-style id assignment.
@@ -183,6 +385,32 @@ async def jev_evaluate(
                 f"got {type(state).__name__}"
             )
         items.append((f"state_{index:04d}", state))
+    _check_question_count(questions)
+    max_states = _bounded_int_setting(
+        _MAX_STATES_ENV, _DEFAULT_MAX_STATES, _HARD_MAX_STATES
+    )
+    if len(states) > max_states:
+        raise ValueError(
+            f"MCP jev_evaluate accepts at most {max_states} states; got {len(states)} "
+            f"({_MAX_STATES_ENV})"
+        )
+    max_concurrency = _bounded_int_setting(
+        _MAX_CONCURRENCY_ENV, _DEFAULT_MAX_CONCURRENCY, _HARD_MAX_CONCURRENCY
+    )
+    if isinstance(concurrency, bool) or not isinstance(concurrency, int) or not (
+        1 <= concurrency <= max_concurrency
+    ):
+        raise ValueError(
+            f"concurrency must be an integer between 1 and {max_concurrency} "
+            f"({_MAX_CONCURRENCY_ENV}), got {concurrency!r}"
+        )
+    _check_request_size({"states": states, "questions": questions})
+    _require_paid_egress_enabled("jev_evaluate")
+    settings = _require_api_key(provider)
+    _require_allowed_base_url(settings, "jev_evaluate")
+    _reserve_billed_calls(len(states))
+    from daf_jev.client import open_async_client
+    from daf_jev.evaluate import Evaluator
 
     # Drive the Evaluator's public async entry point (asyncio.Semaphore
     # over AsyncJevClient) directly on the serving loop, like jev_ask, so a
@@ -217,11 +445,15 @@ async def jev_models(
     (case-insensitive substring filter on the model name; the empty
     string is no filter) is given, one card is selected via
     :func:`daf_jev.models.pick_model` and returned as a single-element
-    list. Raises ``ValueError`` when nothing matches.
+    list. Raises ``ValueError`` when nothing matches. Requires the
+    explicit MCP paid-egress opt-in because it performs external network
+    egress.
     ``provider`` selects the registered API provider (default ``jev``).
     """
-    provider = _validate_provider(provider)
+    provider = _validate_mcp_provider(provider)
+    _require_paid_egress_enabled("jev_models")
     settings = _require_api_key(provider)
+    _require_allowed_base_url(settings, "jev_models")
     from daf_jev.client import open_async_client
 
     async with open_async_client(
@@ -356,9 +588,9 @@ async def jev_docs_verify(
     An unknown ``provider`` returns the ``{error, message, ok: false}``
     shape instead of raising.
     """
-    manifest_path = Path(manifest) if manifest is not None else None
     try:
         _validate_provider(provider)
+        manifest_path = _confined_path(manifest, "manifest") if manifest is not None else None
         return verify_manifest(manifest_path)
     except ValueError as exc:
         return {**error_record(exc), "ok": False}
@@ -379,7 +611,13 @@ async def jev_posteriors_load(
     fails validation, returns ``{error, message, ok: false}`` instead.
     """
     try:
-        sidecar = load_posteriors(path, graphspec=graphspec_path)
+        sidecar_path = _confined_path(path, "path")
+        graph_path = (
+            _confined_path(graphspec_path, "graphspec_path")
+            if graphspec_path is not None
+            else None
+        )
+        sidecar = load_posteriors(sidecar_path, graphspec=graph_path)
     except ValueError as exc:
         return {**error_record(exc), "ok": False}
     return posteriors_record(sidecar)
@@ -402,7 +640,13 @@ async def jev_reask_plan(
     ``{error, message, ok: false}`` instead.
     """
     try:
-        sidecar = load_posteriors(path, graphspec=graphspec_path)
+        sidecar_path = _confined_path(path, "path")
+        graph_path = (
+            _confined_path(graphspec_path, "graphspec_path")
+            if graphspec_path is not None
+            else None
+        )
+        sidecar = load_posteriors(sidecar_path, graphspec=graph_path)
         plan = reask_plan(sidecar, asked=asked or ())
     except ValueError as exc:
         return {**error_record(exc), "ok": False}

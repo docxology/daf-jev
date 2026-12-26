@@ -13,7 +13,8 @@ standalone renderer uses [`render/preamble.tex`](render/preamble.tex) and
 
 % Document layout
 \usepackage{geometry}
-\geometry{margin=0.25in}
+% Include the page-number footer inside the declared physical page margins.
+\geometry{margin=0.25in,includefoot}
 \usepackage{float}
 \usepackage{graphicx}
 \usepackage{pdflscape}

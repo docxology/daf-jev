@@ -104,6 +104,44 @@ def test_docs_verify_rejects_malformed_manifest_shapes(
         verify_manifest(manifest)
 
 
+def test_docs_verify_rejects_page_paths_that_escape_or_symlink(
+    tmp_path: Path,
+) -> None:
+    outside = tmp_path.parent / f"{tmp_path.name}-outside.md"
+    outside.write_text("secret", encoding="utf-8")
+    manifest = tmp_path / "MANIFEST.json"
+    manifest.write_text(
+        json.dumps({"pages": {"../outside-page.md": {"sha256": "0", "bytes": 0}}}),
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="relative path inside the manifest directory"):
+        verify_manifest(manifest)
+    link = tmp_path / "link.md"
+    link.symlink_to(outside)
+    manifest.write_text(
+        json.dumps({"pages": {"link.md": {"sha256": "0", "bytes": 0}}}),
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="must not be a symlink"):
+        verify_manifest(manifest)
+    manifest.write_text(
+        json.dumps({"pages": {"/etc/hostname": {"sha256": "0", "bytes": 0}}}),
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="relative path inside the manifest directory"):
+        verify_manifest(manifest)
+    link_dir = tmp_path / "linkdir"
+    link_dir.symlink_to(tmp_path.parent, target_is_directory=True)
+    manifest.write_text(
+        json.dumps(
+            {"pages": {f"linkdir/{outside.name}": {"sha256": "0", "bytes": 0}}}
+        ),
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="escapes the manifest directory"):
+        verify_manifest(manifest)
+
+
 # ----------------------------------------------------------- ask/spec parsing
 
 

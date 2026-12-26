@@ -710,6 +710,8 @@ def test_mcp_tools_plumb_provider_arg_kev(stub, clean_provider_env) -> None:
     ms = _mcp_server_module()
     clean_provider_env.setenv("KEV_API_KEY", "kev-key")
     clean_provider_env.setenv("KEV_BASE_URL", stub.base_url)
+    clean_provider_env.setenv("DAF_JEV_MCP_ALLOW_PAID_EGRESS", "1")
+    clean_provider_env.setenv("DAF_JEV_MCP_MAX_BILLED_CALLS", "1000")
     stub.enqueue(body=_models_body())
     result = _run(ms.jev_models(provider="kev"))
     assert stub.hits[0]["path"] == "/v1/models"
@@ -730,6 +732,8 @@ def test_mcp_default_provider_is_jev(stub, clean_provider_env) -> None:
     ms = _mcp_server_module()
     clean_provider_env.setenv("JEV_API_KEY", "test-key")
     clean_provider_env.setenv("JEV_BASE_URL", stub.base_url)
+    clean_provider_env.setenv("DAF_JEV_MCP_ALLOW_PAID_EGRESS", "1")
+    clean_provider_env.setenv("DAF_JEV_MCP_MAX_BILLED_CALLS", "1000")
     stub.enqueue(body=_models_body())
     result = _run(ms.jev_models())
     assert stub.hits[0]["path"] == "/v1/models"

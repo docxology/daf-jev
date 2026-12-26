@@ -11,7 +11,7 @@ form Graphviz can render offline. The PNGs are staged for the manuscript.
 | Attempt lifecycle | [Mermaid](attempt-lifecycle.mmd) | [DOT](attempt-lifecycle.dot) | [PNG](attempt-lifecycle.png) |
 | Evidence tiers | [Mermaid](evidence-tiers.mmd) | [DOT](evidence-tiers.dot) | [PNG](evidence-tiers.png) |
 
-The checked-in PNGs were generated with Graphviz 16.1.2 (20261121.0218), using
+The checked-in PNGs were generated with Graphviz 16.1.2, using
 DejaVu Sans. From this directory, regenerate them with:
 
 ```sh

@@ -724,7 +724,10 @@ wire path is silently coerced.
   length), flags `url`→path mismatches as `drifted`, and reports extra `.md`
   files as `added`; report schema `{manifest, pages, missing, drifted, added,
   ok}` with `ok` True only when all three finding lists are empty (the CLI
-  treats `added` as failure, mirroring `scrape_docs.py --check`);
+  treats `added` as failure, mirroring `scrape_docs.py --check`). Manifest
+  page keys must stay inside the manifest directory: absolute paths,
+  traversal, symlinked page files and escaping symlinks raise `ValueError`
+  (`_safe_page_path`); symlinked `.md` files are skipped from `added`.
   `DEFAULT_MANIFEST` is anchored to the repo root this module is installed
   in, not the process CWD.
 - `stack_roster.py` — read-only consumer of daf-stack's roster registry (no
@@ -769,6 +772,19 @@ wire path is silently coerced.
   `mcp` imports at module level (optional extra — never from core modules);
   client/compose/evaluate import lazily inside the tools; the posteriors
   helpers import at module level (pure stdlib, no client).
+  MCP egress is opt-in: `jev_ask`, `jev_evaluate` and `jev_models` raise
+  `ValueError` unless `DAF_JEV_MCP_ALLOW_PAID_EGRESS=1`; `jev_evaluate`
+  caps states (default 32, `DAF_JEV_MCP_MAX_STATES`, hard 256), concurrency
+  (default 8, `DAF_JEV_MCP_MAX_CONCURRENCY`, hard 32), questions (64) and
+  serialized request bytes (default 128 KiB, `DAF_JEV_MCP_MAX_REQUEST_BYTES`,
+  hard 16 MiB); `jev_ask`/`jev_evaluate` reserve from a server-lifetime
+  billed-call budget (default 100, `DAF_JEV_MCP_MAX_BILLED_CALLS`, hard
+  10,000). Optional `DAF_JEV_MCP_ALLOWED_PROVIDERS` restricts providers;
+  resolved base URLs must be https or loopback http. Local-file tools
+  (`jev_docs_verify`, `jev_posteriors_load`, `jev_reask_plan`) require
+  explicit paths to be non-symlink regular files resolving inside the repo
+  root or `DAF_JEV_MCP_ALLOWED_ROOTS`, with a 16 MiB file cap; manifest page
+  entries are confined to the manifest directory (`docs_verify._safe_page_path`).
   Every tool except `jev_posteriors_load` and `jev_reask_plan` (sidecar
   ingest and re-ask planning, both no API call) additionally accepts an
   optional string `provider` argument

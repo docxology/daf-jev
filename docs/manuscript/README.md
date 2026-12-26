@@ -28,7 +28,7 @@ requirements.
 The [filter guide](filters/README.md) and [standalone TeX guide](render/README.md)
 describe the source files used by the two rendering paths.
 
-From a clean DAF-JEV checkout, install Pandoc 3.11, XeLaTeX, BibTeX, the packages
+From a clean DAF-JEV checkout, install Pandoc, XeLaTeX, BibTeX, the packages
 listed in [`render/preamble.tex`](render/preamble.tex), the Latin Modern Roman
 and Math fonts, and DejaVu Sans Mono. Install the Python dependencies with
 `uv sync --locked --extra dev --extra figures --extra benchmark`.
@@ -46,7 +46,8 @@ The standalone renderer converts supported citation-form labels to LaTeX
 `\ref` and rejects unrecognized cross-references. It omits the canonical
 formalism filter, so it does not number the formalism blocks; labelled display
 equations are emitted as numbered LaTeX equations. Use the pinned Template
-build for the canonical edition.
+recipe when an external Template edition is needed; the in-repository
+standalone renderer does not reproduce that Template pipeline.
 
 The [claim ledger](claim_ledger.yaml) traces the probability-row mass tolerance
 to the [parser constant](../../src/daf_jev/_types.py).
@@ -65,7 +66,7 @@ test statistics.
 ### Canonical fallback
 
 A uniform `pandoc … [0-9][0-9]_*.md` fallback is not available for this
-manuscript. The numbered chapters are templates with 79 unhydrated `{{…}}`
+manuscript. The numbered chapters are templates with unhydrated `{{…}}`
 variables, and the definitions, propositions, equations and figures are
 resolved by the pinned-template hydration and figure-registry path below.
 Running the uniform command leaves those variables literal, so it does not
@@ -75,20 +76,28 @@ them, as noted above.
 
 ## Pinned template PDF
 
+The commit pin below identifies the historical Template revision this optional
+recipe was written against. It is not a claim that the pin is an ancestor of
+Template's current `main`, and this repository retains no Template-rendered PDF
+or validation receipt for the current prose; the standalone renderer above is
+the retained in-repository path.
+
 The [template exemplar](https://github.com/docxology/template/tree/8b2af45ba858e8419e1d9452610c261344ee8e6c/projects/templates/template_code_project/manuscript)
 defines the Markdown, configuration, preamble, and bibliography layout. The
 [template source resolver](https://github.com/docxology/template/blob/8b2af45ba858e8419e1d9452610c261344ee8e6c/infrastructure/core/project_paths.py#L59-L75)
 reads `docs/manuscript/`. Use a disposable checkout of the same JEV commit as a
 [template working project](https://github.com/docxology/template/blob/8b2af45ba858e8419e1d9452610c261344ee8e6c/projects/README.md#L208-L223)
 so generated copies stay separate from the retained artifacts in your checkout.
+The project preamble sets `\geometry{margin=0.25in,includefoot}` so the
+page-number footer stays inside the declared physical page bounds.
 
 The [authored diagram assets](assets/diagrams/README.md) include offline
 Graphviz projections, alternative text and SHA-256 bindings for the four
 schematics. The preparation command below stages their PNGs and merges
 the supplemental registry into the disposable checkout.
 
-Install Python 3.14 or newer, Pandoc 3.11, `pandoc-crossref` v0.3.25a built for
-Pandoc 3.11, and the TeX packages and fonts from the standalone instructions.
+Install Python 3.14 or newer, Pandoc, `pandoc-crossref` v0.3.25a built for
+Pandoc, and the TeX packages and fonts from the standalone instructions.
 Run the following from the clean DAF-JEV checkout.
 
 ```bash
@@ -155,4 +164,7 @@ uv run --locked --no-sync python scripts/pipeline/stage_04_validate.py \
 Inspect the combined PDF in `projects/working/daf-jev/output/pdf/` and the
 validation reports in `projects/working/daf-jev/output/reports/`. Use the
 [template stage guide](https://github.com/docxology/template/blob/8b2af45ba858e8419e1d9452610c261344ee8e6c/docs/RUN_GUIDE.md#L563-L574)
-for stage options. Rendering is separate from publication acceptance.
+for stage options. Rendering is separate from publication acceptance. The
+checked-in `output/manuscript/` and `output/pdf/_combined_manuscript.*` files
+are historical Template-path artifacts, not a receipt for this recipe at the
+current sources.

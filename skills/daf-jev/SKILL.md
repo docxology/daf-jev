@@ -390,19 +390,34 @@ One wire contract (`POST /v1/systemone`), six registered providers in
 `daf-jev serve` exposes the toolkit to any MCP client. Tools (all return
 JSON-safe dicts):
 
-- `jev_ask` — one mixed noul/choice/score call over a state.
-- `jev_evaluate` — run a question set over many states; summary only.
-- `jev_models` — model cards, optionally filtered/picked.
+- `jev_ask` — one mixed noul/choice/score call over a state (paid egress,
+  opt-in).
+- `jev_evaluate` — run a question set over many states; summary only (paid
+  egress, opt-in; default max 32 states, concurrency 8).
+- `jev_models` — model cards, optionally filtered/picked (external egress,
+  opt-in).
 - `jev_composite_score` — composite score from a probability dict.
 - `jev_confidence_gate` / `jev_tiered_gate` — one- and two-threshold routing.
-- `jev_docs_verify` — check the docs snapshot manifest for drift.
+- `jev_docs_verify` — check the docs snapshot manifest for drift (confined
+  path).
 - `jev_posteriors_load` — load/validate a posterior sidecar
   (`dafjev.bayesnet-posteriors/1` or `gnn.marginals/1`); no API call,
-  optional GraphSpec cross-check.
+  optional GraphSpec cross-check (confined path).
 - `jev_reask_plan` — max-entropy plan over an evidence-bearing posterior
-  sidecar; no API call. Nine tools total plus the snapshot resource.
+  sidecar; no API call (confined path). Nine tools total plus the snapshot
+  resource.
 - Resource `jev://docs/snapshot` — `{page_count, snapshot_id, scraped_at,
   index_sha256}` from `docs/reference/MANIFEST.json`.
+
+MCP guards: API-calling tools return a tool error unless the server
+environment sets `DAF_JEV_MCP_ALLOW_PAID_EGRESS=1`; `DAF_JEV_MCP_MAX_STATES`,
+`DAF_JEV_MCP_MAX_CONCURRENCY`, `DAF_JEV_MCP_MAX_REQUEST_BYTES`,
+`DAF_JEV_MCP_MAX_BILLED_CALLS` and `DAF_JEV_MCP_ALLOWED_PROVIDERS` tighten or
+widen bounded access, and base URLs must be https or loopback http.
+File-reading tools accept only regular non-symlink files under the repository
+root (or `DAF_JEV_MCP_ALLOWED_ROOTS`, `os.pathsep`-separated), with a 16 MiB
+cap; manifest page entries stay under the manifest directory. Use the CLI or
+Python client directly for intentionally arbitrary local paths or egress.
 
 ## Pitfalls
 
