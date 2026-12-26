@@ -1019,15 +1019,15 @@ readiness or ship the documentation snapshot.
   A new version DOI is added only after the corresponding version record is created and verified.
 - **Public repository**: https://github.com/docxology/daf-jev
 - **Reviewed scholarship PDF**:
-  [Native hosted capability evidence, v0.7.2](output/pdf/daf-jev-0.7.2-manuscript.pdf)
+  [Native hosted capability evidence, v0.7.2](output/retained/daf-jev-0.7.2-manuscript.pdf)
   documents the updated source and its selected terminal capability evidence.
-  [Billing recovery and bibliography follow-up](output/pdf/billing-recovery-scholarship-20261009.pdf)
+  [Billing recovery and bibliography follow-up](output/retained/billing-recovery-scholarship-20261009.pdf)
   remains retained with its original source and selected verification evidence.
   The archived release PDF is
-  [Modular Decision Models, v0.7.1](output/pdf/daf-jev-0.7.1-manuscript.pdf).
+  [Modular Decision Models, v0.7.1](output/retained/daf-jev-0.7.1-manuscript.pdf).
   The [v0.7.0 GitHub release](https://github.com/docxology/daf-jev/releases/tag/v0.7.0)
-  and its [reviewed PDF](output/pdf/daf-jev-0.7.0-manuscript.pdf) remain retained.
-  The [prior scholarship edition](output/pdf/modular-methods-scholarship-20261008-final.pdf)
+  and its [reviewed PDF](output/retained/daf-jev-0.7.0-manuscript.pdf) remain retained.
+  The [prior scholarship edition](output/retained/modular-methods-scholarship-20261008-final.pdf)
   remains retained separately.
   The historical [root PDF](daf-jev_combined.pdf) remains a separate artifact;
   release rendering chooses a fresh output and retains the prior bytes.
