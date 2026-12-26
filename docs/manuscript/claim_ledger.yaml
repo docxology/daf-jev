@@ -1,7 +1,22 @@
-# Evidence source for the absolute probability-row mass budget in eq:mass.
+# Evidence sources for manuscript-facing numeric claims.
 claims:
   - claim_id: "probability-row-mass-tolerance"
     kind: "number"
     value: 0.000001
     artifact_path: "src/daf_jev/_types.py"
     source: "src/daf_jev/_types.py::PROBABILITY_ROW_TOLERANCE (1e-6)"
+  - claim_id: "selected-unit-test-count"
+    kind: "number"
+    value: 2521
+    artifact_path: "output/verification/2026-12-24-public-macos-python3.15-round2/junit.xml"
+    source: "output/verification/2026-12-24-public-macos-python3.15-round2/junit.xml::/@tests"
+  - claim_id: "native-hosted-reported-cost-usd"
+    kind: "number"
+    value: "0.000556920"
+    artifact_path: "output/reports/native-hosted-capability-20261009-v2/summary.json"
+    source: "output/reports/native-hosted-capability-20261009-v2/summary.json::$.accounting.reported_cost_usd"
+  - claim_id: "graphviz-diagram-timestamp"
+    kind: "number"
+    value: "20261121.0218"
+    artifact_path: "docs/manuscript/assets/diagrams/figure_registry.json"
+    source: "docs/manuscript/assets/diagrams/figure_registry.json::fig:architecture.generated_by"

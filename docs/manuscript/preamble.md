@@ -10,10 +10,13 @@ standalone renderer uses [`render/preamble.tex`](render/preamble.tex) and
 \usepackage{amssymb}
 \usepackage{amsfonts}
 \usepackage{amsthm}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
 
 % Document layout
 \usepackage{geometry}
-\geometry{margin=0.25in}
+\geometry{margin=0.25in,footskip=10pt}
 \usepackage{float}
 \usepackage{graphicx}
 \usepackage{pdflscape}
