@@ -26,6 +26,8 @@ Documentation for daf-jev.
   [12. Jev as a factor source for graphical models](models.md#12-jev-as-a-factor-source-for-graphical-models)
 - [TypeSafe reference map](reference-index.md) — navigation for the hashed upstream snapshot
   ([MANIFEST.json](reference/MANIFEST.json)); details below.
+
+  **Upstream link contract:** pages under `docs/reference/` are a preserved mirror of TypeSafe documentation. Root-relative links such as `/primitives` or `/cookbooks/...` in those pages are upstream site routes and resolve against the manifest `base_url` (`https://docs.typesafe.ai`); they are not local repository paths. `scripts/check_local_links.py` allows root-relative links only inside `docs/reference/` and rejects them anywhere else in `docs/`, `web/`, or `output/manuscript/`.
 - [providers.md](providers.md) — legacy dispatch and explicit local/hosted
   benchmark adapters, output semantics, capability evidence and accounting.
 - [local_serving.md](local_serving.md) — isolated Mac runtimes, full-input
