@@ -88,7 +88,7 @@ defines the Markdown, configuration, preamble, and bibliography layout. The
 reads `docs/manuscript/`. Use a disposable checkout of the same JEV commit as a
 [template working project](https://github.com/docxology/template/blob/8b2af45ba858e8419e1d9452610c261344ee8e6c/projects/README.md#L208-L223)
 so generated copies stay separate from the retained artifacts in your checkout.
-The project preamble sets `\geometry{margin=0.25in,includefoot}` so the
+The project preamble sets `\geometry{margin=0.25in,includefoot,footskip=10pt}` so the
 page-number footer stays inside the declared physical page bounds.
 
 The [authored diagram assets](assets/diagrams/README.md) include offline
@@ -168,3 +168,7 @@ for stage options. Rendering is separate from publication acceptance. The
 checked-in `output/manuscript/` and `output/pdf/_combined_manuscript.*` files
 are historical Template-path artifacts, not a receipt for this recipe at the
 current sources.
+
+## Resolved compliance snapshot
+
+`config.yaml` lists the resolved copies under `hydrated/` so the manuscript can be validated and rendered offline by `scripts/check_manuscript.py` without token placeholders. The tokenized numbered sources in this directory remain canonical for the repository's own pipeline. Run `uv run --locked --extra dev python scripts/z_generate_manuscript_variables.py` to write `output/data/manuscript_variables.json`, then `python scripts/refresh_hydrated_manuscript.py` to refresh the tracked `docs/manuscript/hydrated/` snapshot listed in `config.yaml`.

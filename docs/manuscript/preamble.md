@@ -10,11 +10,14 @@ standalone renderer uses [`render/preamble.tex`](render/preamble.tex) and
 \usepackage{amssymb}
 \usepackage{amsfonts}
 \usepackage{amsthm}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
 
 % Document layout
 \usepackage{geometry}
 % Include the page-number footer inside the declared physical page margins.
-\geometry{margin=0.25in,includefoot}
+\geometry{margin=0.25in,includefoot,footskip=10pt}
 \usepackage{float}
 \usepackage{graphicx}
 \usepackage{pdflscape}

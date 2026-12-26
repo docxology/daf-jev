@@ -235,7 +235,7 @@ export function TypesafeExample({example, display, title}) {
     </div>;
 }
 
-TypeSafe's primitives are the small, typed building blocks you compose in code. They come in pairs: a question defines one judgment for a [System One model](/concepts/system-one) to make about a [state](/concepts/state), and its answer is the typed value that comes back. You compose the answers in your code to make decisions. There are three question types, each returning a different shape of answer.
+TypeSafe's primitives are the small, typed building blocks you compose in code. They come in pairs: a question defines one judgment for a [System One model](https://docs.typesafe.ai/concepts/system-one) to make about a [state](https://docs.typesafe.ai/concepts/state), and its answer is the typed value that comes back. You compose the answers in your code to make decisions. There are three question types, each returning a different shape of answer.
 
 | Type                         | What it answers         | Returns                                          |
 | ---------------------------- | ----------------------- | ------------------------------------------------ |
@@ -309,11 +309,11 @@ Two properties of these answers make them composable:
 * **Every answer is constrained to the options you supplied.** The model returns a probability distribution over your options or levels, never a value outside them. Your code never has to recover a value from generated prose.
 * **Every answer is independent.** One question's answer is not hidden context for another. You can add or remove questions without changing the others' results.
 
-[Confidence](/confidence) explains how `confidence` is derived from `probabilities` and how to use it to decide when to act automatically and when to escalate to a person.
+[Confidence](https://docs.typesafe.ai/confidence) explains how `confidence` is derived from `probabilities` and how to use it to decide when to act automatically and when to escalate to a person.
 
 ## Reference specific fields
 
-The content being evaluated, the [state](/concepts/state), is often a JSON object with several parts: a conversation, a record, a policy. When a question is about one of those parts, name it in the `instructions` with a dot-and-index path to its key, including the backticks. The model then knows which part of the state to judge.
+The content being evaluated, the [state](https://docs.typesafe.ai/concepts/state), is often a JSON object with several parts: a conversation, a record, a policy. When a question is about one of those parts, name it in the `instructions` with a dot-and-index path to its key, including the backticks. The model then knows which part of the state to judge.
 
 Take the support conversation from the State page:
 
@@ -355,7 +355,7 @@ questions = {
 }
 ```
 
-Explicit paths make it clear which parts of a structured state should inform each judgment. See [State](/concepts/state) for how to structure the input.
+Explicit paths make it clear which parts of a structured state should inform each judgment. See [State](https://docs.typesafe.ai/concepts/state) for how to structure the input.
 
 ## Ask multiple questions together
 
@@ -439,7 +439,7 @@ See [client SDKs](/sdk) for installation and usage in your language.
 
 ### Ask speculative questions
 
-Ask every question your code might need, including ones whose answer only matters for some inputs, and let the code decide which answers to use. If a ticket turns out not to be a bug report, ignore the severity answer. We call this the [Speculative fan-out](/patterns/fan-out) pattern. The [Parallel questions cookbook](/cookbooks/parallel_questions) shows how batching 13 questions into one call is 11.5x cheaper and 9.6x faster than 13 separate calls, with no change in the answers.
+Ask every question your code might need, including ones whose answer only matters for some inputs, and let the code decide which answers to use. If a ticket turns out not to be a bug report, ignore the severity answer. We call this the [Speculative fan-out](/patterns/fan-out) pattern. The [Parallel questions cookbook](https://docs.typesafe.ai/cookbooks/parallel_questions) shows how batching 13 questions into one call is 11.5x cheaper and 9.6x faster than 13 separate calls, with no change in the answers.
 
 <Tip>
   Coding agents fall into the one question per call habit more than people do. The [TypeSafe agent skill](/agent-skill#installation) tells your agent to put many questions in each call, including ones that only matter for some inputs.
@@ -455,9 +455,9 @@ For example, ticket priority might be built from three Score questions: how seve
 
 Questions in the same request are independent: one answer does not become context for another question. If a later judgment depends on an earlier answer, make a second request in code. The dependency is real only when your code cannot build the second request until it has the first answer: it needs the answer to fetch more data for the state, to decide what the state is made of, or to pick the next question's options. Otherwise, ask the questions together and combine their answers in code.
 
-Two requests are the exception, not the rule. If the second request's questions could have been asked against the original state, ask them in the first request and let the code ignore the ones it doesn't need. Three cookbooks make a second request for a real reason. [Skill suggestion](/cookbooks/skill_suggestion) ranks 182 skills in one request, then fetches the full text of the top three and judges them again against that better evidence. [Structure recovery](/cookbooks/autoformat) asks whether each line break split a sentence, merges lines into blocks from those answers, then classifies the blocks, which did not exist until the first request had answered. [Hierarchical classification](/cookbooks/hierarchical_classification) uses each Choice answer to decide which options the next request offers.
+Two requests are the exception, not the rule. If the second request's questions could have been asked against the original state, ask them in the first request and let the code ignore the ones it doesn't need. Three cookbooks make a second request for a real reason. [Skill suggestion](https://docs.typesafe.ai/cookbooks/skill_suggestion) ranks 182 skills in one request, then fetches the full text of the top three and judges them again against that better evidence. [Structure recovery](https://docs.typesafe.ai/cookbooks/autoformat) asks whether each line break split a sentence, merges lines into blocks from those answers, then classifies the blocks, which did not exist until the first request had answered. [Hierarchical classification](https://docs.typesafe.ai/cookbooks/hierarchical_classification) uses each Choice answer to decide which options the next request offers.
 
-See [How to build with TypeSafe](/concepts/how-to-build-with-system-one) for guidance on breaking a workflow into focused judgments.
+See [How to build with TypeSafe](https://docs.typesafe.ai/concepts/how-to-build-with-system-one) for guidance on breaking a workflow into focused judgments.
 
 ## Next steps
 
@@ -475,4 +475,4 @@ See [How to build with TypeSafe](/concepts/how-to-build-with-system-one) for gui
   </Card>
 </Columns>
 
-To see how these compose into system architectures, head to [Patterns](/patterns).
+To see how these compose into system architectures, head to [Patterns](https://docs.typesafe.ai/patterns).

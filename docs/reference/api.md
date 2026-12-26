@@ -6,7 +6,7 @@
 
 > Full HTTP API reference for the TypeSafe evaluation endpoint.
 
-Evaluate a `state` against a map of typed `questions` and get back structured `answers`, one per question. For a guided introduction, start with the [primitives](/primitives).
+Evaluate a `state` against a map of typed `questions` and get back structured `answers`, one per question. For a guided introduction, start with the [primitives](https://docs.typesafe.ai/primitives).
 
 ## Evaluation endpoint
 
@@ -21,11 +21,11 @@ Content-Type: application/json
 The top-level shape of every request. Each entry in the `questions` map is a typed question you name.
 
 <ParamField body="state" type="string | object | array" required>
-  The content to evaluate. A plain string for text, or structured data (object/array) for things like chat logs, records, or the current state of your application. See [State](/concepts/state) for formats and best practices.
+  The content to evaluate. A plain string for text, or structured data (object/array) for things like chat logs, records, or the current state of your application. See [State](https://docs.typesafe.ai/concepts/state) for formats and best practices.
 </ParamField>
 
 <ParamField body="model" type="string" required>
-  The model that handles the request. Use `"jev-latest"`, TypeSafe's flagship model. See [Models](/models) for the available models and aliases.
+  The model that handles the request. Use `"jev-latest"`, TypeSafe's flagship model. See [Models](https://docs.typesafe.ai/models) for the available models and aliases.
 </ParamField>
 
 <ParamField body="questions" type="map<string, Question>" required>
@@ -220,7 +220,7 @@ One answer per question, returned under the same ids you provided.
 
 ## Answer types
 
-Every answer carries a `type` matching its question. Choice and Score answers also carry a `confidence` between 0 to 1, derived from the answer's probability distribution. See [Confidence](/confidence).
+Every answer carries a `type` matching its question. Choice and Score answers also carry a `confidence` between 0 to 1, derived from the answer's probability distribution. See [Confidence](https://docs.typesafe.ai/confidence).
 
 ### Noul answer
 

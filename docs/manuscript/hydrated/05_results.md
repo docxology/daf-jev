@@ -1,0 +1,44 @@
+# Evidence: Selected Measurements and Execution Coverage {#sec:evidence}
+
+The selected evidence is heterogeneous: historical hosted API receipts, completed offline CPU comparators, a partial native sensitivity study, a halted hosted pilot, and a later native hosted capability cut. [@fig:evidence-tiers] shows how they enter the manuscript. Each tier remains separate; software verification cannot upgrade an older inference receipt, and a capability probe cannot fill a missing quality observation.
+
+![Evidence tiers and the shared selection. Prose, figures, and generated variables consume the same SHA-256-bound inputs; the verification record is a separate tier from model execution.](../../../output/figures/evidence-tiers.png){#fig:evidence-tiers width=92% alt="An evidence flow. Source and dataset identity feeds unit verification, historical benchmark receipts, and study summaries. Verification and the selected receipts and studies meet in the evidence.json selection, which feeds both the manuscript variable map and the selected figures; those two feed the rendered report."}
+
+## Historical API receipts
+
+The batching benchmark compares one batched call with one sequential single-question call per question at widths of 5, 10, and 20. It measures wall time and token usage but retains no paired answers, so it does not establish decision equivalence. The sequential strategy re-sends the state once per question; batching shares a round trip and state transmission. [@tbl:benchmarks] summarizes the selected values. At the widest width the sequential strategy consumes 4.22 times the tokens of the batched call; this is total tokens, not reported USD.
+
+| Measurement | Setting | Selected value |
+|---|---|---|
+| Batching wall-time speedup | 5 questions | 3.98x |
+| Batching wall-time speedup | 10 questions | 8.77x |
+| Batching wall-time speedup | 20 questions | 18.55x |
+| Sequential/batched total-token ratio | 20 questions | 4.22 |
+| Composite-score pipeline wall time | p50 / p95, 6 runs | 0.133 s / 0.242 s |
+| Intent-routing pipeline wall time | p50 / p95, 6 runs | 0.129 s / 0.152 s |
+| Proxy-agreement ECE | 6 states x 5 repeats | 0.0730 |
+| Proxy-agreement Brier score | same run | 0.0252 |
+| Mean pairwise noul gap | same run | 0.0050 |
+: Selected historical API measurements recorded on 2026-09-16 against the jev-latest model, with calibration on 2026-09-16 against jev-latest. Values are injected from the selected JSON. Calibration uses modal repeat agreement as the correctness target, not independent ground truth. {#tbl:benchmarks}
+
+The pipeline benchmark measures the network call plus local composition; no isolated transport or composition baseline was recorded. The calibration benchmark runs 6 states 5 times each and scores choice answers under a self-consistency proxy: a sample is correct when it agrees with the modal choice across repeats. Noul answers are scored for repeat stability. No external ground truth is consulted, so the ECE of 0.0730 and Brier score of 0.0252 describe confidence against modal self-agreement, not independent accuracy.
+
+## CPU comparator studies
+
+The selected offline comparison comprises 9 serial jobs with 93046 planned cells: 68894 completed and 24152 unsupported, with 68870 completed quality cells retained separately. Fixed training-frequency references, TF-IDF logistic regression, and histogram gradient boosting provide reproducible comparators; unsupported text/numeric combinations remain visible. These jobs made no model-provider HTTP requests, and absence of API billing does not quantify local compute expense.
+
+On the canonical final-train test views, fixed TF-IDF logistic regression achieves 87.69% accuracy on BANKING77 and 79.84% on CLINC150/OOS. These are supervised comparator results, not measurements of Jev, Kev, Jeff, or a hosted chat model. Official tests had prior exposure; fixed settings and retained provenance make the evaluation auditable but do not create a new untouched holdout. On Wine, the numeric comparator's raw bin-index MAE is 0.2770, versus 0.3319 for the training-frequency reference; classification accuracy and scalar error need not rank models identically, and the bins change the original grade target [@cortez2009wine].
+
+The leakage-clean sensitivity removes view-specific overlaps and conflicting labels before a separate fit, so canonical and cleaned metrics describe distinct treatments. BANKING77 training-fold rotations evaluate every original training example once as validation, and the pooled out-of-fold interval resamples retained groups with predictions fixed; shared training examples make errors dependent [@bengio2004variance]. Validation gates expose a quality/coverage tradeoff under [the selective-policy definition](#def:selective-policy): adaptive threshold scanning and limited group counts prevent reading the recorded Wilson bounds as simultaneous deployment guarantees [@geifman2017selective].
+
+## Partial and hosted evidence
+
+The later native sensitivity study retains 2005 completed cells, alongside unsupported, failed, unresolved, and future unattempted work. Its compact cohort and source differ from the CPU comparison; resource interruptions, inherited wall allowances, and unknown operational windows prevented full execution. Completed predictions remain descriptive for their actual questions and settings.
+
+The earlier frozen hosted pilot has 18065 planned cells and made 1 actual HTTP attempt. It retains 1 failed, 19 unsupported, and 18045 unattempted cells. The native Decisions capability probe returned a not-found response, with no resolved model or provider, usable prediction, tokens, or charge. No hosted quality, warm-repeat, or graphical experiment ran. The shared allocation is USD 25. At that cut, 1 unknown-billing attempt stopped further admission; a later reviewed exact-request bound permits continuation while retaining the original unknown charge and the unchanged allowance.
+
+The independently selected native hosted capability study freezes 25077 cells across real datasets, synthetic controls, and graphical tasks. Its capability phase records 12 successful probes and 12 physical requests, with USD 0.000556920 reported billing. Requests resolve to the pinned TypeSafe Jev revision through the documented Decisions endpoint; complete BANKING77 and CLINC option sets, the ordinal Wine task, and synthetic native primitives are exercised without changing vocabulary. Each capability row is an actual selected validation fixture, and repeated BANKING77 rows belong to distinct declared folds. The probes demonstrate that the particular complete requests succeeded, not a maximum option or context limit, full-test quality, or a ranking. The cut retains 25065 future cells and no primary quality or warm-repeat result.
+
+## Interpretation
+
+Batching reduced wall time and total-token use for this workload and requested model alias; paired answer equivalence and monetary savings remain unmeasured. Pattern latency includes transport and composition, so composition overhead cannot be isolated. Reported confidence and noul stability describe repeated self-agreement, which can coexist with incorrect decisions. The CPU comparators establish reproducible supervised baselines on their declared views, not model-family rankings. The native and hosted studies establish execution coverage, capability, and accounting behavior at their cuts, not completed quality matrices. Under [the status-partition proposition](#prop:status-partition), missing and unsupported cells remain part of the reported obligation.

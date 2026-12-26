@@ -310,7 +310,7 @@ a new path for a rerun. Token-substituted `output/manuscript/` sections
 are generated when using the optional pinned template; the checked-in
 `output/manuscript/` and `output/pdf/_combined_manuscript.*` copies are
 historical Template-path artifacts, not a receipt for the current prose. The
-template preamble now sets `\geometry{margin=0.25in,includefoot}` so the
+template preamble now sets `\geometry{margin=0.25in,includefoot,footskip=10pt}` so the
 page-number footer remains within the declared physical page bounds. The
 [manuscript guide](manuscript/README.md) records both render paths and their
 toolchain. Fonts and compiler versions are reproduction inputs. The release reproduction record binds

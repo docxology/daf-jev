@@ -241,7 +241,7 @@ A Noul answer is a single number representing the probability that the answer is
 
 ## Request structure
 
-The POST request body to the [TypeSafe API](/api) has the same three top-level fields as any other question type: `state`, which is the content to evaluate; `model`; and `questions`. Each Noul question has the following fields:
+The POST request body to the [TypeSafe API](https://docs.typesafe.ai/api) has the same three top-level fields as any other question type: `state`, which is the content to evaluate; `model`; and `questions`. Each Noul question has the following fields:
 
 * `type`: Always `"noul"`.
 * `instructions`: The yes/no question the model answers, or a statement for it to judge.
@@ -300,7 +300,7 @@ with TypeSafeClient() as client:
     print(response.answers["is_repeat_contact"].noul)
 ```
 
-The `system_one` method and the `https://api.typesafe.ai/v1/systemone` endpoint are both named after [System One](/concepts/system-one), TypeSafe's AI model. [How to build with TypeSafe](/concepts/how-to-build-with-system-one) covers where to use it in your code.
+The `system_one` method and the `https://api.typesafe.ai/v1/systemone` endpoint are both named after [System One](https://docs.typesafe.ai/concepts/system-one), TypeSafe's AI model. [How to build with TypeSafe](https://docs.typesafe.ai/concepts/how-to-build-with-system-one) covers where to use it in your code.
 
 If you're using a coding agent, install the [TypeSafe agent skill](/agent-skill#installation) first so it knows the request and response shapes.
 
@@ -555,14 +555,14 @@ def find_duplicates(resume: dict, candidates: list[dict]) -> list[str]:
     ]
 ```
 
-The [structured-data-extraction cascade cookbook](/cookbooks/sde_cascade) uses structured instructions to verify an extracted record. Every field gets the same set of questions. Each question's `instructions` object has the question text in the `main_question` property. There are also `field_spec` and `extracted_field` properties that change for each field.
+The [structured-data-extraction cascade cookbook](https://docs.typesafe.ai/cookbooks/sde_cascade) uses structured instructions to verify an extracted record. Every field gets the same set of questions. Each question's `instructions` object has the question text in the `main_question` property. There are also `field_spec` and `extracted_field` properties that change for each field.
 
 ## Noul in the cookbooks
 
 Take a look at our cookbooks to see apps using Noul questions:
 
-* [Parallel questions](/cookbooks/parallel_questions) runs a 13-question regulatory checklist over one article in a single request.
-* [Self-consistency: nouls](/cookbooks/consistency_noul_cookbook) scores an insurance claim against a 15-question rubric and measures how stable the values are across runs.
-* [Re-ranking](/cookbooks/rerank_typesafe) uses the probability itself, not a threshold: one Noul per query-candidate pair, then sorts candidates by the value.
-* [Line-by-line search](/cookbooks/semantic_find) pairs a Choice that finds the matching line with a Noul that checks whether the document contains an answer at all.
-* [Structure recovery](/cookbooks/autoformat) asks one Noul per pair of lines, whether a line break split a sentence, to rebuild paragraphs from plain text.
+* [Parallel questions](https://docs.typesafe.ai/cookbooks/parallel_questions) runs a 13-question regulatory checklist over one article in a single request.
+* [Self-consistency: nouls](https://docs.typesafe.ai/cookbooks/consistency_noul_cookbook) scores an insurance claim against a 15-question rubric and measures how stable the values are across runs.
+* [Re-ranking](https://docs.typesafe.ai/cookbooks/rerank_typesafe) uses the probability itself, not a threshold: one Noul per query-candidate pair, then sorts candidates by the value.
+* [Line-by-line search](https://docs.typesafe.ai/cookbooks/semantic_find) pairs a Choice that finds the matching line with a Noul that checks whether the document contains an answer at all.
+* [Structure recovery](https://docs.typesafe.ai/cookbooks/autoformat) asks one Noul per pair of lines, whether a line break split a sentence, to rebuild paragraphs from plain text.

@@ -26,6 +26,8 @@ Documentation for daf-jev.
   [12. Jev as a factor source for graphical models](models.md#12-jev-as-a-factor-source-for-graphical-models)
 - [TypeSafe reference map](reference-index.md) — navigation for the hashed upstream snapshot
   ([MANIFEST.json](reference/MANIFEST.json)); details below.
+
+  **Upstream link contract:** pages under `docs/reference/` are a preserved mirror of TypeSafe documentation. Root-relative links such as `/primitives` or `/cookbooks/...` in those pages are upstream site routes and resolve against the manifest `base_url` (`https://docs.typesafe.ai`); they are not local repository paths. `scripts/check_local_links.py` allows root-relative links only inside `docs/reference/` and rejects them anywhere else in `docs/`, `web/`, or `output/manuscript/`.
 - [providers.md](providers.md) — legacy dispatch and explicit local/hosted
   benchmark adapters, output semantics, capability evidence and accounting.
 - [local_serving.md](local_serving.md) — isolated Mac runtimes, full-input
@@ -258,3 +260,11 @@ unique `output/benchmarks/calibration_<UTC>_<UUID>.json` receipts. The retained
 dated September receipt remains unchanged.
 
 - [Native hosted continuation](native_hosted_study.md): pinned decision-model execution, reviewed UNKNOWN bounds and complete study obligations.
+
+## Repository-standard documentation
+
+- [Documentation index](documentation-index.md) — complete index of documents under `docs/`.
+- [Repository standard](repository-standard.md) — the docxology public-repository standard followed here.
+- [Verification](verification.md) — exact reproducible verification commands and what they prove.
+- Guides: [getting started](guides/getting-started.md), [testing](guides/testing.md), [manuscript rendering](guides/manuscript-rendering.md), [versioning and releases](guides/versioning-and-releases.md).
+- [Manuscript](manuscript/README.md) · [API reference](api/README.md) · [Release notes v2026.12.12](releases/v2026.12.12.md)

@@ -1,9 +1,8 @@
-# DAF-JEV API and integration index
+# API reference — daf-jev
 
-Use the [architecture contract](../ARCHITECTURE.md) for detailed signatures,
-wire behavior, configuration, and failure semantics. The
-[package export declaration](../../src/daf_jev/__init__.py) lists the symbols
-available directly from `daf_jev`.
+This directory documents the public Python API surface of daf-jev.
+
+- [index.md](index.md) — generated module, class, and function reference with signatures and docstrings.
 
 | Surface | Contract and source |
 | --- | --- |
@@ -15,8 +14,9 @@ available directly from `daf_jev`.
 | Graphical and calibration inputs | The [graphical model contract](../ARCHITECTURE.md#graphical-models) and [posterior sidecar contract](../ARCHITECTURE.md#posteriors-sidecar-ingest-srcdaf_jevbayesnet_posteriorspy) describe graph specifications, posterior ingest, interchange and re-ask planning. [Calibration helpers](../../src/daf_jev/calibration.py) define local measurement functions. |
 | Upstream SDKs and documentation | The [TypeSafe reference map](../reference-index.md) navigates the public captured Python and JavaScript SDK pages, provider concepts and examples. The [manifest](../reference/MANIFEST.json) records capture provenance. |
 
-Use the [provider guide](../providers.md) to distinguish local, synthetic, and
-hosted operations. For benchmark runs with financial effects, consult the
-[allocation and accounting contract](../shared_allocations.md) before running
-any request. Examples in the [example index](../../examples/README.md) explain
-their own prerequisites.
+`index.md` is generated from the source by `scripts/build_api_docs.py` (AST-based, no imports or network required). Do not hand-edit it; regenerate after changing public modules or docstrings:
+
+```bash
+python scripts/build_api_docs.py --root . --write
+python scripts/build_api_docs.py --root . --check
+```
