@@ -2,7 +2,7 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22816187.svg)](https://doi.org/10.5281/zenodo.22816187)
 [![Python](https://img.shields.io/badge/python-3.14%2B-blue)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![v0.7.1 on Zenodo](https://img.shields.io/badge/Zenodo-v0.7.1-1F77B4)](https://zenodo.org/records/23266335)
+[![Archived Zenodo v0.7.1](https://img.shields.io/badge/Zenodo_archive-v0.7.1-1F77B4)](https://zenodo.org/records/23266335)
 
 
 Modular, composable Python client and decision toolkit for the **TypeSafe Jev

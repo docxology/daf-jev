@@ -9,20 +9,20 @@
     "introduction.md": {
       "title": "Introduction",
       "url": "https://docs.typesafe.ai/introduction.md",
-      "sha256": "73eb533b5397d508e1cf606c88d5111f0e70bb8dd1d4841c45502c50d520e072",
-      "bytes": 4317
+      "sha256": "348c56904c563ce8e3a8593ba004d40d6901700015d92b0d022d6390d256df2b",
+      "bytes": 4437
     },
     "introduction/quickstart.md": {
       "title": "Quick start",
       "url": "https://docs.typesafe.ai/introduction/quickstart.md",
-      "sha256": "c30183944985b269c49939140272f9eec885895df346f19d76cf9b04e18073d2",
-      "bytes": 7053
+      "sha256": "a6939b0549377c3fb93f06737f342caae61e5e250f6511694f3420f8c96beef3",
+      "bytes": 7101
     },
     "introduction/coding-agents.md": {
       "title": "Jev with coding agents",
       "url": "https://docs.typesafe.ai/introduction/coding-agents.md",
-      "sha256": "e61ec46260302e87e21ca65fe2a1d67ae6c2741a4a586645ace5dd7d9f501175",
-      "bytes": 5150
+      "sha256": "bd0c9bb5b34523459f70a2058a8fbbc7a13a1d45e3a9d39a24dd052f67014080",
+      "bytes": 5390
     },
     "concepts/use-case-map.md": {
       "title": "Example use cases",
@@ -33,44 +33,44 @@
     "concepts/system-one.md": {
       "title": "System One",
       "url": "https://docs.typesafe.ai/concepts/system-one.md",
-      "sha256": "e072211498bc1b6ed22d14aae2c2716903f4a8112e908cc45c35af65d3b84895",
-      "bytes": 4061
+      "sha256": "e3d98ec2a0fd3c6c9d2cdab8f25e79f54c4fe0af2a0821fe64d6cced3cb927c7",
+      "bytes": 4253
     },
     "concepts/state.md": {
       "title": "State",
       "url": "https://docs.typesafe.ai/concepts/state.md",
-      "sha256": "6871d59470c6af330b10be302a7382ab4c175ee8994886ad48df2fe6bb315462",
-      "bytes": 3874
+      "sha256": "b5e113b746d33fa1e49de5514bfc19bd60eb5be8282197d90433d33eef92461f",
+      "bytes": 3946
     },
     "primitives.md": {
       "title": "Primitives (Questions)",
       "url": "https://docs.typesafe.ai/primitives.md",
-      "sha256": "130d9136a2f01497e72920a6e8d96073056d86d838ca13b8a505e4adb87651f6",
-      "bytes": 24810
+      "sha256": "06f661c7583386502763172d2b3b16bd64f0a7a7780c988677a329d34301de13",
+      "bytes": 25074
     },
     "primitives/choice.md": {
       "title": "Choice",
       "url": "https://docs.typesafe.ai/primitives/choice.md",
-      "sha256": "4c55085131f8f2d7ae1faefdec52b1c7b379d40657d701cd2c786021cfe9dac9",
-      "bytes": 26794
+      "sha256": "49d3fe9047a4559491863b9c46d892d6f01f493a68d0da985c28fb080d5ecac2",
+      "bytes": 26914
     },
     "primitives/score.md": {
       "title": "Score",
       "url": "https://docs.typesafe.ai/primitives/score.md",
-      "sha256": "5afe0db1d2d108c3bf35f73f5fddbfcd2b9ade2d3c6f553af8a02b2bfd005ae9",
-      "bytes": 43992
+      "sha256": "3dd302d9a68fc94b12613fe60fface65699c23955d3264d0891ef58239e7e6b2",
+      "bytes": 44136
     },
     "primitives/noul.md": {
       "title": "Noul",
       "url": "https://docs.typesafe.ai/primitives/noul.md",
-      "sha256": "aa7bff0d04bd42614e0e851a9ad4917ccc6287c882bc5dece7689b085ef789e6",
-      "bytes": 27363
+      "sha256": "0fe0671bd82ff7f15d59c134d1407ea8cea8d15ee3cc936e716b91e7ed82dc3a",
+      "bytes": 27579
     },
     "primitives/advanced.md": {
       "title": "Advanced: structure",
       "url": "https://docs.typesafe.ai/primitives/advanced.md",
-      "sha256": "73eeedee0c3ff68e5964c914ba006e4f59522fa8222e43bd960418febd13ea7f",
-      "bytes": 19060
+      "sha256": "62b1c46b0eca619d85eca2e605503befe6f423085042ce4399ead2b259f2e5c0",
+      "bytes": 19108
     },
     "confidence.md": {
       "title": "Confidence",
@@ -81,20 +81,20 @@
     "concepts/how-to-build-with-system-one.md": {
       "title": "How to build with TypeSafe",
       "url": "https://docs.typesafe.ai/concepts/how-to-build-with-system-one.md",
-      "sha256": "d9f4d34c1349bf5acb55c99d6a1651eacfc481ad8d1f78ccb8776769da729a49",
-      "bytes": 40921
+      "sha256": "1780a8726e298fe30c4a13b44a257b22ae58cc9b44870d701e318c6e0cd0d374",
+      "bytes": 41065
     },
     "introduction/machine-learning-primer.md": {
       "title": "AI primer",
       "url": "https://docs.typesafe.ai/introduction/machine-learning-primer.md",
-      "sha256": "45e6a22bc175f2ce1c404271dd26559179a6f6a83bde2dfcdbd963dbc1649551",
-      "bytes": 6580
+      "sha256": "270b7f978c45dcdaf14e95dfdf7b9b1a793388680843dadf49bd71f97dc6148f",
+      "bytes": 6604
     },
     "patterns.md": {
       "title": "Patterns",
       "url": "https://docs.typesafe.ai/patterns.md",
-      "sha256": "3c810e35f9587e0432c0fae4448961e54233ecbe51a4ba091721d55a0e5bc107",
-      "bytes": 2020
+      "sha256": "4c8c557d14b3a547e868e2b784bf2dfff9d962fc50055f68f15ce7681f0abc25",
+      "bytes": 2068
     },
     "patterns/fan-out.md": {
       "title": "Speculative fan-out",
@@ -105,8 +105,8 @@
     "patterns/confidence-routing.md": {
       "title": "Confidence-gated routing",
       "url": "https://docs.typesafe.ai/patterns/confidence-routing.md",
-      "sha256": "7a4de8d39a24c5d6b7e74b1b170fbbe101ca69419af39bac6da4e0c1f678b7bf",
-      "bytes": 12168
+      "sha256": "b730d62a6a882648f1ecb7af2ffed26960c734f98f2c5592185f44f17737e4b1",
+      "bytes": 12216
     },
     "patterns/composite-scoring.md": {
       "title": "Composite scoring",
@@ -117,14 +117,14 @@
     "patterns/intent-routing.md": {
       "title": "Intent routing",
       "url": "https://docs.typesafe.ai/patterns/intent-routing.md",
-      "sha256": "84b670d502b3f41165a901495688dc7bd586ff3082854f5432a7a4962d697cfb",
-      "bytes": 13444
+      "sha256": "9741481ccac744dc76d9dbafd3d38aaa416dcfd9eb58134c7bfa6cee7d8976ab",
+      "bytes": 13468
     },
     "cookbooks.md": {
       "title": "Cookbooks",
       "url": "https://docs.typesafe.ai/cookbooks.md",
-      "sha256": "bbf49df970d14d18d6b58d0852c0ae416329c004aa88fc39777b32e5172b5ac3",
-      "bytes": 8929
+      "sha256": "d85a67f7e361a6d39f1d328ac457ece43d81c3489c4752d351bb5a8113f9eac1",
+      "bytes": 9457
     },
     "cookbooks/consistency_noul_cookbook.md": {
       "title": "Self-consistency: nouls",
@@ -147,8 +147,8 @@
     "cookbooks/rerank_typesafe.md": {
       "title": "Re-ranking",
       "url": "https://docs.typesafe.ai/cookbooks/rerank_typesafe.md",
-      "sha256": "5397e56dcdcff36dcba9f2200c0c494baed957eada0364db96075053af7eaa5c",
-      "bytes": 26067
+      "sha256": "e5f5468c389066d8bac2ae00d9045b8eafd93a4564d04742d5723c3b504d1b46",
+      "bytes": 26115
     },
     "cookbooks/semantic_find.md": {
       "title": "Line-by-line search",
@@ -159,8 +159,8 @@
     "cookbooks/autoformat.md": {
       "title": "Structure recovery",
       "url": "https://docs.typesafe.ai/cookbooks/autoformat.md",
-      "sha256": "c23355f56ea56518792f8432ed2b4ca11771e01ff430922d8db2c27864ab34ac",
-      "bytes": 40882
+      "sha256": "9c9e8aa99989549c3426ee6bcda02b44568030596aa10bf2ad6d4f562b030fa8",
+      "bytes": 40906
     },
     "cookbooks/function_calling.md": {
       "title": "Function calling",
@@ -171,8 +171,8 @@
     "cookbooks/skill_suggestion.md": {
       "title": "Skill suggestion",
       "url": "https://docs.typesafe.ai/cookbooks/skill_suggestion.md",
-      "sha256": "97109e23a38ffeeda0a7533cb0abebe3a9a2203c1c63adcfce9b703fd249eb8e",
-      "bytes": 39773
+      "sha256": "6aada9d87c291a05e38624127968b6c41663b47c4328fdf30045f07c924722ed",
+      "bytes": 39797
     },
     "cookbooks/entity_alignment.md": {
       "title": "Knowledge graph entity alignment",
@@ -249,20 +249,20 @@
     "models.md": {
       "title": "Models",
       "url": "https://docs.typesafe.ai/models.md",
-      "sha256": "9d20bb3c90a0147532d0b20ddc4c64579391be7842e965543b27bad684eeb4d6",
-      "bytes": 7245
+      "sha256": "2d6125dcc446ed15bfc01a28ec4a5e078eaba8695407f3d6212d74b671756f69",
+      "bytes": 7413
     },
     "api.md": {
       "title": "API reference",
       "url": "https://docs.typesafe.ai/api.md",
-      "sha256": "7ea1c82d9d16bd06e3d38885a5292548293f91e6d1ade4682c27398ced51a9e5",
-      "bytes": 11772
+      "sha256": "c5062cdf5d1b5b4489bb38827c12725cb586ce73cc1a478ba3b89c9960309a88",
+      "bytes": 11868
     },
     "agent-skill.md": {
       "title": "Agent skill",
       "url": "https://docs.typesafe.ai/agent-skill.md",
-      "sha256": "5ed8f74a133760523a67674f0feaac6ac88d9f1d242574ce3c9c4965f6e037c4",
-      "bytes": 5798
+      "sha256": "14407cbb643858caf1588bd5ed17ce94b8b0ac786fea56983230312e4032063e",
+      "bytes": 5870
     },
     "legal.md": {
       "title": "Legal",
@@ -273,14 +273,14 @@
     "model-jaggedness/jev-1.13.md": {
       "title": "Jev 1.13 jaggedness",
       "url": "https://docs.typesafe.ai/model-jaggedness/jev-1.13.md",
-      "sha256": "e69329bd32e91ac08f0bd2681ceb4aacc34923b9190e29c15c8f75d8e22950e2",
-      "bytes": 11588
+      "sha256": "b394ce92b8af9bcf855b519b6396559a81ec065a00645c8219bc00e51cb6e243",
+      "bytes": 11708
     },
     "sdk.md": {
       "title": "Client SDKs",
       "url": "https://docs.typesafe.ai/sdk.md",
-      "sha256": "bbd9d2eaad4c605150fcead2dcb1fdb8415a10f6e5481186e185e7e8d4826a97",
-      "bytes": 823
+      "sha256": "969c0ba0290c6a4b1f34b2c2caa692fa5bdbd678603fbc113dbc31d181195891",
+      "bytes": 847
     },
     "sdk/python.md": {
       "title": "TypeSafe Python SDK",
