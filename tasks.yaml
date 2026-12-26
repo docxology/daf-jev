@@ -1,4 +1,5 @@
 project:
+  partition: personal
   name: daf-jev
   repo: docxology/daf-jev
 tasks:
