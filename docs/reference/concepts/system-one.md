@@ -6,7 +6,7 @@
 
 > System One models make fast, structured decisions for software. Jev is TypeSafe's flagship model and the first System One model.
 
-System One models are a class of AI models built to make fast, structured decisions that software can use directly. A System One model evaluates a [state](/concepts/state) and returns typed answers and probabilities.
+System One models are a class of AI models built to make fast, structured decisions that software can use directly. A System One model evaluates a [state](https://docs.typesafe.ai/concepts/state) and returns typed answers and probabilities.
 
 Jev is TypeSafe's flagship model and the first System One model.
 
@@ -20,7 +20,7 @@ Like an LLM, a System One model understands natural-language input. It returns t
 
 System One models are trained for calibrated decisions: their probabilities are optimized against outcomes to reflect uncertainty. Calibration is measured across groups of predictions; it does not guarantee that an individual answer is correct.
 
-System One models do not write replies, produce code, or generate explanations of their reasoning. You define the possible answers through [primitives](/primitives):
+System One models do not write replies, produce code, or generate explanations of their reasoning. You define the possible answers through [primitives](https://docs.typesafe.ai/primitives):
 
 | Primitive                    | Question                              | Example answer space                          | Example output      |
 | ---------------------------- | ------------------------------------- | --------------------------------------------- | ------------------- |
@@ -44,12 +44,12 @@ For a refund request, your application can:
 2. Ask independent questions together: whether a refund was requested, whether the evidence indicates a duplicate charge, and whether the policy supports a refund.
 3. Combine the answers with deterministic checks in code, then route the case for action or review.
 
-Once you have seen the primitives in action, you can combine them into a larger system. Because System One models return typed, constrained outputs rather than free-form text, your code can inspect and combine its answers into predictable workflows. See [How to build with TypeSafe](/concepts/how-to-build-with-system-one) for the full workflow.
+Once you have seen the primitives in action, you can combine them into a larger system. Because System One models return typed, constrained outputs rather than free-form text, your code can inspect and combine its answers into predictable workflows. See [How to build with TypeSafe](https://docs.typesafe.ai/concepts/how-to-build-with-system-one) for the full workflow.
 
-Answers from System One models also include [confidence](/confidence), so you can decide when to act and when to escalate to a person or a reasoning model.
+Answers from System One models also include [confidence](https://docs.typesafe.ai/confidence), so you can decide when to act and when to escalate to a person or a reasoning model.
 
 ## Call a System One model
 
-Call a System One model through one of our [client SDKs](/sdk) or `POST /v1/systemone` in the [HTTP API](/api). The `model` field selects which model handles the request. The examples in these docs use `jev-latest`, which is also the SDK default. See [Models](/models) for the available models, their prices, and their aliases.
+Call a System One model through one of our [client SDKs](/sdk) or `POST /v1/systemone` in the [HTTP API](https://docs.typesafe.ai/api). The `model` field selects which model handles the request. The examples in these docs use `jev-latest`, which is also the SDK default. See [Models](https://docs.typesafe.ai/models) for the available models, their prices, and their aliases.
 
-Start with [State](/concepts/state) to prepare the input and [Primitives (Questions)](/primitives) to explore the types of questions you can ask.
+Start with [State](https://docs.typesafe.ai/concepts/state) to prepare the input and [Primitives (Questions)](https://docs.typesafe.ai/primitives) to explore the types of questions you can ask.

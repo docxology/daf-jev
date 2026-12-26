@@ -56,8 +56,8 @@ This object is one state, even though it contains a conversation, an order, and 
 
 ## Separate content from questions
 
-The state contains the content and supporting facts. [Questions](/primitives) define the judgments the model should make about that material. For example, keep the refund request and policy in the state, then ask whether the customer requested a refund and whether the policy supports it.
+The state contains the content and supporting facts. [Questions](https://docs.typesafe.ai/primitives) define the judgments the model should make about that material. For example, keep the refund request and policy in the state, then ask whether the customer requested a refund and whether the policy supports it.
 
-See [Primitives (Questions)](/primitives) for guidance on instructions, criteria, question types, and asking several questions about one state.
+See [Primitives (Questions)](https://docs.typesafe.ai/primitives) for guidance on instructions, criteria, question types, and asking several questions about one state.
 
-See the [API reference](/api) for the request schema and [client SDKs](/sdk) for installation, typed inputs, and response handling.
+See the [API reference](https://docs.typesafe.ai/api) for the request schema and [client SDKs](/sdk) for installation, typed inputs, and response handling.
