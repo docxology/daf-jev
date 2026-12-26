@@ -59,3 +59,24 @@ jobs:
         run: |
           uv run --locked --no-sync python examples/quickstart.py --help
           uv run --locked --no-sync python examples/providers_example.py --help
+
+  standard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+      - name: Install standard-check dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pyyaml pytest
+      - name: Version consistency
+        run: python scripts/check_versioning.py --root .
+      - name: Manuscript validation and render
+        run: |
+          python scripts/check_manuscript.py --root . --render
+          python scripts/check_manuscript.py --root . --check-render
+      - name: API documentation current
+        run: python scripts/build_api_docs.py --root . --check

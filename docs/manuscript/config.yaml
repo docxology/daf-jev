@@ -73,3 +73,7 @@ experiment:
   batching_runs: 3 # default --runs for benchmarks/bench_batching.py
   calibration_states: 6 # default --states for benchmarks/bench_calibration.py
   calibration_repeats: 5 # default --repeats for benchmarks/bench_calibration.py
+
+# Resolved manuscript copies listed for the public-repository standard.
+# Originals remain the tokenized sources above; regenerate via the token map in output/data/manuscript_variables.json.
+files: ["hydrated/00_abstract.md", "hydrated/01_introduction.md", "hydrated/02_the_jev_model.md", "hydrated/03_methodology.md", "hydrated/04_integration_surfaces.md", "hydrated/05_results.md", "hydrated/06_experimental_setup.md", "hydrated/07_reproducibility.md", "hydrated/08_scope_and_related_work.md", "hydrated/99_references.md"]

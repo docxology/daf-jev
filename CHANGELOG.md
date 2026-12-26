@@ -1,5 +1,7 @@
 # Changes
 
+## [Unreleased]
+
 ## [2026.12.12] - 2026-12-12
 
 - Adopt calendar versioning (YYYY.M.D); no functional change.

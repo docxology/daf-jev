@@ -156,3 +156,8 @@ Inspect the combined PDF in `projects/working/daf-jev/output/pdf/` and the
 validation reports in `projects/working/daf-jev/output/reports/`. Use the
 [template stage guide](https://github.com/docxology/template/blob/8b2af45ba858e8419e1d9452610c261344ee8e6c/docs/RUN_GUIDE.md#L563-L574)
 for stage options. Rendering is separate from publication acceptance.
+
+
+## Resolved compliance snapshot
+
+`config.yaml` lists the resolved copies under `hydrated/` so the manuscript can be validated and rendered offline by `scripts/check_manuscript.py` without token placeholders. The tokenized numbered sources in this directory remain canonical for the repository's own pipeline. Run `uv run --locked --extra dev python scripts/z_generate_manuscript_variables.py` to write `output/data/manuscript_variables.json`, then `python scripts/refresh_hydrated_manuscript.py` to refresh the tracked `docs/manuscript/hydrated/` snapshot listed in `config.yaml`.
