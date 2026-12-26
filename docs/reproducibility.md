@@ -307,7 +307,11 @@ The standalone variable script writes `output/data/manuscript_variables.json`;
 the in-repository renderer resolves manuscript tokens using that map and writes
 the selected fresh PDF path. It refuses to overwrite an existing output; choose
 a new path for a rerun. Token-substituted `output/manuscript/` sections
-are generated when using the optional pinned template. The
+are generated when using the optional pinned template; the checked-in
+`output/manuscript/` and `output/pdf/_combined_manuscript.*` copies are
+historical Template-path artifacts, not a receipt for the current prose. The
+template preamble now sets `\geometry{margin=0.25in,includefoot,footskip=10pt}` so the
+page-number footer remains within the declared physical page bounds. The
 [manuscript guide](manuscript/README.md) records both render paths and their
 toolchain. Fonts and compiler versions are reproduction inputs. The release reproduction record binds
 the source-build commit, its `SOURCE_DATE_EPOCH`, saved variables, selected

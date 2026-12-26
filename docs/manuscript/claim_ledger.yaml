@@ -5,6 +5,41 @@ claims:
     value: 0.000001
     artifact_path: "src/daf_jev/_types.py"
     source: "src/daf_jev/_types.py::PROBABILITY_ROW_TOLERANCE (1e-6)"
+  - claim_id: "http-status-400"
+    kind: "number"
+    value: 400
+    artifact_path: "src/daf_jev/_errors.py"
+    source: "src/daf_jev/_errors.py::BadRequestError._STATUS"
+  - claim_id: "http-status-401"
+    kind: "number"
+    value: 401
+    artifact_path: "src/daf_jev/_errors.py"
+    source: "src/daf_jev/_errors.py::AuthenticationError._STATUS"
+  - claim_id: "http-status-403"
+    kind: "number"
+    value: 403
+    artifact_path: "src/daf_jev/_errors.py"
+    source: "src/daf_jev/_errors.py::PermissionDeniedError._STATUS"
+  - claim_id: "http-status-404"
+    kind: "number"
+    value: 404
+    artifact_path: "src/daf_jev/_errors.py"
+    source: "src/daf_jev/_errors.py::NotFoundError._STATUS"
+  - claim_id: "http-status-422"
+    kind: "number"
+    value: 422
+    artifact_path: "src/daf_jev/_errors.py"
+    source: "src/daf_jev/_errors.py::UnprocessableEntityError._STATUS"
+  - claim_id: "http-status-429"
+    kind: "number"
+    value: 429
+    artifact_path: "src/daf_jev/_errors.py"
+    source: "src/daf_jev/_errors.py::RateLimitError._STATUS"
+  - claim_id: "http-status-529"
+    kind: "number"
+    value: 529
+    artifact_path: "src/daf_jev/_errors.py"
+    source: "src/daf_jev/_errors.py::OverloadedError._STATUS"
   - claim_id: "selected-unit-test-count"
     kind: "number"
     value: 2521

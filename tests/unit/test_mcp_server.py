@@ -14,6 +14,8 @@ import asyncio
 import hashlib
 import inspect
 import json
+import os
+from pathlib import Path
 
 import pytest
 
@@ -22,6 +24,16 @@ from daf_jev import docs_verify
 pytest.importorskip("mcp")
 
 ms = pytest.importorskip("daf_jev.mcp_server")
+
+
+@pytest.fixture(autouse=True)
+def _mcp_allowed_roots(monkeypatch, tmp_path):
+    """Allow fixture files under tmp_path plus the repository default."""
+    repo_root = Path(__file__).resolve().parents[2]
+    monkeypatch.setenv(
+        "DAF_JEV_MCP_ALLOWED_ROOTS",
+        os.pathsep.join([str(tmp_path), str(repo_root)]),
+    )
 
 EXPECTED_TOOLS = frozenset(
     {
@@ -45,6 +57,8 @@ def mcp_stub_env(stub, monkeypatch):
     """Point the MCP tools' settings resolution at the stub server."""
     monkeypatch.setenv("JEV_API_KEY", "test-key")
     monkeypatch.setenv("JEV_BASE_URL", stub.base_url)
+    monkeypatch.setenv("DAF_JEV_MCP_ALLOW_PAID_EGRESS", "1")
+    monkeypatch.setenv("DAF_JEV_MCP_MAX_BILLED_CALLS", "1000")
     for var in (
         "TYPESAFE_API_KEY",
         "TYPESAFE_BASE_URL",
@@ -60,6 +74,7 @@ def no_key_env(monkeypatch, tmp_path):
     """No API key anywhere: env cleared and the project `.env` out of reach."""
     for var in ("JEV_API_KEY", "TYPESAFE_API_KEY"):
         monkeypatch.delenv(var, raising=False)
+    monkeypatch.setenv("DAF_JEV_MCP_ALLOW_PAID_EGRESS", "1")
     monkeypatch.chdir(tmp_path)  # the `.env` fallback is resolved relative to CWD
     return None
 
@@ -635,3 +650,113 @@ def test_jev_models_invalid_pick_is_a_tool_error(mcp_stub_env) -> None:
     mcp_stub_env.enqueue(body=_models_body())
     with pytest.raises(ValueError, match="unknown prefer"):
         _run(ms.jev_models(pick="newest"))
+
+
+# ------------------------------------------------------- MCP safety bounds ---
+def test_api_tools_are_disabled_by_default_and_never_hit_network(stub, monkeypatch, tmp_path) -> None:
+    monkeypatch.delenv("DAF_JEV_MCP_ALLOW_PAID_EGRESS", raising=False)
+    monkeypatch.setenv("JEV_API_KEY", "test-key")
+    monkeypatch.setenv("JEV_BASE_URL", stub.base_url)
+    monkeypatch.chdir(tmp_path)  # keep a repository .env out of the fallback
+    questions = {"tone": "choice:What is the tone?:calm,angry"}
+    for call in (
+        lambda: ms.jev_ask("state", questions),
+        lambda: ms.jev_evaluate(["s0"], questions),
+        lambda: ms.jev_models(),
+    ):
+        with pytest.raises(ValueError, match="disabled by default"):
+            _run(call())
+    assert stub.hits == []
+
+
+def test_evaluate_and_ask_enforce_size_concurrency_and_call_bounds(
+    mcp_stub_env, monkeypatch
+) -> None:
+    questions = {"tone": "choice:What is the tone?:calm,angry"}
+    with pytest.raises(ValueError, match="at most 32 states"):
+        _run(ms.jev_evaluate([f"s{i}" for i in range(33)], questions))
+    with pytest.raises(ValueError, match="between 1 and 8"):
+        _run(ms.jev_evaluate(["s0"], questions, concurrency=9))
+    with pytest.raises(ValueError, match="limit is 131072"):
+        _run(ms.jev_ask("x" * ((128 * 1024) + 1), questions))
+    with pytest.raises(ValueError, match="limit is 64"):
+        _run(ms.jev_ask("state", {f"q{i}": "noul:?" for i in range(65)}))
+    assert mcp_stub_env.hits == []
+
+    monkeypatch.setenv("DAF_JEV_MCP_MAX_BILLED_CALLS", "8")
+    with pytest.raises(ValueError, match="billed-call budget"):
+        _run(ms.jev_evaluate(
+            [f"s{i}" for i in range(12)],
+            {"billing": "noul:Is this about billing?"},
+        ))
+    assert mcp_stub_env.hits == []
+    assert ms._DEFAULT_MAX_BILLED_CALLS == 100
+
+
+def test_invalid_or_out_of_range_mcp_limits_fail_closed(
+    mcp_stub_env, monkeypatch
+) -> None:
+    questions = {"tone": "choice:What is the tone?:calm,angry"}
+    monkeypatch.setenv("DAF_JEV_MCP_MAX_STATES", "not-a-number")
+    with pytest.raises(ValueError, match="must be an integer"):
+        _run(ms.jev_evaluate(["s0"], questions))
+    monkeypatch.setenv("DAF_JEV_MCP_MAX_STATES", "0")
+    with pytest.raises(ValueError, match="between 1 and 256"):
+        _run(ms.jev_evaluate(["s0"], questions))
+    monkeypatch.delenv("DAF_JEV_MCP_MAX_STATES")
+    with pytest.raises(ValueError, match="finite JSON-serializable"):
+        _run(ms.jev_ask(float("nan"), questions))
+    assert mcp_stub_env.hits == []
+
+
+def test_file_tools_confine_paths_and_reject_symlinks(tmp_path, monkeypatch) -> None:
+    monkeypatch.delenv("DAF_JEV_MCP_ALLOWED_ROOTS", raising=False)
+    outside = tmp_path / "outside.json"
+    outside.write_text("{}", encoding="utf-8")
+    blocked = _run(ms.jev_posteriors_load(str(outside)))
+    assert blocked["ok"] is False
+    assert "outside the allowed MCP roots" in blocked["message"]
+    blocked_plan = _run(ms.jev_reask_plan(str(outside)))
+    assert blocked_plan["ok"] is False
+    blocked_docs = _run(ms.jev_docs_verify(str(outside)))
+    assert blocked_docs["ok"] is False
+    assert "outside the allowed MCP roots" in blocked_docs["message"]
+
+    monkeypatch.setenv("DAF_JEV_MCP_ALLOWED_ROOTS", str(tmp_path))
+    target = tmp_path / "target.json"
+    target.write_text("{}", encoding="utf-8")
+    link = tmp_path / "link.json"
+    link.symlink_to(target)
+    symlinked = _run(ms.jev_posteriors_load(str(link)))
+    assert symlinked["ok"] is False
+    assert "must not be a symlink" in symlinked["message"]
+    traversal = _run(ms.jev_docs_verify(str(tmp_path / ".." / "escape.json")))
+    assert traversal["ok"] is False
+    empty = _run(ms.jev_posteriors_load(""))
+    assert empty["ok"] is False
+    assert "non-empty path" in empty["message"]
+    directory = _run(ms.jev_posteriors_load(str(tmp_path)))
+    assert directory["ok"] is False
+    assert "regular file" in directory["message"]
+
+    outside_dir = tmp_path.parent / f"{tmp_path.name}-outside-dir"
+    outside_dir.mkdir()
+    (outside_dir / "secret.json").write_text("{}", encoding="utf-8")
+    escaping = tmp_path / "escape-dir"
+    escaping.symlink_to(outside_dir, target_is_directory=True)
+    rejected = _run(ms.jev_posteriors_load(str(escaping / "secret.json")))
+    assert rejected["ok"] is False
+    assert "outside the allowed MCP roots" in rejected["message"]
+
+
+def test_mcp_provider_allowlist_and_base_url_are_checked(
+    stub, mcp_stub_env, monkeypatch
+) -> None:
+    monkeypatch.setenv("DAF_JEV_MCP_ALLOWED_PROVIDERS", "jev")
+    with pytest.raises(ValueError, match="not allowed"):
+        _run(ms.jev_models(provider="kev"))
+    monkeypatch.delenv("DAF_JEV_MCP_ALLOWED_PROVIDERS")
+    monkeypatch.setenv("JEV_BASE_URL", "http://example.com")
+    with pytest.raises(ValueError, match="must use https or loopback http"):
+        _run(ms.jev_models())
+    assert stub.hits == []

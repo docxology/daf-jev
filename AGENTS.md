@@ -149,7 +149,13 @@ upstream (`docxology/daf-jev`). Repository-local guidance lives in this file.
     — never import from core modules); every tool but
     `jev_posteriors_load` (sidecar ingest, no API call) and
     `jev_reask_plan` (posteriors sidecar re-ask plan, no API call) takes
-    an optional `provider` argument (default `jev`).
+    an optional `provider` argument (default `jev`). Inter-agent guards:
+    API/egress tools are disabled unless `DAF_JEV_MCP_ALLOW_PAID_EGRESS=1`,
+    with bounded states, questions, request bytes, concurrency and a
+    session billed-call budget; optional allowed-provider list and
+    https/loopback base URL check; local-file tools require regular
+    non-symlink paths under the repository root or
+    `DAF_JEV_MCP_ALLOWED_ROOTS` (16 MiB cap).
   - `questions.py` — shared native question-mapping builder (no I/O):
     `question_from_mapping(value, *, context="question")` builds
     `NoulQuestion` / `ChoiceQuestion` / `ScoreQuestion` from a
@@ -162,8 +168,10 @@ upstream (`docxology/daf-jev`). Repository-local guidance lives in this file.
     `verify_manifest(manifest_path)` re-hashes every listed page (sha256 +
     byte length), flags url→path mismatches as `drifted` and extra `.md`
     files as `added`; report `{manifest, pages, missing, drifted, added,
-    ok}`. Routed through by `daf-jev docs-verify` and MCP
-    `jev_docs_verify`; `DEFAULT_MANIFEST` is module-anchored to the repo
+    ok}`. Manifest page keys must be relative paths inside the manifest
+    directory; absolute paths, traversal, escaping symlinks and symlinked
+    pages raise `ValueError`. Routed through by `daf-jev docs-verify` and
+    MCP `jev_docs_verify`; `DEFAULT_MANIFEST` is module-anchored to the repo
     checkout (installed copies fail — see the docs-verify battery note).
   - `stack_roster.py` — read-only consumer of daf-stack's `daf-stack-doctor
     roster` document (`{daf_root, repos: [{name, path, branch,
@@ -629,6 +637,17 @@ to verify GraphSpec round-trips, local inference and posterior ingestion.
   choice). The `mcp` package is an optional extra — never import
   `daf_jev.mcp_server` (or `mcp`) from core modules; only `mcp_server.py`
   imports `mcp` (at module level), reached lazily from `cli.py`'s `serve`.
+- **MCP egress and file access are opt-in and bounded.** API-calling tools
+  (`jev_ask`, `jev_evaluate`, `jev_models`) require
+  `DAF_JEV_MCP_ALLOW_PAID_EGRESS=1`, enforce state/question/size/concurrency
+  bounds and a server-lifetime billed-call budget, allow only https or
+  loopback http base URLs, and honor optional
+  `DAF_JEV_MCP_ALLOWED_PROVIDERS`. Local-file tools require non-symlink
+  regular files resolving under the repository root (or
+  `DAF_JEV_MCP_ALLOWED_ROOTS`), reject traversal and escaping symlinks, cap
+  file size, and keep manifest pages under the manifest directory. Keep the
+  CLI/Python client surface unconfined; the CLI is the explicit operator path
+  for arbitrary local paths and paid calls.
 - **Calibration proxy semantics.** `bench_calibration.py`'s correctness
   signal is agreement with the modal choice across repeats (self-consistency
   proxy), NOT ground truth. Never present its ECE/Brier/reliability figures

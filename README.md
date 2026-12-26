@@ -98,6 +98,8 @@ with prepared datasets, durable attempt receipts and separate quality/cost evide
   `jev_confidence_gate`, `jev_tiered_gate`, `jev_docs_verify`,
   `jev_posteriors_load`, `jev_reask_plan`) plus a
   `jev://docs/snapshot` resource, over stdio (see [MCP server](#mcp-server)).
+  API-calling tools are opt-in, bounded, and paired with confined local-file
+  tools.
 
 Dependencies: Python >= 3.14, `httpx` and `pyyaml` (plus `matplotlib` + `pillow`
 for figures). Managed with `uv`.
@@ -641,19 +643,20 @@ uv run daf-jev serve          # stdio; --transport stdio is the only choice
 
 Tools (each returns JSON-safe values; the API-calling tools resolve keys per
 call from env or `.env`, and a missing key surfaces as a tool error; tools
-marked no API call need no key):
+marked no API call need no key. API-calling tools are **disabled by default**
+in MCP until the operator sets `DAF_JEV_MCP_ALLOW_PAID_EGRESS=1`):
 
 | Tool | What it does |
 | --- | --- |
-| `jev_ask` | one mixed noul/choice/score API call over a state |
-| `jev_evaluate` | run a fixed question set over many states concurrently (summary) |
-| `jev_models` | list model cards, optionally filtered/picked |
+| `jev_ask` | one mixed noul/choice/score API call over a state (paid, opt-in) |
+| `jev_evaluate` | run a fixed question set over many states concurrently (summary; paid, opt-in) |
+| `jev_models` | list model cards, optionally filtered/picked (external egress, opt-in) |
 | `jev_composite_score` | expected level value from a probability dict (no API call) |
 | `jev_confidence_gate` | one-threshold confidence routing (no API call) |
 | `jev_tiered_gate` | two-threshold automate/review/escalate routing (no API call) |
-| `jev_docs_verify` | re-hash `docs/reference/` against its manifest (no API call) |
-| `jev_posteriors_load` | validate a posterior sidecar, optionally against a GraphSpec (no API call) |
-| `jev_reask_plan` | max-entropy plan over an evidence-bearing posterior sidecar (no API call) |
+| `jev_docs_verify` | re-hash `docs/reference/` against its manifest (no API call; confined path) |
+| `jev_posteriors_load` | validate a posterior sidecar, optionally against a GraphSpec (no API call; confined path) |
+| `jev_reask_plan` | max-entropy plan over an evidence-bearing posterior sidecar (no API call; confined path) |
 | resource `jev://docs/snapshot` | `{page_count, snapshot_id, scraped_at, index_sha256}` summary of the docs manifest |
 
 Schema note: `jev_evaluate` accepts string, JSON-object, or JSON-array
@@ -661,6 +664,27 @@ states (`str | dict | list`); the CLI `evaluate --states-file` JSON mode
 accepts strings only. `jev_docs_verify` returns
 `{manifest, pages, missing, drifted, added, ok}` — `added` lists unlisted
 `.md` files on disk.
+
+MCP guards (operator-controlled, checked per call):
+
+- **Paid external egress is opt-in.** `jev_ask`, `jev_evaluate` and
+  `jev_models` return a tool error unless `DAF_JEV_MCP_ALLOW_PAID_EGRESS=1`.
+  `jev_evaluate` accepts at most 32 states (default;
+  `DAF_JEV_MCP_MAX_STATES`, hard cap 256), concurrency 1–8
+  (`DAF_JEV_MCP_MAX_CONCURRENCY`, hard cap 32), at most 64 questions, and a
+  serialized request payload of at most 128 KiB
+  (`DAF_JEV_MCP_MAX_REQUEST_BYTES`, hard cap 16 MiB). Paid ask/state calls
+  share a server-lifetime budget of 100 (`DAF_JEV_MCP_MAX_BILLED_CALLS`, hard
+  cap 10,000); `jev_models` consumes no inference budget. `provider` may be
+  restricted by comma-separated `DAF_JEV_MCP_ALLOWED_PROVIDERS`; resolved
+  base URLs must be `https://` or loopback `http://`.
+- **Local-file tools are path-confined.** Explicit `manifest`, `path` and
+  `graphspec_path` arguments (`jev_docs_verify`, `jev_posteriors_load`,
+  `jev_reask_plan`) must resolve to a regular file under the repository root;
+  symlinked target files and traversal or symlink escapes outside allowed roots
+  are refused, and files are capped at 16 MiB. Set `DAF_JEV_MCP_ALLOWED_ROOTS`
+  to a `os.pathsep`-separated list to authorize additional roots. Manifest
+  page entries are also confined to the manifest's directory.
 
 Point any MCP client at the server with a stdio config, e.g.:
 
@@ -670,14 +694,20 @@ Point any MCP client at the server with a stdio config, e.g.:
     "daf-jev": {
       "command": "uv",
       "args": ["run", "--directory", "/path/to/daf-jev", "daf-jev", "serve"],
-      "env": { "JEV_API_KEY": "sk-..." }
+      "env": {
+        "JEV_API_KEY": "sk-...",
+        "DAF_JEV_MCP_ALLOW_PAID_EGRESS": "1"
+      }
     }
   }
 }
 ```
 
 `env` may be omitted when a `.env` file is present in the server's working
-directory; credentials are never returned in tool output.
+directory; credentials are never returned in tool output. Enabling
+`DAF_JEV_MCP_ALLOW_PAID_EGRESS` authorizes API-calling MCP tools to send
+model-supplied state and questions to the selected provider; use the CLI or
+Python client directly when that egress is not intended.
 
 ## Configuration
 
@@ -897,9 +927,12 @@ and inspect all headings/prose and pages; marker/bounds checks alone can miss
 clipped content. The reproducible build timestamp is separate from render time.
 It writes the selected fresh PDF path and preserves existing outputs.
 `--install` explicitly refreshes the root PDF. The
-[manuscript guide](docs/manuscript/README.md) documents the pinned template
-workflow. See [reproducibility](docs/reproducibility.md) for evidence selection
-and final checks.
+[manuscript guide](docs/manuscript/README.md) documents the optional pinned
+Template recipe as well as the standalone renders. That Template pin is a
+fixed historical commit, not a claim that it is current Template main, and no
+Template-rendered PDF or validation receipt for the current prose is retained
+in this repository. See [reproducibility](docs/reproducibility.md) for
+evidence selection and final checks.
 
 ## Tests and benchmarks
 
@@ -1003,6 +1036,9 @@ readiness or ship the documentation snapshot.
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22816187.svg)](https://doi.org/10.5281/zenodo.22816187)
 
+External archive and publication states below are dated records from the
+listed checks; this checkout does not re-verify them.
+
 - **Concept DOI** (all versions, stable):
   [10.5281/zenodo.22816187](https://doi.org/10.5281/zenodo.22816187)
 - **v0.7.1 published version (verified 2026-10-09)**:
@@ -1098,10 +1134,10 @@ source to contract. Module contracts live in
 | `resilience` | [`resilience.py`](src/daf_jev/resilience.py) | opt-in `CircuitBreaker` with injectable clock |
 | `ledger` | [`ledger.py`](src/daf_jev/ledger.py) | `UsageLedger` — thread-safe request/token accounting |
 | `models` | [`models.py`](src/daf_jev/models.py) | `pick_model` over the models listing |
-| `docs_verify` | [`docs_verify.py`](src/daf_jev/docs_verify.py) | docs-snapshot manifest verifier (CLI `docs-verify`, MCP `jev_docs_verify`) |
+| `docs_verify` | [`docs_verify.py`](src/daf_jev/docs_verify.py) | docs-snapshot manifest verifier with manifest-confined page paths (CLI `docs-verify`, MCP `jev_docs_verify`) |
 | `stack_roster` | [`stack_roster.py`](src/daf_jev/stack_roster.py) | read-only daf-stack roster consumer — strict parse, member lookup, declared-file audit (CLI `stack-member`) |
 | `cli` | [`cli.py`](src/daf_jev/cli.py) | the `daf-jev` argparse CLI (JSON out, exit 0/1/2) |
-| `mcp_server` | [`mcp_server.py`](src/daf_jev/mcp_server.py) | FastMCP stdio server — nine tools + docs resource |
+| `mcp_server` | [`mcp_server.py`](src/daf_jev/mcp_server.py) | FastMCP stdio server — nine tools + docs resource; opt-in bounded egress and confined file paths |
 | `graphical` | [`graphical.py`](src/daf_jev/graphical.py) | `Variable` / `Edge` / `CPT` / `BayesNet` — exact VE, GraphSpec round-trip |
 | `graphical_elicitation` | [`graphical_elicitation.py`](src/daf_jev/graphical_elicitation.py) | `elicit_cpts` / `propose_structure` — Jev as factor source |
 | `graphical_viz` | [`graphical_viz.py`](src/daf_jev/graphical_viz.py) | `to_mermaid`, `plot_network`, `plot_posterior_trajectory` |
@@ -1156,7 +1192,7 @@ Per-script walkthroughs: [`examples/README.md`](examples/README.md#at-a-glance).
 | [`bayes_experiment.py`](scripts/bayes_experiment.py) | Asia experiment runner — elicits, walks posteriors, writes the five artifacts (+ the two GIFs with `--animate`) |
 | [`generate_figures.py`](scripts/generate_figures.py) | renders legacy figures; `--include-study` adds six empirical figures, data and vector copies |
 | [`capture_verification.py`](scripts/capture_verification.py) | fresh retained unit coverage/JUnit + live collection capture; no live execution |
-| [`render_pdf.py`](scripts/render_pdf.py) | fresh PDF + retained TeX/log artifacts; warning-free BibTeX, five render gates and completeness review |
+| [`render_pdf.py`](scripts/render_pdf.py) | fresh PDF + retained TeX/log artifacts; warning-free BibTeX, five render gates, and artifacts for manual completeness review |
 | [`scrape_docs.py`](scripts/scrape_docs.py) | remote snapshot scrape/check; explicit-manifest check is offline |
 | [`z_generate_manuscript_variables.py`](scripts/z_generate_manuscript_variables.py) | regenerates legacy and selected-study variables |
 

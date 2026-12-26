@@ -27,6 +27,12 @@ from daf_jev.cli import main
 from daf_jev.reask import ReAskPlan, entropy_bits, next_question, reask_plan
 
 
+@pytest.fixture(autouse=True)
+def _mcp_allowed_roots(monkeypatch, tmp_path):
+    """Fixture documents live under tmp_path; authorize that MCP root."""
+    monkeypatch.setenv("DAF_JEV_MCP_ALLOWED_ROOTS", str(tmp_path))
+
+
 # -------------------------------------------------------------- fixtures ----
 def _write_json(tmp_path: Path, name: str, document: dict) -> Path:
     """Serialize a document to tmp_path, preserving insertion order."""
