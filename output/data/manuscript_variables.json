@@ -38,7 +38,7 @@
   "DOCS_SNAPSHOT_ID": "708902db9820d9d8",
   "DOCS_SNAPSHOT_PAGES": "111",
   "FIGURES": "architecture.png, batching_speedup.png, calibration_reliability.png, cohort_sensitivity.png, confidence_bands.png, cpu_quality.png, execution_coverage.png, graphical_abstract.png, hosted_admission.png, latency_percentiles.png, native_capabilities.png, primitives_overview.png, selective_validation.png, validation_folds.png, wine_ordinal.png",
-  "GENERATION_TIMESTAMP": "2026-12-24T02:58:10Z",
+  "GENERATION_TIMESTAMP": "2026-12-26T02:07:16Z",
   "NATIVE_HOSTED_ATTEMPTS": "12",
   "NATIVE_HOSTED_PLANNED": "25077",
   "NATIVE_HOSTED_PROBES_COMPLETED": "12",
