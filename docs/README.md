@@ -258,3 +258,11 @@ unique `output/benchmarks/calibration_<UTC>_<UUID>.json` receipts. The retained
 dated September receipt remains unchanged.
 
 - [Native hosted continuation](native_hosted_study.md): pinned decision-model execution, reviewed UNKNOWN bounds and complete study obligations.
+
+## Repository-standard documentation
+
+- [Documentation index](documentation-index.md) — complete index of documents under `docs/`.
+- [Repository standard](repository-standard.md) — the docxology public-repository standard followed here.
+- [Verification](verification.md) — exact reproducible verification commands and what they prove.
+- Guides: [getting started](guides/getting-started.md), [testing](guides/testing.md), [manuscript rendering](guides/manuscript-rendering.md), [versioning and releases](guides/versioning-and-releases.md).
+- [Manuscript](manuscript/README.md) · [API reference](api/README.md) · [Release notes v2026.12.12](releases/v2026.12.12.md)
