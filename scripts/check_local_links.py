@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check local Markdown link and image targets in docs, web, and output/manuscript.
+"""Check local Markdown and image targets in docs, web and retained outputs.
 
 Image references must resolve to files. Relative Markdown links must resolve
 inside the checkout. Root-relative links (starting with ``/``) are accepted
@@ -15,7 +15,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SURFACES = ("docs", "web", "output/manuscript")
+SURFACES = ("docs", "web", "output/manuscript", "output/reports", "output/web")
 IMAGE = re.compile(r"!\[[^\]]*\]\(([^)\s]+)(?:\s+[^)]*)?\)")
 LINK = re.compile(r"!?\[[^\]]*\]\(([^)\s]+)(?:\s+[^)]*)?\)")
 MIRROR = Path("docs/reference")
@@ -46,8 +46,8 @@ def missing_targets(root: Path = ROOT) -> list[str]:
 def markdown_link_issues(root: Path = ROOT) -> list[str]:
     """Return ``file -> target`` entries for unresolved local Markdown links."""
     issues: list[str] = []
-    directories = [root / "docs", root / "web", root / "output" / "manuscript"]
-    for directory in directories:
+    for surface in SURFACES:
+        directory = root / surface
         if not directory.is_dir():
             continue
         for path in sorted(directory.rglob("*.md")):
