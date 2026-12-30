@@ -1,6 +1,6 @@
 # Expanded working manuscript and hosted test improvements
 
-The [26-page working manuscript](../../pdf/modular-methods-scholarship-20261008-final.pdf) expands the decision-model methods, scholarship and selected empirical figures. This is a local source and manuscript result. The full local/hosted comparative study remains incomplete. Nothing was pushed or published, and this continuation made no provider inference calls, authenticated hosted requests or model process starts.
+The [26-page working manuscript](../../retained/modular-methods-scholarship-20261008-final.pdf) expands the decision-model methods, scholarship and selected empirical figures. This is a local source and manuscript result. The full local/hosted comparative study remains incomplete. Nothing was pushed or published, and this continuation made no provider inference calls, authenticated hosted requests or model process starts.
 
 The bibliography contains 29 entries, with 25 cited in this render. The manuscript retains ten sections, 52 headings, thirteen numbered figures and three tables. Its theoretical treatment covers proper scoring, calibration and sharpness, selective prediction, adaptive threshold selection, orchestration, constrained decoding, dataset provenance and contamination, grouped validation, ordinal target loss, exact graphical inference and distinct billing evidence.
 

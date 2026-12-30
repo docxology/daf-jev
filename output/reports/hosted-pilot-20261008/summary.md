@@ -22,4 +22,10 @@ Retained CPU comparator studies remain separate: 9 jobs with 93,046 planned cell
 
 The 15-arm full-study projection remains proposed, with 376,155 cells. The all-arm pilot obligation contains 54,195 cells; only the eligible five-arm subset was materialized. These projections create no additional budget and are not completed comparative studies. Local model startup continues to require accepted cumulative clocks, independently checked runtime/input custody and available RAM above each unchanged profile floor.
 
-The [JSON aggregate](summary.json) binds the selected manifest, journal, report, source, metadata and independent reviews. Complete raw observations and review receipts remain in the local retained archive. This report does not publish that archive. The [source paper](../../pdf/modular-methods-reproduction-20261008-staged-source.pdf) documents the framework and its selected historical evidence; it does not add a hosted quality result.
+The [JSON aggregate](summary.json) binds the selected manifest, journal, report, source, metadata and independent reviews. Complete raw observations and review receipts remain in the local retained archive. This report does not publish that archive.
+
+The source paper `modular-methods-reproduction-20261008-staged-source.pdf`
+was a local working file. The [reviewed pilot report](summary-reviewed.pdf)
+and [pilot reproduction instructions](../../../docs/full_study.md#first-hosted-pilot-failed-probe-and-accounting-hold)
+cover the run and its evidence limits. They do not reproduce that paper or
+establish a hosted quality result.

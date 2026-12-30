@@ -2,7 +2,7 @@
 
 This follow-up adds exact-attempt external billing recovery, preserves the original unknown-charge receipt, and separates originally reported, externally verified and effective charges. A provider statement must identify the complete retained attempt. Hashes and reviewer declarations provide custody; they do not authenticate a provider by themselves. A recovered charge above its original reservation remains fully debited and stops admission.
 
-The bibliography now uses supported `plainnat` entry types while preserving all 31 citation keys and original fields. The renderer requires native BibTeX success with zero warnings. The [working manuscript](../../pdf/billing-recovery-scholarship-20261009.pdf) includes the billing-recovery method and retains the existing empirical figures and their scientific limits.
+The bibliography now uses supported `plainnat` entry types while preserving all 31 citation keys and original fields. The renderer requires native BibTeX success with zero warnings. The [working manuscript](../../retained/billing-recovery-scholarship-20261009.pdf) includes the billing-recovery method and retains the existing empirical figures and their scientific limits.
 
 ## Current-source checks and reproduction
 

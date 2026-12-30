@@ -545,11 +545,13 @@ wire path is silently coerced.
   on bounded owned toy data with a complete absent-class vocabulary. CLI has
   no arguments and prints `dafjev.benchmark-runtime-check/1` JSON, exit 0/1.
   Requires the benchmark extra; no provider calls or full-study acceptance.
-- `scripts/check_local_links.py` — offline Markdown image-target check over
-  `docs/`, `web/` and `output/manuscript/`: resolves every relative image
-  reference against its containing file and exits 1 naming each missing
-  target. `scripts/gate.sh` runs it so broken manuscript images fail the
-  package gate.
+- `scripts/check_local_links.py` — the offline package gate checks relative
+  Markdown links and images under `docs/`, `web/`, `output/manuscript/`,
+  `output/reports/` and `output/web/`. It reports missing targets relative to
+  the referring document and exits 1 on failure. Historical report links point
+  to retained editions under `output/retained/`. The historical combined web
+  manuscript keeps its original bytes and a sibling bibliography matching
+  its [artifact manifest](../output/reports/artifact_manifest.json).
 - `scripts/render_pdf.py` — standalone saved-token substitution and
   Pandoc/XeLaTeX renderer. It substitutes the saved token map into the ordered
   `docs/manuscript/*.md` sections, converts `$$ ... $$ {#eq:...}` display blocks

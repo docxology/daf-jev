@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+- Repair the October working-edition links and identify the hosted pilot's
+  local paper separately from its retained report. The historical billing
+  review covers the [original summary](https://github.com/docxology/daf-jev/blob/3293551e52d953edb843b349be7f65957d8f190b/output/reports/billing-recovery-scholarship-20261009/summary.md)
+  before the PDF moved. Restore the matching bibliography beside the web
+  manuscript and check links in both output directories.
+
 ## [2026.12.12] - 2026-12-12
 
 - Adopt calendar versioning (YYYY.M.D); no functional change.
